@@ -1,0 +1,112 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_window_changes.py -q
+Exit code: 1
+
+FFFFF.                                                                   [100%]
+================================== FAILURES ===================================
+_ test_delete_selected_book_uses_exact_safe_confirmation[\u0423\u0434\u0430\u043b\u0438\u0442\u044c] _
+
+window = <mylibrary.main_window.MainWindow(0x124dc1694a0) at 0x00000124DED3C5C0>
+qapp = <PySide6.QtWidgets.QApplication(0x124dc16d4b0) at 0x00000124DED22900>
+answer = 'Удалить'
+
+    @pytest.mark.parametrize("answer", ["Удалить", "Отмена", "cross", "enter", "escape"])
+    def test_delete_selected_book_uses_exact_safe_confirmation(window, qapp, answer):
+        books = seed(window)
+        window.table.setCurrentIndex(window.model.index(1, 0))
+        observed = []
+        answer_delete(qapp, answer, observed)
+        window.delete_button.click()
+>       assert observed == [("Удалить книгу „Б“ из библиотеки?", {"Удалить", "Отмена"}, "Отмена", "Отмена")]
+E       AssertionError: assert [] == [('Удалить кн...а', 'Отмена')]
+E         
+E         Right contains one more item: ('Удалить книгу „Б“ из библиотеки?', {'Отмена', 'Удалить'}, 'Отмена', 'Отмена')
+E         Use -v to get more diff
+
+tests\test_window_changes.py:44: AssertionError
+_ test_delete_selected_book_uses_exact_safe_confirmation[\u041e\u0442\u043c\u0435\u043d\u0430] _
+
+window = <mylibrary.main_window.MainWindow(0x124de264b30) at 0x00000124DF0E0940>
+qapp = <PySide6.QtWidgets.QApplication(0x124dc16d4b0) at 0x00000124DED22900>
+answer = 'Отмена'
+
+    @pytest.mark.parametrize("answer", ["Удалить", "Отмена", "cross", "enter", "escape"])
+    def test_delete_selected_book_uses_exact_safe_confirmation(window, qapp, answer):
+        books = seed(window)
+        window.table.setCurrentIndex(window.model.index(1, 0))
+        observed = []
+        answer_delete(qapp, answer, observed)
+        window.delete_button.click()
+>       assert observed == [("Удалить книгу „Б“ из библиотеки?", {"Удалить", "Отмена"}, "Отмена", "Отмена")]
+E       AssertionError: assert [] == [('Удалить кн...а', 'Отмена')]
+E         
+E         Right contains one more item: ('Удалить книгу „Б“ из библиотеки?', {'Отмена', 'Удалить'}, 'Отмена', 'Отмена')
+E         Use -v to get more diff
+
+tests\test_window_changes.py:44: AssertionError
+________ test_delete_selected_book_uses_exact_safe_confirmation[cross] ________
+
+window = <mylibrary.main_window.MainWindow(0x124de4ec7e0) at 0x00000124DF19BF40>
+qapp = <PySide6.QtWidgets.QApplication(0x124dc16d4b0) at 0x00000124DED22900>
+answer = 'cross'
+
+    @pytest.mark.parametrize("answer", ["Удалить", "Отмена", "cross", "enter", "escape"])
+    def test_delete_selected_book_uses_exact_safe_confirmation(window, qapp, answer):
+        books = seed(window)
+        window.table.setCurrentIndex(window.model.index(1, 0))
+        observed = []
+        answer_delete(qapp, answer, observed)
+        window.delete_button.click()
+>       assert observed == [("Удалить книгу „Б“ из библиотеки?", {"Удалить", "Отмена"}, "Отмена", "Отмена")]
+E       AssertionError: assert [] == [('Удалить кн...а', 'Отмена')]
+E         
+E         Right contains one more item: ('Удалить книгу „Б“ из библиотеки?', {'Отмена', 'Удалить'}, 'Отмена', 'Отмена')
+E         Use -v to get more diff
+
+tests\test_window_changes.py:44: AssertionError
+________ test_delete_selected_book_uses_exact_safe_confirmation[enter] ________
+
+window = <mylibrary.main_window.MainWindow(0x124de573200) at 0x00000124DED17140>
+qapp = <PySide6.QtWidgets.QApplication(0x124dc16d4b0) at 0x00000124DED22900>
+answer = 'enter'
+
+    @pytest.mark.parametrize("answer", ["Удалить", "Отмена", "cross", "enter", "escape"])
+    def test_delete_selected_book_uses_exact_safe_confirmation(window, qapp, answer):
+        books = seed(window)
+        window.table.setCurrentIndex(window.model.index(1, 0))
+        observed = []
+        answer_delete(qapp, answer, observed)
+        window.delete_button.click()
+>       assert observed == [("Удалить книгу „Б“ из библиотеки?", {"Удалить", "Отмена"}, "Отмена", "Отмена")]
+E       AssertionError: assert [] == [('Удалить кн...а', 'Отмена')]
+E         
+E         Right contains one more item: ('Удалить книгу „Б“ из библиотеки?', {'Отмена', 'Удалить'}, 'Отмена', 'Отмена')
+E         Use -v to get more diff
+
+tests\test_window_changes.py:44: AssertionError
+_______ test_delete_selected_book_uses_exact_safe_confirmation[escape] ________
+
+window = <mylibrary.main_window.MainWindow(0x124de5722d0) at 0x00000124DF19FCC0>
+qapp = <PySide6.QtWidgets.QApplication(0x124dc16d4b0) at 0x00000124DED22900>
+answer = 'escape'
+
+    @pytest.mark.parametrize("answer", ["Удалить", "Отмена", "cross", "enter", "escape"])
+    def test_delete_selected_book_uses_exact_safe_confirmation(window, qapp, answer):
+        books = seed(window)
+        window.table.setCurrentIndex(window.model.index(1, 0))
+        observed = []
+        answer_delete(qapp, answer, observed)
+        window.delete_button.click()
+>       assert observed == [("Удалить книгу „Б“ из библиотеки?", {"Удалить", "Отмена"}, "Отмена", "Отмена")]
+E       AssertionError: assert [] == [('Удалить кн...а', 'Отмена')]
+E         
+E         Right contains one more item: ('Удалить книгу „Б“ из библиотеки?', {'Отмена', 'Удалить'}, 'Отмена', 'Отмена')
+E         Use -v to get more diff
+
+tests\test_window_changes.py:44: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_window_changes.py::test_delete_selected_book_uses_exact_safe_confirmation[\u0423\u0434\u0430\u043b\u0438\u0442\u044c]
+FAILED tests/test_window_changes.py::test_delete_selected_book_uses_exact_safe_confirmation[\u041e\u0442\u043c\u0435\u043d\u0430]
+FAILED tests/test_window_changes.py::test_delete_selected_book_uses_exact_safe_confirmation[cross]
+FAILED tests/test_window_changes.py::test_delete_selected_book_uses_exact_safe_confirmation[enter]
+FAILED tests/test_window_changes.py::test_delete_selected_book_uses_exact_safe_confirmation[escape]
+5 failed, 1 passed in 1.33s

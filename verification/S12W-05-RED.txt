@@ -1,0 +1,21 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_windows_identity.py::test_sid_conversion_failure_closes_token_without_freeing_unallocated_output -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_sid_conversion_failure_closes_token_without_freeing_unallocated_output _
+
+native = namespace(failure='convert', closed=[4886718345], freed=[2045052815536], opened=[(18446744073709551615, 8)], informati...n object at 0x000001DC26A0B230>, ConvertSidToStringSidW=<test_windows_identity.Function object at 0x000001DC26A25490>))
+
+    def test_sid_conversion_failure_closes_token_without_freeing_unallocated_output(native):
+        from mylibrary.windows_identity import IdentityError, current_user_sid
+    
+        native.failure = "convert"
+>       with pytest.raises(IdentityError, match="пользователя Windows.*5"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE IdentityError
+
+tests\test_windows_identity.py:115: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_windows_identity.py::test_sid_conversion_failure_closes_token_without_freeing_unallocated_output
+1 failed in 0.36s

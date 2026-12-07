@@ -1,0 +1,21 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_windows_identity.py::test_token_size_failure_closes_open_handle_and_reports_error -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_token_size_failure_closes_open_handle_and_reports_error _________
+
+native = namespace(failure='size', closed=[4886718345], freed=[1920289177136], opened=[(18446744073709551615, 8)], information=...n object at 0x000001BF1ABAB230>, ConvertSidToStringSidW=<test_windows_identity.Function object at 0x000001BF1ABC5010>))
+
+    def test_token_size_failure_closes_open_handle_and_reports_error(native):
+        from mylibrary.windows_identity import IdentityError, current_user_sid
+    
+        native.failure = "size"
+>       with pytest.raises(IdentityError, match="пользователя Windows.*5"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE IdentityError
+
+tests\test_windows_identity.py:93: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_windows_identity.py::test_token_size_failure_closes_open_handle_and_reports_error
+1 failed in 0.36s

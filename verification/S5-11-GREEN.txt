@@ -1,0 +1,31 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py tests/test_table.py -q
+Exit code: 1
+
+......................F...................                               [100%]
+================================== FAILURES ===================================
+_________ test_initial_columns_show_sample_values_without_truncation __________
+
+store = <mylibrary.catalog.Catalog object at 0x0000027B6AA239D0>
+opened = [<mylibrary.main_window.MainWindow(0x27b6ae6d100) at 0x0000027B6BAE66C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x27b69c69360) at 0x0000027B6A6044C0>
+
+    def test_initial_columns_show_sample_values_without_truncation(store, opened, qapp):
+        seed_books(store)
+        window = open_window(store, opened)
+        qapp.processEvents()
+        metrics = window.table.fontMetrics()
+        for row in range(window.model.rowCount()):
+            for column in range(7):
+                text = window.model.data(window.model.index(row, column))
+>               assert window.table.columnWidth(column) >= metrics.horizontalAdvance(text) + 8
+E               AssertionError: assert 151 >= (144 + 8)
+E                +  where 151 = <built-in method columnWidth of BookTableView object at 0x0000027B6BAE5800>(4)
+E                +    where <built-in method columnWidth of BookTableView object at 0x0000027B6BAE5800> = <mylibrary.table.BookTableView(0x27b69ca8b60) at 0x0000027B6BAE5800>.columnWidth
+E                +      where <mylibrary.table.BookTableView(0x27b69ca8b60) at 0x0000027B6BAE5800> = <mylibrary.main_window.MainWindow(0x27b6ae6d100) at 0x0000027B6BAE66C0>.table
+E                +  and   144 = <built-in method horizontalAdvance of PySide6.QtGui.QFontMetrics object at 0x0000027B6A281500>('Не прочитана')
+E                +    where <built-in method horizontalAdvance of PySide6.QtGui.QFontMetrics object at 0x0000027B6A281500> = <PySide6.QtGui.QFontMetrics object at 0x0000027B6A281500>.horizontalAdvance
+
+tests\test_main_window.py:362: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_initial_columns_show_sample_values_without_truncation
+1 failed, 41 passed in 2.47s

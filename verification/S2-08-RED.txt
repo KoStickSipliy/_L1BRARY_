@@ -1,0 +1,30 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 86%]
+.......F
+================================== FAILURES ===================================
+_ test_author_list_normalization[\u0418\u0432\u0430\u043d\u043e\u0432 ;\u041f\u0435\u0442\u0440\u043e\u0432-\u0418\u0432\u0430\u043d\u043e\u0432; \u041f\u0435\u0442\u0440\u043e\u0432] _
+
+raw = 'Иванов ;Петров', expected = 'Иванов; Петров'
+
+    @pytest.mark.parametrize("raw,expected", [
+        ("Иванов ;Петров", "Иванов; Петров"),
+        (" Иванов \t;\u00a0Петров ", "Иванов; Петров"),
+        ("Иванов;Иванов", "Иванов; Иванов"),
+        ("ООО  Книга; Псевдоним", "ООО  Книга; Псевдоним"),
+    ])
+    def test_author_list_normalization(raw, expected):
+        book = validate_book({"title": "Книга", "author": raw})
+>       assert book.author == expected
+E       AssertionError: assert 'Иванов ;Петров' == 'Иванов; Петров'
+E         
+E         - Иванов; Петров
+E         ?        -
+E         + Иванов ;Петров
+E         ?       +
+
+tests\test_validation.py:117: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_author_list_normalization[\u0418\u0432\u0430\u043d\u043e\u0432 ;\u041f\u0435\u0442\u0440\u043e\u0432-\u0418\u0432\u0430\u043d\u043e\u0432; \u041f\u0435\u0442\u0440\u043e\u0432]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 79 passed in 2.07s

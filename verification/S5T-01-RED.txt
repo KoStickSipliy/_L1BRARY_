@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_model_has_exactly_seven_russian_columns_and_flat_rows __________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1dd9fa3d360) at 0x000001DDA02B1C00>
+
+    def test_model_has_exactly_seven_russian_columns_and_flat_rows(qapp):
+>       model = table.BookTableModel()
+                ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.table' has no attribute 'BookTableModel'
+
+tests\test_table.py:22: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_model_has_exactly_seven_russian_columns_and_flat_rows
+1 failed in 0.74s

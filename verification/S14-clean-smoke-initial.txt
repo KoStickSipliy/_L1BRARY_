@@ -1,0 +1,88 @@
+create: real BAT exit=0, clean module, isolated default database, native Windows Qt
+reopen: real BAT exit=0, clean module, isolated default database, native Windows Qt
+second-instance: exit=0, one owner, real IPC activation received
+offline: real BAT exit=0, clean module, isolated default database, native Windows Qt
+UI_READY: ShellExecute(Open) launched the real BAT; inspect and close the library window.
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 617, in _rmtree_unsafe
+    os.rmdir(fullname)
+    ~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-7sedlj4s\\Другой текущий каталог'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Отказано в доступе: 'C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-7sedlj4s\\Другой текущий каталог'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-7sedlj4s\\Другой текущий каталог'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Отказано в доступе: 'C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-7sedlj4s\\Другой текущий каталог'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\verification\stage14_clean_smoke.py", line 118, in <module>
+    main(parser.parse_args().ui)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\verification\stage14_clean_smoke.py", line 47, in main
+    with tempfile.TemporaryDirectory(prefix="mylibrary-stage14-") as temporary:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 951, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 621, in _rmtree_unsafe
+    onexc(os.rmdir, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 925, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 925, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\tempfile.py", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-7sedlj4s\\Другой текущий каталог'

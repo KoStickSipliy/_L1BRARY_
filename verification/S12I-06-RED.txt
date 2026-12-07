@@ -1,0 +1,31 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+__ test_start_between_lock_and_listen_waits_or_takes_over_after_crash[False] __
+
+workers = <function workers.<locals>.start at 0x0000018D999637E0>
+owner_dies = False
+
+    @pytest.mark.parametrize("owner_dies", [False, True])
+    def test_start_between_lock_and_listen_waits_or_takes_over_after_crash(workers, owner_dies):
+        first = workers(mode="delay")
+        wait_for(lambda: (first.folder / "locked").exists())
+        second = workers()
+        time.sleep(.5)
+        assert second.process.poll() is None, second.output.read_text(encoding="utf-8")
+        if owner_dies:
+            first.process.kill()
+            first.process.wait(timeout=5)
+            wait_for(lambda: (second.folder / "ready").exists())
+            assert second.output.read_text(encoding="utf-8").strip() == "PRIMARY"
+        else:
+            (first.folder / "release").touch()
+>           assert second.process.wait(timeout=10) == 0
+E           AssertionError: assert 1 == 0
+E            +  where 1 = wait(timeout=10)
+E            +    where wait = <Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...>.wait
+E            +      where <Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...> = namespace(process=<Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...>, folder=WindowsPath...al\\Temp\\pytest-of-linar\\pytest-11\\test_start_between_lock_and_li0\\worker1\\output.txt' mode='w' encoding='utf-8'>).process
+
+tests\test_single_instance.py:179: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_start_between_lock_and_listen_waits_or_takes_over_after_crash[False]
+1 failed, 1 passed, 8 deselected in 2.54s

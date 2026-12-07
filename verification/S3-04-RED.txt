@@ -1,0 +1,19 @@
+.......F                                                                 [100%]
+================================== FAILURES ===================================
+__________ test_update_all_user_fields_preserves_metadata_and_delete __________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{ce227647-75f7-4e05-8853-9a738a2555c3}/Temp/pytest-of-linar/pytest-0/test_update_all_user_fields_pr0')
+
+    def test_update_all_user_fields_preserves_metadata_and_delete(tmp_path):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add({"title": "Книга", "author": "Автор"})
+        raw = dict(RAW)
+        assert store.get(original.id) == original  # changing form input writes nothing
+>       updated = store.update(original, raw)
+                  ^^^^^^^^^^^^
+E       AttributeError: 'Catalog' object has no attribute 'update'
+
+tests\test_catalog.py:94: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_catalog.py::test_update_all_user_fields_preserves_metadata_and_delete
+1 failed, 7 passed in 1.26s

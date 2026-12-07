@@ -1,0 +1,226 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py -q
+Exit code: 1
+
+.......................FFF...FFF.                                        [100%]
+================================== FAILURES ===================================
+________ test_json_syntax_constants_and_duplicate_keys_are_rejected[] _________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dd4461ef-2b3b-4e94-b431-cf1823857d19}/Temp/pytest-of-linar/pytest-0/test_json_syntax_constants_and0')
+text = ''
+
+    @pytest.mark.parametrize("text", ["", "{", "{} trailing", "NaN", "Infinity", "-Infinity",
+        '{"format_version":1,"format_version":1,"books":[]}',
+        '{"format_version":1,"books":[],"books":[]}',
+        json.dumps(document()).replace('"title": "', '"title":"Книга","title": "'),
+        '{"format_version":1,"books":[],"unknown":{"x":1,"x":2}}',
+    ])
+    def test_json_syntax_constants_and_duplicate_keys_are_rejected(tmp_path, text):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "bad.plbackup"
+        path.write_text(text, encoding="utf-8")
+        with pytest.raises(BackupError):
+>           read_backup(path)
+
+tests\test_backup.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\backup.py:45: in read_backup
+    document = json.load(source)
+               ^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:298: in load
+    return loads(fp.read(),
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x0000013CECA706E0>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\decoder.py:363: JSONDecodeError
+________ test_json_syntax_constants_and_duplicate_keys_are_rejected[{] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dd4461ef-2b3b-4e94-b431-cf1823857d19}/Temp/pytest-of-linar/pytest-0/test_json_syntax_constants_and1')
+text = '{'
+
+    @pytest.mark.parametrize("text", ["", "{", "{} trailing", "NaN", "Infinity", "-Infinity",
+        '{"format_version":1,"format_version":1,"books":[]}',
+        '{"format_version":1,"books":[],"books":[]}',
+        json.dumps(document()).replace('"title": "', '"title":"Книга","title": "'),
+        '{"format_version":1,"books":[],"unknown":{"x":1,"x":2}}',
+    ])
+    def test_json_syntax_constants_and_duplicate_keys_are_rejected(tmp_path, text):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "bad.plbackup"
+        path.write_text(text, encoding="utf-8")
+        with pytest.raises(BackupError):
+>           read_backup(path)
+
+tests\test_backup.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\backup.py:45: in read_backup
+    document = json.load(source)
+               ^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:298: in load
+    return loads(fp.read(),
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x0000013CECA706E0>, s = '{', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\decoder.py:361: JSONDecodeError
+___ test_json_syntax_constants_and_duplicate_keys_are_rejected[{} trailing] ___
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dd4461ef-2b3b-4e94-b431-cf1823857d19}/Temp/pytest-of-linar/pytest-0/test_json_syntax_constants_and2')
+text = '{} trailing'
+
+    @pytest.mark.parametrize("text", ["", "{", "{} trailing", "NaN", "Infinity", "-Infinity",
+        '{"format_version":1,"format_version":1,"books":[]}',
+        '{"format_version":1,"books":[],"books":[]}',
+        json.dumps(document()).replace('"title": "', '"title":"Книга","title": "'),
+        '{"format_version":1,"books":[],"unknown":{"x":1,"x":2}}',
+    ])
+    def test_json_syntax_constants_and_duplicate_keys_are_rejected(tmp_path, text):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "bad.plbackup"
+        path.write_text(text, encoding="utf-8")
+        with pytest.raises(BackupError):
+>           read_backup(path)
+
+tests\test_backup.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\backup.py:45: in read_backup
+    document = json.load(source)
+               ^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:298: in load
+    return loads(fp.read(),
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:352: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x0000013CECA706E0>
+s = '{} trailing'
+_w = <built-in method match of re.Pattern object at 0x0000013CECA3E260>
+
+    def decode(self, s, _w=WHITESPACE.match):
+        """Return the Python representation of ``s`` (a ``str`` instance
+        containing a JSON document).
+    
+        """
+        obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+        end = _w(s, end).end()
+        if end != len(s):
+>           raise JSONDecodeError("Extra data", s, end)
+E           json.decoder.JSONDecodeError: Extra data: line 1 column 4 (char 3)
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\decoder.py:348: JSONDecodeError
+_ test_json_syntax_constants_and_duplicate_keys_are_rejected[{"format_version":1,"format_version":1,"books":[]}] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dd4461ef-2b3b-4e94-b431-cf1823857d19}/Temp/pytest-of-linar/pytest-0/test_json_syntax_constants_and6')
+text = '{"format_version":1,"format_version":1,"books":[]}'
+
+    @pytest.mark.parametrize("text", ["", "{", "{} trailing", "NaN", "Infinity", "-Infinity",
+        '{"format_version":1,"format_version":1,"books":[]}',
+        '{"format_version":1,"books":[],"books":[]}',
+        json.dumps(document()).replace('"title": "', '"title":"Книга","title": "'),
+        '{"format_version":1,"books":[],"unknown":{"x":1,"x":2}}',
+    ])
+    def test_json_syntax_constants_and_duplicate_keys_are_rejected(tmp_path, text):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "bad.plbackup"
+        path.write_text(text, encoding="utf-8")
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:104: Failed
+_ test_json_syntax_constants_and_duplicate_keys_are_rejected[{"format_version":1,"books":[],"books":[]}] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dd4461ef-2b3b-4e94-b431-cf1823857d19}/Temp/pytest-of-linar/pytest-0/test_json_syntax_constants_and7')
+text = '{"format_version":1,"books":[],"books":[]}'
+
+    @pytest.mark.parametrize("text", ["", "{", "{} trailing", "NaN", "Infinity", "-Infinity",
+        '{"format_version":1,"format_version":1,"books":[]}',
+        '{"format_version":1,"books":[],"books":[]}',
+        json.dumps(document()).replace('"title": "', '"title":"Книга","title": "'),
+        '{"format_version":1,"books":[],"unknown":{"x":1,"x":2}}',
+    ])
+    def test_json_syntax_constants_and_duplicate_keys_are_rejected(tmp_path, text):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "bad.plbackup"
+        path.write_text(text, encoding="utf-8")
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:104: Failed
+______ test_json_syntax_constants_and_duplicate_keys_are_rejected[text8] ______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dd4461ef-2b3b-4e94-b431-cf1823857d19}/Temp/pytest-of-linar/pytest-0/test_json_syntax_constants_and8')
+text = '{"format_version": 1, "books": [{"title":"Книга","title": "\\u041a\\u043d\\u0438\\u0433\\u0430", "author": "\\u0410\\...ad", "rating": null, "note": null, "id": "12345678-1234-4234-8234-123456789abc", "added_at": "2020-01-02T03:04:05Z"}]}'
+
+    @pytest.mark.parametrize("text", ["", "{", "{} trailing", "NaN", "Infinity", "-Infinity",
+        '{"format_version":1,"format_version":1,"books":[]}',
+        '{"format_version":1,"books":[],"books":[]}',
+        json.dumps(document()).replace('"title": "', '"title":"Книга","title": "'),
+        '{"format_version":1,"books":[],"unknown":{"x":1,"x":2}}',
+    ])
+    def test_json_syntax_constants_and_duplicate_keys_are_rejected(tmp_path, text):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "bad.plbackup"
+        path.write_text(text, encoding="utf-8")
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:104: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_backup.py::test_json_syntax_constants_and_duplicate_keys_are_rejected[]
+FAILED tests/test_backup.py::test_json_syntax_constants_and_duplicate_keys_are_rejected[{]
+FAILED tests/test_backup.py::test_json_syntax_constants_and_duplicate_keys_are_rejected[{} trailing]
+FAILED tests/test_backup.py::test_json_syntax_constants_and_duplicate_keys_are_rejected[{"format_version":1,"format_version":1,"books":[]}]
+FAILED tests/test_backup.py::test_json_syntax_constants_and_duplicate_keys_are_rejected[{"format_version":1,"books":[],"books":[]}]
+FAILED tests/test_backup.py::test_json_syntax_constants_and_duplicate_keys_are_rejected[text8]
+6 failed, 27 passed in 1.24s

@@ -1,0 +1,73 @@
+.........F.FF......                                                      [100%]
+================================== FAILURES ===================================
+_ test_arrows_without_selection_choose_last_or_first_even_with_stale_current[False-16777235-2] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x27e27290700) at 0x0000027E27C81900>
+key = <Key.Key_Up: 16777235>, expected = 2, stale_current = False
+
+    @pytest.mark.parametrize("key,expected", [(Qt.Key_Up, 2), (Qt.Key_Down, 0)])
+    @pytest.mark.parametrize("stale_current", [False, True])
+    def test_arrows_without_selection_choose_last_or_first_even_with_stale_current(qapp, key, expected, stale_current):
+        view = table.BookTableView()
+        model = table.BookTableModel([book(), book(2), book(3)])
+        view.setModel(model)
+        view.setCurrentIndex(model.index(1, 0) if stale_current else QModelIndex())
+        view.clearSelection()
+        assert not view.selectionModel().hasSelection()
+        QTest.keyClick(view, key)
+>       assert [index.row() for index in view.selectionModel().selectedRows()] == [expected]
+E       assert [0] == [2]
+E         
+E         At index 0 diff: 0 != 2
+E         Use -v to get more diff
+
+tests\test_table.py:123: AssertionError
+_ test_arrows_without_selection_choose_last_or_first_even_with_stale_current[True-16777235-2] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x27e27290700) at 0x0000027E27C81900>
+key = <Key.Key_Up: 16777235>, expected = 2, stale_current = True
+
+    @pytest.mark.parametrize("key,expected", [(Qt.Key_Up, 2), (Qt.Key_Down, 0)])
+    @pytest.mark.parametrize("stale_current", [False, True])
+    def test_arrows_without_selection_choose_last_or_first_even_with_stale_current(qapp, key, expected, stale_current):
+        view = table.BookTableView()
+        model = table.BookTableModel([book(), book(2), book(3)])
+        view.setModel(model)
+        view.setCurrentIndex(model.index(1, 0) if stale_current else QModelIndex())
+        view.clearSelection()
+        assert not view.selectionModel().hasSelection()
+        QTest.keyClick(view, key)
+>       assert [index.row() for index in view.selectionModel().selectedRows()] == [expected]
+E       assert [0] == [2]
+E         
+E         At index 0 diff: 0 != 2
+E         Use -v to get more diff
+
+tests\test_table.py:123: AssertionError
+_ test_arrows_without_selection_choose_last_or_first_even_with_stale_current[True-16777237-0] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x27e27290700) at 0x0000027E27C81900>
+key = <Key.Key_Down: 16777237>, expected = 0, stale_current = True
+
+    @pytest.mark.parametrize("key,expected", [(Qt.Key_Up, 2), (Qt.Key_Down, 0)])
+    @pytest.mark.parametrize("stale_current", [False, True])
+    def test_arrows_without_selection_choose_last_or_first_even_with_stale_current(qapp, key, expected, stale_current):
+        view = table.BookTableView()
+        model = table.BookTableModel([book(), book(2), book(3)])
+        view.setModel(model)
+        view.setCurrentIndex(model.index(1, 0) if stale_current else QModelIndex())
+        view.clearSelection()
+        assert not view.selectionModel().hasSelection()
+        QTest.keyClick(view, key)
+>       assert [index.row() for index in view.selectionModel().selectedRows()] == [expected]
+E       assert [2] == [0]
+E         
+E         At index 0 diff: 2 != 0
+E         Use -v to get more diff
+
+tests\test_table.py:123: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_arrows_without_selection_choose_last_or_first_even_with_stale_current[False-16777235-2]
+FAILED tests/test_table.py::test_arrows_without_selection_choose_last_or_first_even_with_stale_current[True-16777235-2]
+FAILED tests/test_table.py::test_arrows_without_selection_choose_last_or_first_even_with_stale_current[True-16777237-0]
+3 failed, 16 passed in 0.93s

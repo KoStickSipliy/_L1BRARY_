@@ -1,0 +1,40 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_standard_tab_order_shift_tab_and_russian_control_labels -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_standard_tab_order_shift_tab_and_russian_control_labels _________
+
+store = <mylibrary.catalog.Catalog object at 0x0000026A2927F230>
+opened = [<mylibrary.main_window.MainWindow(0x26a25c0f740) at 0x0000026A2904FD40>]
+qapp = <PySide6.QtWidgets.QApplication(0x26a289d5fa0) at 0x0000026A2904DC00>
+
+    def test_standard_tab_order_shift_tab_and_russian_control_labels(store, opened, qapp):
+        seed_books(store)
+        window = open_window(store, opened)
+        window.activateWindow()
+        window.search.setFocus()
+        QTest.qWait(20)
+        assert window.search.hasFocus()
+        chain = [window.genre_filter, window.status_filter, window.year_from, window.year_to,
+                 window.sort_field, window.sort_direction, window.reset_button, window.add_button,
+                 window.import_button, window.export_all_button, window.export_selection_button,
+                 window.table, window.search]
+        for target in chain:
+            QTest.keyClick(qapp.focusWidget(), Qt.Key_Tab)
+            assert target.hasFocus()
+        QTest.keyClick(window.search, Qt.Key_Tab, Qt.ShiftModifier)
+        assert window.table.hasFocus()
+        QTest.keyClick(window.table, Qt.Key_Tab, Qt.ShiftModifier)
+        assert window.export_selection_button.hasFocus()
+        QTest.keyClick(window.import_button, Qt.Key_Tab, Qt.ShiftModifier)
+>       assert window.add_button.hasFocus()
+E       assert False
+E        +  where False = <built-in method hasFocus of PySide6.QtWidgets.QPushButton object at 0x0000026A2906C640>()
+E        +    where <built-in method hasFocus of PySide6.QtWidgets.QPushButton object at 0x0000026A2906C640> = <PySide6.QtWidgets.QPushButton(0x26a263a1530) at 0x0000026A2906C640>.hasFocus
+E        +      where <PySide6.QtWidgets.QPushButton(0x26a263a1530) at 0x0000026A2906C640> = <mylibrary.main_window.MainWindow(0x26a25c0f740) at 0x0000026A2904FD40>.add_button
+
+tests\test_main_window.py:351: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_standard_tab_order_shift_tab_and_russian_control_labels
+1 failed in 1.06s

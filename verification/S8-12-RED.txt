@@ -1,0 +1,36 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py::test_cancellation_requested_by_last_progress_callback_cannot_return_success -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_cancellation_requested_by_last_progress_callback_cannot_return_success _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{e3c35bd1-ba84-4566-8fa5-5f0d52979673}/Temp/pytest-of-linar/pytest-0/test_cancellation_requested_by0')
+
+    def test_cancellation_requested_by_last_progress_callback_cannot_return_success(tmp_path):
+        content = HEADER + b"\nA;B;;;;;\n"
+        full_updates = 0
+        cancel = False
+        def progress(processed, total):
+            nonlocal full_updates, cancel
+            if processed == len(content):
+                full_updates += 1
+                cancel = full_updates == 3
+        result = check_file(tmp_path, content, progress=progress, cancelled=lambda: cancel)
+        assert cancel and full_updates == 3
+>       assert_cancelled(result)
+
+tests\test_csv_import.py:390: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = CsvResult(books=(BookData(title='A', author='B', year=None, genre=None, status='unread', rating=None, note=None),), bytes_read=52, record_count=1, complete=True, errors=(), total_errors=0, message='', syntax_error=None, cancelled=False)
+
+    def assert_cancelled(result):
+>       assert result.cancelled and not result.complete and not result.ok
+E       AssertionError: assert (False)
+E        +  where False = CsvResult(books=(BookData(title='A', author='B', year=None, genre=None, status='unread', rating=None, note=None),), bytes_read=52, record_count=1, complete=True, errors=(), total_errors=0, message='', syntax_error=None, cancelled=False).cancelled
+
+tests\test_csv_import.py:240: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_cancellation_requested_by_last_progress_callback_cannot_return_success
+1 failed in 0.56s

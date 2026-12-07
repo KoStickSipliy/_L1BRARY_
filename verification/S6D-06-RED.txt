@@ -1,0 +1,198 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py::test_real_failed_commit_keeps_form_and_input_then_retry_can_succeed tests/test_book_dialog.py::test_external_change_or_delete_does_not_overwrite_and_keeps_form_input -q
+Exit code: 1
+
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_real_failed_commit_keeps_form_and_input_then_retry_can_succeed[False] __
+
+store = <mylibrary.catalog.Catalog object at 0x0000027C64A596A0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x27c62752df0) at 0x0000027C64A78380>]
+editing = False
+
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_real_failed_commit_keeps_form_and_input_then_retry_can_succeed(store, dialogs, editing):
+        original = store.add({"title": "До", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="После", author="Новый", rating="5")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        reader = sqlite3.connect(store.path)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        store._connection.execute("PRAGMA busy_timeout=0")
+        try:
+            QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+            assert dialog.isVisible() and dialog.saved_book is None
+            assert dialog.raw_data() == before_input
+>           assert "База данных" in dialog.error_label.text()
+                                    ^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'BookDialog' object has no attribute 'error_label'
+
+tests\test_book_dialog.py:193: AttributeError
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 72, in _errors
+    yield
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 82, in _transaction
+    self._connection.execute("COMMIT")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\book_dialog.py", line 82, in _save
+    self.saved_book = (self.catalog.add(self.raw_data()) if self.original is None
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 88, in add
+    return self.add_many([raw])[0]
+           ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 97, in add_many
+    with self._transaction():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 78, in _transaction
+    with self._errors():
+         ~~~~~~~~~~~~^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 74, in _errors
+    raise CatalogError(self.path, error) from error
+mylibrary.catalog.CatalogError: База данных C:\Users\linar\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f4a9c0f0-a9f0-4b08-8790-c48a8369ac67}\Temp\pytest-of-linar\pytest-0\test_real_failed_commit_keeps_0\library.sqlite3: database is locked
+__ test_real_failed_commit_keeps_form_and_input_then_retry_can_succeed[True] __
+
+store = <mylibrary.catalog.Catalog object at 0x0000027C65757250>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x27c64d3a9e0) at 0x0000027C656D5580>]
+editing = True
+
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_real_failed_commit_keeps_form_and_input_then_retry_can_succeed(store, dialogs, editing):
+        original = store.add({"title": "До", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="После", author="Новый", rating="5")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        reader = sqlite3.connect(store.path)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        store._connection.execute("PRAGMA busy_timeout=0")
+        try:
+            QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+            assert dialog.isVisible() and dialog.saved_book is None
+            assert dialog.raw_data() == before_input
+>           assert "База данных" in dialog.error_label.text()
+                                    ^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'BookDialog' object has no attribute 'error_label'
+
+tests\test_book_dialog.py:193: AttributeError
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 72, in _errors
+    yield
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 82, in _transaction
+    self._connection.execute("COMMIT")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+sqlite3.OperationalError: database is locked
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\book_dialog.py", line 83, in _save
+    else self.catalog.update(self.original, self.raw_data()))
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 127, in update
+    with self._transaction():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 78, in _transaction
+    with self._errors():
+         ~~~~~~~~~~~~^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\.python\cpython-3.13.11-windows-x86_64-none\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 74, in _errors
+    raise CatalogError(self.path, error) from error
+mylibrary.catalog.CatalogError: База данных C:\Users\linar\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{f4a9c0f0-a9f0-4b08-8790-c48a8369ac67}\Temp\pytest-of-linar\pytest-0\test_real_failed_commit_keeps_1\library.sqlite3: database is locked
+_ test_external_change_or_delete_does_not_overwrite_and_keeps_form_input[change] _
+
+store = <mylibrary.catalog.Catalog object at 0x0000027C65B24550>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x27c64f450b0) at 0x0000027C65ABFB40>]
+external = 'change'
+
+    @pytest.mark.parametrize("external", ["change", "delete"])
+    def test_external_change_or_delete_does_not_overwrite_and_keeps_form_input(store, dialogs, external):
+        original = store.add({"title": "До", "author": "Автор"})
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка")
+        other = sqlite3.connect(store.path)
+        try:
+            if external == "change":
+                other.execute("UPDATE books SET note=? WHERE id=?", ("Внешняя правка", original.id))
+            else:
+                other.execute("DELETE FROM books WHERE id=?", (original.id,))
+            other.commit()
+        finally:
+            other.close()
+        before = store.all_books()
+        QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+>       assert dialog.error_label.text() == (
+               ^^^^^^^^^^^^^^^^^^
+            "Книга была изменена или удалена после открытия формы. Сохранение невозможно. "
+            "Закройте форму и откройте книгу заново")
+E       AttributeError: 'BookDialog' object has no attribute 'error_label'
+
+tests\test_book_dialog.py:222: AttributeError
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\book_dialog.py", line 83, in _save
+    else self.catalog.update(self.original, self.raw_data()))
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 129, in update
+    raise ConflictError()
+mylibrary.catalog.ConflictError: Книга была изменена или удалена после открытия формы. Сохранение невозможно. Закройте форму и откройте книгу заново
+_ test_external_change_or_delete_does_not_overwrite_and_keeps_form_input[delete] _
+
+store = <mylibrary.catalog.Catalog object at 0x0000027C6539B100>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x27c64f81200) at 0x0000027C65BD4D80>]
+external = 'delete'
+
+    @pytest.mark.parametrize("external", ["change", "delete"])
+    def test_external_change_or_delete_does_not_overwrite_and_keeps_form_input(store, dialogs, external):
+        original = store.add({"title": "До", "author": "Автор"})
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка")
+        other = sqlite3.connect(store.path)
+        try:
+            if external == "change":
+                other.execute("UPDATE books SET note=? WHERE id=?", ("Внешняя правка", original.id))
+            else:
+                other.execute("DELETE FROM books WHERE id=?", (original.id,))
+            other.commit()
+        finally:
+            other.close()
+        before = store.all_books()
+        QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+>       assert dialog.error_label.text() == (
+               ^^^^^^^^^^^^^^^^^^
+            "Книга была изменена или удалена после открытия формы. Сохранение невозможно. "
+            "Закройте форму и откройте книгу заново")
+E       AttributeError: 'BookDialog' object has no attribute 'error_label'
+
+tests\test_book_dialog.py:222: AttributeError
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\book_dialog.py", line 83, in _save
+    else self.catalog.update(self.original, self.raw_data()))
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\catalog.py", line 129, in update
+    raise ConflictError()
+mylibrary.catalog.ConflictError: Книга была изменена или удалена после открытия формы. Сохранение невозможно. Закройте форму и откройте книгу заново
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_real_failed_commit_keeps_form_and_input_then_retry_can_succeed[False]
+FAILED tests/test_book_dialog.py::test_real_failed_commit_keeps_form_and_input_then_retry_can_succeed[True]
+FAILED tests/test_book_dialog.py::test_external_change_or_delete_does_not_overwrite_and_keeps_form_input[change]
+FAILED tests/test_book_dialog.py::test_external_change_or_delete_does_not_overwrite_and_keeps_form_input[delete]
+4 failed in 0.96s

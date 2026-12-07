@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_windows_identity.py -q
+Exit code: 0
+
+....                                                                     [100%]
+4 passed in 0.22s

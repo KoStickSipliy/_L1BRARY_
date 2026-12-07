@@ -1,0 +1,220 @@
+{
+  "seed": 20261124,
+  "books": 10000,
+  "fixture_sha256": "4e4731be3a06d0ef0303fa8872e2646be365566fc3702de9dd6b8a9e9e241929",
+  "runs_per_scenario": 6,
+  "python": "3.13.11 (main, Jan 27 2026, 23:41:32) [MSC v.1944 64 bit (AMD64)]",
+  "qt": "6.10.2",
+  "sqlite": "3.50.4",
+  "os": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 8,
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "qt_platform": "windows",
+  "measurement": "single UI change to updated model and completed native viewport repaint; no coverage",
+  "hardware_acceptance": "OPEN: requires a separately documented 2-core/4GB/SSD control machine",
+  "completed": false,
+  "scenarios": [
+    {
+      "scenario": "search-title-common",
+      "base": {},
+      "changed_control": "search",
+      "value": "книга",
+      "rows": 2222,
+      "seconds": [
+        1.4655657999683172,
+        1.601637199986726,
+        1.6428490000544116,
+        1.5584430999588221,
+        1.5441670999862254,
+        1.8916095999302343
+      ],
+      "maximum": 1.8916095999302343,
+      "result_id_order_sha256": "fdd0c757a7c0313abc18a3e46b46400a38d311af139d2769d0714261fdf25db6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "search-title-rare",
+      "base": {},
+      "changed_control": "search",
+      "value": "Мастер 100",
+      "rows": 11,
+      "seconds": [
+        0.580143200000748,
+        0.5579034999245778,
+        0.5197007999522611,
+        0.5867428000783548,
+        0.49691620003432035,
+        0.5168267999542877
+      ],
+      "maximum": 0.5867428000783548,
+      "result_id_order_sha256": "d124f8a97950176b03e8e527407798a1e52dff67d48ff9bd4f2e7f90ca61d0c6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "search-title-none",
+      "base": {},
+      "changed_control": "search",
+      "value": "несуществующее название",
+      "rows": 0,
+      "seconds": [
+        0.3768276999471709,
+        0.3935910000000149,
+        0.3819437000202015,
+        0.411322099971585,
+        0.5252280000131577,
+        0.39990990003570914
+      ],
+      "maximum": 0.5252280000131577,
+      "result_id_order_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "viewport_paint_events": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "scenario": "search-author-common",
+      "base": {},
+      "changed_control": "search",
+      "value": "БОРИС",
+      "rows": 2500,
+      "seconds": [
+        2.1042936000740156,
+        1.557691700058058,
+        1.6618675999343395,
+        1.6577833999181166,
+        1.7502438999945298,
+        1.5138372998917475
+      ],
+      "maximum": 2.1042936000740156,
+      "result_id_order_sha256": "a356601ef9fded74840a20dedb44152703ee4876e037ddf30c709a186ab9e104",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "search-author-rare",
+      "base": {},
+      "changed_control": "search",
+      "value": "Редкий автор",
+      "rows": 1,
+      "seconds": [
+        0.42161469999700785,
+        0.3963523000711575,
+        0.7068388999905437,
+        0.6058049000566825,
+        0.45126349991187453,
+        0.37869200005661696
+      ],
+      "maximum": 0.7068388999905437,
+      "result_id_order_sha256": "275016e227aa1a2da491eca03aa685c8e1caedc0c8d77f2406f2b7f2eca07de6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "search-author-none",
+      "base": {},
+      "changed_control": "search",
+      "value": "несуществующий автор",
+      "rows": 0,
+      "seconds": [
+        0.35611399996560067,
+        0.3549949999433011,
+        0.35410860006231815,
+        0.36370410001836717,
+        0.4572753000538796,
+        0.36933909996878356
+      ],
+      "maximum": 0.4572753000538796,
+      "result_id_order_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "viewport_paint_events": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "scenario": "genre",
+      "base": {},
+      "changed_control": "genre",
+      "value": "Роман",
+      "rows": 3336,
+      "seconds": [
+        1.4692343999631703,
+        1.4867966000456363,
+        1.4832457000156865,
+        1.4416284000035375,
+        1.538044499931857,
+        1.5050719999708235
+      ],
+      "maximum": 1.538044499931857,
+      "result_id_order_sha256": "4bc2119b84b25bfa75f25828d92e43330665077b5c0578aa642660c1be85f0d7",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "status-unread",
+      "base": {},
+      "changed_control": "status",
+      "value": "unread",
+      "rows": 3334,
+      "seconds": [
+        1.4890136999310926,
+        1.3950513999443501,
+        1.4026850999798626,
+        1.4572509999852628,
+        1.4939833000535145,
+        1.4019391000038013
+      ],
+      "maximum": 1.4939833000535145,
+      "result_id_order_sha256": "9936c3c89d5df6448995288b6c1ad2f38490372f35121a37faf5d73b6e351069",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "maximum_seconds": 2.1042936000740156,
+  "all_measured_under_2_seconds": false
+}

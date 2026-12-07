@@ -1,0 +1,21 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_each_window_starts_with_clear_controls_and_no_selection -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_each_window_starts_with_clear_controls_and_no_selection _________
+
+store = <mylibrary.catalog.Catalog object at 0x000002743B0C16A0>
+opened = [<mylibrary.main_window.MainWindow(0x274389cd090) at 0x000002743BCA87C0>]
+
+    def test_each_window_starts_with_clear_controls_and_no_selection(store, opened):
+        store.add({"title": "Книга", "author": "Автор", "genre": "Роман"})
+        first = open_window(store, opened)
+>       assert first.search.text() == ""
+               ^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'search'
+
+tests\test_main_window.py:50: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_each_window_starts_with_clear_controls_and_no_selection
+1 failed in 0.74s

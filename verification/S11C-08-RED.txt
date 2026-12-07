@@ -1,0 +1,24 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py::test_excessive_json_nesting_has_russian_backup_error -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_excessive_json_nesting_has_russian_backup_error _____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{01f77233-7bdd-4e80-8bbd-d4598f6b1ca9}/Temp/pytest-of-linar/pytest-0/test_excessive_json_nesting_ha0')
+
+    def test_excessive_json_nesting_has_russian_backup_error(tmp_path):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "nested.plbackup"
+        path.write_text("[" * 2000 + "]" * 2000, encoding="utf-8")
+>       with pytest.raises(BackupError, match="Слишком большая вложенность JSON"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Слишком большая вложенность JSON'
+E         Actual message: 'Резервная копия C:\\Users\\linar\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{01f77233-7bdd-4e80-8bbd-d4598f6b1ca9}\\Temp\\pytest-of-linar\\pytest-0\\test_excessive_json_nesting_ha0\\nested.plbackup: Корень: отсутствующие или неизвестные ключи либо неверный тип объекта'
+
+tests\test_backup.py:269: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_backup.py::test_excessive_json_nesting_has_russian_backup_error
+1 failed in 0.64s

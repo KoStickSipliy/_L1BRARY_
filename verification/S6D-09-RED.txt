@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py::test_russian_accessible_names_initial_title_focus_and_tab_chain tests/test_book_dialog.py::test_equivalent_normalized_input_and_restored_values_do_not_prompt -q
+Exit code: 1
+
+F..                                                                      [100%]
+================================== FAILURES ===================================
+_______ test_russian_accessible_names_initial_title_focus_and_tab_chain _______
+
+store = <mylibrary.catalog.Catalog object at 0x0000010D6DFAD6A0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x10d6b5a11d0) at 0x0000010D6EB61E80>]
+qapp = <PySide6.QtWidgets.QApplication(0x10d6e32c630) at 0x0000010D6EB60600>
+
+    def test_russian_accessible_names_initial_title_focus_and_tab_chain(store, dialogs, qapp):
+        from mylibrary.validation import LABELS
+        dialog = open_dialog(store, dialogs)
+        dialog.activateWindow()
+        QTest.qWait(20)
+>       assert dialog.fields["title"].hasFocus()
+E       assert False
+E        +  where False = <built-in method hasFocus of PySide6.QtWidgets.QLineEdit object at 0x0000010D6EB33D00>()
+E        +    where <built-in method hasFocus of PySide6.QtWidgets.QLineEdit object at 0x0000010D6EB33D00> = <PySide6.QtWidgets.QLineEdit(0x10d6b5f8980) at 0x0000010D6EB33D00>.hasFocus
+
+tests\test_book_dialog.py:323: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_russian_accessible_names_initial_title_focus_and_tab_chain
+1 failed, 2 passed in 0.87s

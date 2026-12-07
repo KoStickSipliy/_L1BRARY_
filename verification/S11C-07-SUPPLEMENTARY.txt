@@ -1,0 +1,15 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py --cov=mylibrary.backup --cov-branch --cov-report=term-missing --cov-fail-under=100 -q
+Exit code: 0
+
+........................................................................ [ 63%]
+..........................................                               [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.11-final-0 _______________
+
+Name                  Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------
+mylibrary\backup.py      82      0     30      0   100%
+-----------------------------------------------------------------
+TOTAL                    82      0     30      0   100%
+Required test coverage of 100% reached. Total coverage: 100.00%
+114 passed in 6.03s

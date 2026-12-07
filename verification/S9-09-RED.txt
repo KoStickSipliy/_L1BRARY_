@@ -1,0 +1,40 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_confirm_adds_checked_books_even_if_source_is_removed -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_confirm_adds_checked_books_even_if_source_is_removed __________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1a9107cb740) at 0x000001A911310BC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f28a5fcb-5bc2-4f3b-9181-4e6822074fd6}/Temp/pytest-of-linar/pytest-0/test_confirm_adds_checked_book0')
+
+    def test_confirm_adds_checked_books_even_if_source_is_removed(qapp, tmp_path):
+        source = tmp_path / "books.csv"
+        source.write_text("title;author;year;genre;status;rating;note\nA;B;;;;;\n", encoding="utf-8")
+        store = Catalog(tmp_path / "db")
+        dialog = ImportDialog(store.path, source)
+        dialog.show()
+        wait_for(lambda: dialog.confirm_button.isVisible())
+        source.unlink()
+        dialog.confirm_button.click()
+>       wait_for(lambda: dialog.message.text() == "Добавлено книг: 1")
+
+tests\test_import_dialog.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+predicate = <function test_confirm_adds_checked_books_even_if_source_is_removed.<locals>.<lambda> at 0x000001A911321D00>
+
+    def wait_for(predicate):
+        for _ in range(500):
+            if predicate():
+                return
+            QTest.qWait(10)
+>       assert predicate(), "Ожидаемое состояние диалога не наступило"
+E       AssertionError: Ожидаемое состояние диалога не наступило
+E       assert False
+E        +  where False = <function test_confirm_adds_checked_books_even_if_source_is_removed.<locals>.<lambda> at 0x000001A911321D00>()
+
+tests\test_import_dialog.py:15: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_confirm_adds_checked_books_even_if_source_is_removed
+1 failed in 9.22s

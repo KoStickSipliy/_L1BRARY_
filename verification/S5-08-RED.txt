@@ -1,0 +1,43 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_single_row_selection_controls_edit_and_delete_availability tests/test_main_window.py::test_sort_and_filter_keep_selected_uuid_only_while_visible -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_single_row_selection_controls_edit_and_delete_availability _______
+
+store = <mylibrary.catalog.Catalog object at 0x00000201BA2F56A0>
+opened = [<mylibrary.main_window.MainWindow(0x201b73e1e60) at 0x00000201BAD03B80>]
+
+    def test_single_row_selection_controls_edit_and_delete_availability(store, opened):
+        store.add_many([{"title": "Совпадение", "author": "Автор"}] * 2)
+        window = open_window(store, opened)
+        click_row(window, 0)
+        assert window.selected_id == window.model.books[0].id
+>       assert window.edit_button.isEnabled() and window.delete_button.isEnabled()
+E       assert (False)
+E        +  where False = <built-in method isEnabled of PySide6.QtWidgets.QPushButton object at 0x00000201BB2F6B40>()
+E        +    where <built-in method isEnabled of PySide6.QtWidgets.QPushButton object at 0x00000201BB2F6B40> = <PySide6.QtWidgets.QPushButton(0x201b8335cf0) at 0x00000201BB2F6B40>.isEnabled
+E        +      where <PySide6.QtWidgets.QPushButton(0x201b8335cf0) at 0x00000201BB2F6B40> = <mylibrary.main_window.MainWindow(0x201b73e1e60) at 0x00000201BAD03B80>.edit_button
+
+tests\test_main_window.py:242: AssertionError
+_________ test_sort_and_filter_keep_selected_uuid_only_while_visible __________
+
+store = <mylibrary.catalog.Catalog object at 0x00000201BB3D4690>
+opened = [<mylibrary.main_window.MainWindow(0x201b820a980) at 0x00000201BB3FBE40>]
+
+    def test_sort_and_filter_keep_selected_uuid_only_while_visible(store, opened):
+        _, second, _ = seed_books(store)
+        window = open_window(store, opened)
+        click_row(window, 1)
+        assert window.selected_id == second.id
+        choose(window.sort_field, "author")
+>       assert window.selected_id == second.id
+E       AssertionError: assert None == 'f23b3d88-bf8e-4e53-8b40-be184dc5b84f'
+E        +  where None = <mylibrary.main_window.MainWindow(0x201b820a980) at 0x00000201BB3FBE40>.selected_id
+E        +  and   'f23b3d88-bf8e-4e53-8b40-be184dc5b84f' = Book(title='Ёлка', author='Петров; Сидоров', year=2000, genre='Сказка', status='reading', rating=2, note=None, id='f23b3d88-bf8e-4e53-8b40-be184dc5b84f', added_at=datetime.datetime(2026, 11, 18, 9, 46, 46, tzinfo=datetime.timezone.utc)).id
+
+tests\test_main_window.py:258: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_single_row_selection_controls_edit_and_delete_availability
+FAILED tests/test_main_window.py::test_sort_and_filter_keep_selected_uuid_only_while_visible
+2 failed in 0.90s

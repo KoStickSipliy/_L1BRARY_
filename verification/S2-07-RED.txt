@@ -1,0 +1,28 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 91%]
+....F
+================================== FAILURES ===================================
+__________________ test_note_line_endings_before_trim[\r\n] ___________________
+
+ending = '\r\n'
+
+    @pytest.mark.parametrize("ending", ["\r\n", "\r", "\n"])
+    def test_note_line_endings_before_trim(ending):
+        value = ending + "строка 1" + ending + ending + "строка 2" + ending
+        book = validate_book({"title": "Книга", "author": "Автор", "note": value})
+>       assert book.note == "строка 1\n\nстрока 2"
+E       AssertionError: assert 'строка 1\r\n\r\nстрока 2' == 'строка 1\n\nстрока 2'
+E         
+E         - строка 1
+E         + строка 1
+E         ?         +
+E         - 
+E         + 
+E           строка 2
+
+tests\test_validation.py:105: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_note_line_endings_before_trim[\r\n] - A...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 76 passed in 2.18s

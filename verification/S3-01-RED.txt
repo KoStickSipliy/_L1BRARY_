@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________________ test_first_start_creates_empty_database ___________________
+
+isolated_appdata = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{6b9d7b22-037f-4c35-9514-351fb21f160d}/Temp/pytest-of-linar/pytest-0/test_first_start_creates_empty0/local-app-data')
+
+    def test_first_start_creates_empty_database(isolated_appdata):
+>       store = catalog.Catalog()
+                ^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'Catalog'
+
+tests\test_catalog.py:19: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_catalog.py::test_first_start_creates_empty_database - Attri...
+1 failed in 0.58s

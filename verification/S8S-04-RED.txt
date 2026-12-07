@@ -1,0 +1,145 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_syntax.py::test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records tests/test_csv_syntax.py::test_checkpoint_exception_stops_before_later_syntax_error_and_is_not_wrapped tests/test_csv_syntax.py::test_checkpoint_exception_before_first_record_keeps_generator_lazy -q
+Exit code: 1
+
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+_ test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[-offsets0] _
+
+text = '', offsets = [0]
+
+    @pytest.mark.parametrize("text,offsets", [("", [0]), ("a;b", [0, 3]),
+        ("a" * 10000, [0, 4096, 8192, 10000]), ('"' + "a" * 10000 + '"', [0, 4096, 8192, 10002])])
+    def test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records(text, offsets):
+        observed = []
+        parse(text, observed.append)
+>       assert observed == offsets
+E       assert [] == [0]
+E         
+E         Right contains one more item: 0
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:85: AssertionError
+_ test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[a;b-offsets1] _
+
+text = 'a;b', offsets = [0, 3]
+
+    @pytest.mark.parametrize("text,offsets", [("", [0]), ("a;b", [0, 3]),
+        ("a" * 10000, [0, 4096, 8192, 10000]), ('"' + "a" * 10000 + '"', [0, 4096, 8192, 10002])])
+    def test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records(text, offsets):
+        observed = []
+        parse(text, observed.append)
+>       assert observed == offsets
+E       assert [] == [0, 3]
+E         
+E         Right contains 2 more items, first extra item: 0
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:85: AssertionError
+_ test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[text2-offsets2] _
+
+text = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+offsets = [0, 4096, 8192, 10000]
+
+    @pytest.mark.parametrize("text,offsets", [("", [0]), ("a;b", [0, 3]),
+        ("a" * 10000, [0, 4096, 8192, 10000]), ('"' + "a" * 10000 + '"', [0, 4096, 8192, 10002])])
+    def test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records(text, offsets):
+        observed = []
+        parse(text, observed.append)
+>       assert observed == offsets
+E       assert [] == [0, 4096, 8192, 10000]
+E         
+E         Right contains 4 more items, first extra item: 0
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:85: AssertionError
+_ test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[text3-offsets3] _
+
+text = '"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"'
+offsets = [0, 4096, 8192, 10002]
+
+    @pytest.mark.parametrize("text,offsets", [("", [0]), ("a;b", [0, 3]),
+        ("a" * 10000, [0, 4096, 8192, 10000]), ('"' + "a" * 10000 + '"', [0, 4096, 8192, 10002])])
+    def test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records(text, offsets):
+        observed = []
+        parse(text, observed.append)
+>       assert observed == offsets
+E       assert [] == [0, 4096, 8192, 10002]
+E         
+E         Right contains 4 more items, first extra item: 0
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:85: AssertionError
+_ test_checkpoint_exception_stops_before_later_syntax_error_and_is_not_wrapped _
+
+    def test_checkpoint_exception_stops_before_later_syntax_error_and_is_not_wrapped():
+        class Cancelled(Exception):
+            pass
+        observed = []
+        def cancel(offset):
+            observed.append(offset)
+            if offset >= 4096:
+                raise Cancelled("Стоп")
+        with pytest.raises(Cancelled, match="Стоп"):
+>           parse("a" * 5000 + '"', cancel)
+
+tests\test_csv_syntax.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_syntax.py:8: in parse
+    return list(records(text, checkpoint))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"'
+checkpoint = <function test_checkpoint_exception_stops_before_later_syntax_error_and_is_not_wrapped.<locals>.cancel at 0x000001ED7711DA80>
+
+    def records(text, checkpoint=None):
+        offset = record_offset = 0
+        line = start_line = 1
+        fields, value = [], []
+        state = "start"
+        while offset < len(text):
+            character = text[offset]
+            if state == "quoted":
+                if character == '"':
+                    state = "closed"
+                    offset += 1
+                    continue
+                if character == "\r" and text[offset:offset + 2] == "\r\n":
+                    value.append("\r\n")
+                    offset += 2
+                    line += 1
+                    continue
+                if character in "\r\n":
+                    line += 1
+                value.append(character)
+                offset += 1
+                continue
+            if state == "closed" and character == '"':
+                value.append('"')
+                state = "quoted"
+            elif character == '"':
+                if state != "start":
+>                   raise CsvSyntaxError(line, start_line, "Кавычка допустима только в начале поля")
+E                   mylibrary.csv_syntax.CsvSyntaxError: Строка 1, начало записи 1: Кавычка допустима только в начале поля
+
+mylibrary\csv_syntax.py:50: CsvSyntaxError
+_____ test_checkpoint_exception_before_first_record_keeps_generator_lazy ______
+
+    def test_checkpoint_exception_before_first_record_keeps_generator_lazy():
+        from mylibrary.csv_syntax import records
+        def cancel(_offset):
+            raise InterruptedError("Отмена")
+        iterator = records("a;b", cancel)
+>       with pytest.raises(InterruptedError, match="Отмена"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InterruptedError
+
+tests\test_csv_syntax.py:106: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_csv_syntax.py::test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[-offsets0]
+FAILED tests/test_csv_syntax.py::test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[a;b-offsets1]
+FAILED tests/test_csv_syntax.py::test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[text2-offsets2]
+FAILED tests/test_csv_syntax.py::test_checkpoint_reports_character_offsets_for_cancellation_inside_long_records[text3-offsets3]
+FAILED tests/test_csv_syntax.py::test_checkpoint_exception_stops_before_later_syntax_error_and_is_not_wrapped
+FAILED tests/test_csv_syntax.py::test_checkpoint_exception_before_first_record_keeps_generator_lazy
+6 failed in 0.51s

@@ -1,0 +1,201 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators tests/test_note_edit.py::test_replace_selection_and_undo_redo_keep_separators_and_emoji -q
+Exit code: 1
+
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_ test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[0] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1aec0512f40) at 0x000001AEC371AD00>
+position = 0
+
+    @pytest.mark.parametrize("position", [0, 2, 3, 4, 5, 6])
+    def test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators(note, position):
+        initial = "😀A\u2029B\nC"
+        note.setPlainText(initial)
+        cursor = note.textCursor()
+        cursor.setPosition(len(initial[:position].encode("utf-16-le")) // 2)
+        note.setTextCursor(cursor)
+        insertion = "😀\u2028\u2029\u00a0\ufdd0\ufffe"
+        note.insertPlainText(insertion)
+>       assert note.toPlainText() == initial[:position] + insertion + initial[position:]
+E       AssertionError: assert '😀\u2028\n\xa...\u2029B\nC\nC' == '😀\u2028\u202...\u2029B\nC\nC'
+E         
+E           😀
+E         
+E         - 
+E         
+E         + 
+E         +  ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:43: AssertionError
+_ test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[2] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1aec2ef5a50) at 0x000001AEC371AB80>
+position = 2
+
+    @pytest.mark.parametrize("position", [0, 2, 3, 4, 5, 6])
+    def test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators(note, position):
+        initial = "😀A\u2029B\nC"
+        note.setPlainText(initial)
+        cursor = note.textCursor()
+        cursor.setPosition(len(initial[:position].encode("utf-16-le")) // 2)
+        note.setTextCursor(cursor)
+        insertion = "😀\u2028\u2029\u00a0\ufdd0\ufffe"
+        note.insertPlainText(insertion)
+>       assert note.toPlainText() == initial[:position] + insertion + initial[position:]
+E       AssertionError: assert '😀A😀\u2028\n\...\u2029B\nC\nC' == '😀A😀\u2028\u2...\u2029B\nC\nC'
+E         
+E           😀A😀
+E         
+E         - 
+E         
+E         -  ﷐￾
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:43: AssertionError
+_ test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[3] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1aec0a48c30) at 0x000001AEC3B95A40>
+position = 3
+
+    @pytest.mark.parametrize("position", [0, 2, 3, 4, 5, 6])
+    def test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators(note, position):
+        initial = "😀A\u2029B\nC"
+        note.setPlainText(initial)
+        cursor = note.textCursor()
+        cursor.setPosition(len(initial[:position].encode("utf-16-le")) // 2)
+        note.setTextCursor(cursor)
+        insertion = "😀\u2028\u2029\u00a0\ufdd0\ufffe"
+        note.insertPlainText(insertion)
+>       assert note.toPlainText() == initial[:position] + insertion + initial[position:]
+E       AssertionError: assert '😀A\u2029😀\u2...\ufffeB\nC\nC' == '😀A\u2029😀\u2...\ufffeB\nC\nC'
+E         
+E           😀A
+E         
+E         - 😀
+E         
+E         - 
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:43: AssertionError
+_ test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[4] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1aec03892e0) at 0x000001AEC3B27A40>
+position = 4
+
+    @pytest.mark.parametrize("position", [0, 2, 3, 4, 5, 6])
+    def test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators(note, position):
+        initial = "😀A\u2029B\nC"
+        note.setPlainText(initial)
+        cursor = note.textCursor()
+        cursor.setPosition(len(initial[:position].encode("utf-16-le")) // 2)
+        note.setTextCursor(cursor)
+        insertion = "😀\u2028\u2029\u00a0\ufdd0\ufffe"
+        note.insertPlainText(insertion)
+>       assert note.toPlainText() == initial[:position] + insertion + initial[position:]
+E       AssertionError: assert '😀A\u2029B😀\u...n\ufffe\nC\nC' == '😀A\u2029B😀\u...0\ufffe\nC\nC'
+E         
+E           😀A
+E         
+E           B😀
+E         
+E         - 
+E         ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:43: AssertionError
+_ test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[5] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1aec08c1ae0) at 0x000001AEC3B83280>
+position = 5
+
+    @pytest.mark.parametrize("position", [0, 2, 3, 4, 5, 6])
+    def test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators(note, position):
+        initial = "😀A\u2029B\nC"
+        note.setPlainText(initial)
+        cursor = note.textCursor()
+        cursor.setPosition(len(initial[:position].encode("utf-16-le")) // 2)
+        note.setTextCursor(cursor)
+        insertion = "😀\u2028\u2029\u00a0\ufdd0\ufffe"
+        note.insertPlainText(insertion)
+>       assert note.toPlainText() == initial[:position] + insertion + initial[position:]
+E       AssertionError: assert '😀A\u2029B\n😀...ufffeC\ufffeC' == '😀A\u2029B\n😀...ufffeC\ufffeC'
+E         
+E           😀A
+E         
+E           B
+E           😀
+E         
+E         - ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:43: AssertionError
+_ test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[6] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1aec01dcc70) at 0x000001AEC3BA6100>
+position = 6
+
+    @pytest.mark.parametrize("position", [0, 2, 3, 4, 5, 6])
+    def test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators(note, position):
+        initial = "😀A\u2029B\nC"
+        note.setPlainText(initial)
+        cursor = note.textCursor()
+        cursor.setPosition(len(initial[:position].encode("utf-16-le")) // 2)
+        note.setTextCursor(cursor)
+        insertion = "😀\u2028\u2029\u00a0\ufdd0\ufffe"
+        note.insertPlainText(insertion)
+>       assert note.toPlainText() == initial[:position] + insertion + initial[position:]
+E       AssertionError: assert '😀A\u2029B\nC...ufffe\n\ufffe' == '😀A\u2029B\nC...e\ufdd0\ufffe'
+E         
+E           😀A
+E         
+E           B
+E           C😀
+E         
+E         - ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:43: AssertionError
+_______ test_replace_selection_and_undo_redo_keep_separators_and_emoji ________
+
+note = <mylibrary.note_edit.NoteEdit(0x1aec0381d20) at 0x000001AEC3B95980>
+
+    def test_replace_selection_and_undo_redo_keep_separators_and_emoji(note):
+        initial = "😀A\u2029B\u2028C\nD"
+        note.setPlainText(initial)
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        cursor.setPosition(6, QTextCursor.KeepAnchor)
+        note.setTextCursor(cursor)
+        note.insertPlainText("новый\u2029\u2028")
+>       assert note.toPlainText() == "😀новый\u2029\u2028C\nD"
+E       AssertionError: assert '😀новый\n\u2028C\nD' == '😀новый\u2029\u2028C\nD'
+E         
+E         - 😀новый
+E         
+E         ?       ^
+E         + 😀новый
+E         ?       ^
+E           ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[0]
+FAILED tests/test_note_edit.py::test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[2]
+FAILED tests/test_note_edit.py::test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[3]
+FAILED tests/test_note_edit.py::test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[4]
+FAILED tests/test_note_edit.py::test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[5]
+FAILED tests/test_note_edit.py::test_insert_plaintext_before_and_after_marker_preserves_new_plain_separators[6]
+FAILED tests/test_note_edit.py::test_replace_selection_and_undo_redo_keep_separators_and_emoji
+7 failed in 0.92s

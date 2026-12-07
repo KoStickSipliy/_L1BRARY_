@@ -1,0 +1,24 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_transaction.py::test_import_uses_checked_values_after_source_changes -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_import_uses_checked_values_after_source_changes _____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{eeca765a-9be9-4ccc-8e75-b696a5347a43}/Temp/pytest-of-linar/pytest-0/test_import_uses_checked_value0')
+
+    def test_import_uses_checked_values_after_source_changes(tmp_path):
+        source = tmp_path / "books.csv"
+        source.write_text("title;author;year;genre;status;rating;note\nКнига;Автор;2020;;read;4;Текст\n", encoding="utf-8")
+        checked = check_csv(source)
+        assert checked.ok
+        source.unlink()
+        store = Catalog(tmp_path / "catalog.sqlite3")
+>       imported = store.add_checked(checked.books)
+                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Catalog' object has no attribute 'add_checked'
+
+tests\test_import_transaction.py:29: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_import_transaction.py::test_import_uses_checked_values_after_source_changes
+1 failed in 2.17s

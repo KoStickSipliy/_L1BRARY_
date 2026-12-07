@@ -1,0 +1,45 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_year_controls_are_inclusive_and_combine_with_other_conditions tests/test_main_window.py::test_invalid_year_keeps_input_and_last_conditions_on_fresh_catalog -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_year_controls_are_inclusive_and_combine_with_other_conditions ______
+
+store = <mylibrary.catalog.Catalog object at 0x00000222CE9B16A0>
+opened = [<mylibrary.main_window.MainWindow(0x222cbae9b70) at 0x00000222CF6C8940>]
+
+    def test_year_controls_are_inclusive_and_combine_with_other_conditions(store, opened):
+        first, second, third = seed_books(store)
+        window = open_window(store, opened)
+        window.year_from.setText("001967")
+        window.year_to.setText("1967")
+>       assert visible_ids(window) == [first.id]
+E       AssertionError: assert ['eedca42e-e0...f8b52375f3b0'] == ['db53e71d-b9...f8b52375f3b0']
+E         
+E         At index 0 diff: 'eedca42e-e076-4e9d-9cc8-b1d75fe21c62' != 'db53e71d-b940-4dbb-8a47-f8b52375f3b0'
+E         Left contains 2 more items, first extra item: 'b8eebec3-3b7f-4457-8693-c585f8d98c11'
+E         Use -v to get more diff
+
+tests\test_main_window.py:122: AssertionError
+_____ test_invalid_year_keeps_input_and_last_conditions_on_fresh_catalog ______
+
+store = <mylibrary.catalog.Catalog object at 0x00000222CFAF3D90>
+opened = [<mylibrary.main_window.MainWindow(0x222cee073a0) at 0x00000222CE9CB480>]
+
+    def test_invalid_year_keeps_input_and_last_conditions_on_fresh_catalog(store, opened):
+        first, _, _ = seed_books(store)
+        window = open_window(store, opened)
+        window.year_from.setText("1960")
+        window.year_to.setText("1970")
+>       assert visible_ids(window) == [first.id]
+E       AssertionError: assert ['b46f7544-0b...bd91263fc301'] == ['32427d85-d7...bd91263fc301']
+E         
+E         At index 0 diff: 'b46f7544-0b78-402e-97db-cea4b6da5ef3' != '32427d85-d7d6-4bc3-a77d-bd91263fc301'
+E         Left contains 2 more items, first extra item: 'd8790062-98a2-4e34-b41c-a3345eef4039'
+E         Use -v to get more diff
+
+tests\test_main_window.py:147: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_year_controls_are_inclusive_and_combine_with_other_conditions
+FAILED tests/test_main_window.py::test_invalid_year_keeps_input_and_last_conditions_on_fresh_catalog
+2 failed in 0.82s

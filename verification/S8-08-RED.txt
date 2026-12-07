@@ -1,0 +1,49 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k record_limit or large_single -q
+Exit code: 1
+
+.F.F.                                                                    [100%]
+================================== FAILURES ===================================
+_ test_record_limit_counts_invalid_data_but_never_headers_or_blank_lines[10001-False] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{98d22383-96f6-49bc-8827-0fa81c9f2ff2}/Temp/pytest-of-linar/pytest-0/test_record_limit_counts_inval1')
+count = 10001, bad = False
+
+    @pytest.mark.parametrize("count,bad", [(10000, False), (10001, False), (10000, True), (10001, True)])
+    def test_record_limit_counts_invalid_data_but_never_headers_or_blank_lines(tmp_path, count, bad):
+        row = b";;;;;;\n" if bad else b"A;B;;;;;\n"
+        result = check_file(tmp_path, HEADER + b"\n" + (b" \t\n\n" + row) * count)
+        assert result.record_count == count
+        if count == 10000:
+            assert result.complete and result.total_errors == (20000 if bad else 0)
+            assert len(result.books) == (0 if bad else 10000)
+            assert result.ok == (not bad)
+        else:
+>           assert not result.complete and not result.ok and not result.books and not result.errors
+E           AssertionError: assert (not True)
+E            +  where True = CsvResult(books=(BookData(title='A', author='B', year=None, genre=None, status='unread', rating=None, note=None), Book...None)), bytes_read=130056, record_count=10001, complete=True, errors=(), total_errors=0, message='', syntax_error=None).complete
+
+tests\test_csv_import.py:189: AssertionError
+_ test_record_limit_counts_invalid_data_but_never_headers_or_blank_lines[10001-True] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{98d22383-96f6-49bc-8827-0fa81c9f2ff2}/Temp/pytest-of-linar/pytest-0/test_record_limit_counts_inval3')
+count = 10001, bad = True
+
+    @pytest.mark.parametrize("count,bad", [(10000, False), (10001, False), (10000, True), (10001, True)])
+    def test_record_limit_counts_invalid_data_but_never_headers_or_blank_lines(tmp_path, count, bad):
+        row = b";;;;;;\n" if bad else b"A;B;;;;;\n"
+        result = check_file(tmp_path, HEADER + b"\n" + (b" \t\n\n" + row) * count)
+        assert result.record_count == count
+        if count == 10000:
+            assert result.complete and result.total_errors == (20000 if bad else 0)
+            assert len(result.books) == (0 if bad else 10000)
+            assert result.ok == (not bad)
+        else:
+>           assert not result.complete and not result.ok and not result.books and not result.errors
+E           AssertionError: assert (not True)
+E            +  where True = CsvResult(books=(), bytes_read=110054, record_count=10001, complete=True, errors=(CsvIssue(record_start=4, field='titl...ssue(record_start=151, field='author', reason='обязательное поле')), total_errors=20002, message='', syntax_error=None).complete
+
+tests\test_csv_import.py:189: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_record_limit_counts_invalid_data_but_never_headers_or_blank_lines[10001-False]
+FAILED tests/test_csv_import.py::test_record_limit_counts_invalid_data_but_never_headers_or_blank_lines[10001-True]
+2 failed, 3 passed, 34 deselected in 1.70s

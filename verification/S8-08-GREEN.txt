@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -q
+Exit code: 0
+
+.......................................                                  [100%]
+39 passed in 8.32s

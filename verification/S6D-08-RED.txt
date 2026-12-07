@@ -1,0 +1,2488 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation -q
+Exit code: 1
+
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 90%]
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD79096A0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd523e7a0) at 0x000001FBD85ADF40>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD89F0190>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7d377a0) at 0x000001FBD82CB480>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD89F02D0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd5a07080) at 0x000001FBD8563100>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD82D3BB0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7c7b840) at 0x000001FBD86003C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD82D3100>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7c7b100) at 0x000001FBD8A9B680>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD89D9490>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7eebe80) at 0x000001FBD8A409C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD82E3680>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7eebcb0) at 0x000001FBD8B10D40>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD82E3CE0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7eec220) at 0x000001FBD8AB45C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = False, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD854E150>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7eeaa90) at 0x000001FBD8B102C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD854EA50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7eec790) at 0x000001FBD8B106C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AAA210>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7fd0fb0) at 0x000001FBD8B109C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AAB5C0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7fd2570) at 0x000001FBD8B4FE40>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AE42F0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7fd1350) at 0x000001FBD8B5B0C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AE5470>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7fd1180) at 0x000001FBD8B66940>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8B21230>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd803af60) at 0x000001FBD8B5AEC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AB8F50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd803b870) at 0x000001FBD8B67D00>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = True, answer = 'continue'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD7983D10>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd803bc10) at 0x000001FBD8A66B80>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD899ADB0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd803bde0) at 0x000001FBD8A66900>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD899B800>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7df09b0) at 0x000001FBD8A67BC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AB0E10>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7df1da0) at 0x000001FBD8B1D840>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AB1310>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7df1f70) at 0x000001FBD8A42E00>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8992D50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd7df1660) at 0x000001FBD8BA7600>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AFFED0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd80b0ec0) at 0x000001FBD8BB30C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AFC950>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd80b1f10) at 0x000001FBD856CA00>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = False, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AF9A90>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd80b1260) at 0x000001FBD856C5C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AFA4A0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd80b1d40) at 0x000001FBD856C4C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABD0D0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd80b1090) at 0x000001FBD8BE3E80>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABE210>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8123470) at 0x000001FBD8BEB0C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABEAB0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8123810) at 0x000001FBD8A8F980>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABCBF0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8123bb0) at 0x000001FBD8AF5EC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABF3B0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd81230d0) at 0x000001FBD89C09C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABE630>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f17450) at 0x000001FBD89EEF00>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = True, answer = 'discard'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC4C50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f17280) at 0x000001FBD89EFD40>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC5190>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f182d0) at 0x000001FBD8C0CB80>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC5C70>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f17b90) at 0x000001FBD8C21300>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC6270>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f47670) at 0x000001FBD8C270C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC67B0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f47840) at 0x000001FBD8C37500>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC6DB0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f47be0) at 0x000001FBD8C251C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC7350>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd8f48320) at 0x000001FBD8C40200>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC78F0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920ea90) at 0x000001FBD8C5BDC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = False, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC7DD0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920d870) at 0x000001FBD8B260C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC4530>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920bf10) at 0x000001FBD8B24100>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC6390>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920c0e0) at 0x000001FBD8ADEC40>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC5EB0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920c480) at 0x000001FBD8B07400>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC4DD0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920e8c0) at 0x000001FBD8BB1840>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC62D0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920da40) at 0x000001FBD8C6C640>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC4FB0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920bb70) at 0x000001FBD8BEFDC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABCB90>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd920dfb0) at 0x000001FBD9C6F480>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = True, answer = 'cross'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABF950>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9483c50) at 0x000001FBD8BED3C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C698B0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd94819e0) at 0x000001FBD8BED240>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C697F0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9483e20) at 0x000001FBD9C8B080>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C69C10>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9483a80) at 0x000001FBD8A66E80>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8ABEF30>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9482dd0) at 0x000001FBD8C20C80>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC5130>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd94838b0) at 0x000001FBD8AF4340>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC4050>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd94822f0) at 0x000001FBD8B8FB40>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC5310>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9480420) at 0x000001FBD9C94A40>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = False, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C68770>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd94807c0) at 0x000001FBD9C8A040>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C686B0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9446ef0) at 0x000001FBD8B345C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C696D0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9447290) at 0x000001FBD8B36500>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C6B3B0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9447ba0) at 0x000001FBD8A8C540>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C6BA10>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9447800) at 0x000001FBD9CC7640>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C6AC30>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd94479d0) at 0x000001FBD9CE0AC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C689B0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9447f40) at 0x000001FBD9CF7480>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C68350>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9446980) at 0x000001FBD9CE0FC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = True, answer = 'escape'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C68E30>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd94484b0) at 0x000001FBD8BB1C00>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C6AD50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9449c40) at 0x000001FBD8BB17C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C6BB90>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98ca150) at 0x000001FBD8B16600>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C6A3F0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98ca320) at 0x000001FBD8C26040>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC47D0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98cae00) at 0x000001FBD8AB5700>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC71D0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98ca6c0) at 0x000001FBD9D2F9C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C99850>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98c7230) at 0x000001FBD8B0B340>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C99D30>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98c9be0) at 0x000001FBD9D2CF00>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = False, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C9A2D0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98c9db0) at 0x000001FBD8B0A5C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = False, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C9A810>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd98c80b0) at 0x000001FBD9D53480>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = False, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C9ACF0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9e6ca10) at 0x000001FBD9D66EC0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = False, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C9B230>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9e6c840) at 0x000001FBD9D521C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = False, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-cancel] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8AC6BD0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9e6b0b0) at 0x000001FBD8A95D00>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'cancel', editing = True, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-escape] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD8C6B830>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9e6a7a0) at 0x000001FBD8BB0740>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'escape', editing = True, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-close] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C98170>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9e6cdb0) at 0x000001FBD8B437C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'close', editing = True, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+_ test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-altf4] _
+
+store = <mylibrary.catalog.Catalog object at 0x000001FBD9C98830>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1fbd9e6c2d0) at 0x000001FBD8B1E080>]
+qapp = <PySide6.QtWidgets.QApplication(0x1fbd7c648a0) at 0x000001FBD8287F40>
+method = 'altf4', editing = True, invalid = True, answer = 'enter'
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("invalid", [False, True])
+    @pytest.mark.parametrize("answer", ["continue", "discard", "cross", "escape", "enter"])
+    def test_close_with_changes_uses_exact_safe_confirmation(store, dialogs, qapp, method, editing, invalid, answer):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="Моя правка", year="+2000" if invalid else "2000")
+        before_input, before_catalog = dialog.raw_data(), store.all_books()
+        observed = []
+        arrange_confirmation(qapp, answer, observed)
+        request_close(dialog, method)
+        qapp.processEvents()
+>       assert observed == [{
+            "text": "Есть несохранённые изменения. Закрыть форму и потерять изменения?",
+            "buttons": {"Закрыть без сохранения", "Продолжить редактирование"},
+            "default": "Продолжить редактирование", "escape": "Продолжить редактирование"}]
+E       AssertionError: assert [None] == [{'text': 'Ес...актирование'}]
+E         
+E         At index 0 diff: None != {'text': 'Есть несохранённые изменения. Закрыть форму и потерять изменения?', 'buttons': {'Закрыть без сохранения', 'Продолжить редактирование'}, 'default': 'Продолжить редактирование', 'escape': 'Продолжить редактирование'}
+E         Use -v to get more diff
+
+tests\test_book_dialog.py:288: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-False-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[continue-True-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-False-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[discard-True-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-False-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[cross-True-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-False-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[escape-True-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-False-True-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-False-altf4]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-cancel]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-escape]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-close]
+FAILED tests/test_book_dialog.py::test_close_with_changes_uses_exact_safe_confirmation[enter-True-True-altf4]
+80 failed in 5.09s

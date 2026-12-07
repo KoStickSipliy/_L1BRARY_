@@ -1,0 +1,351 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_syntax.py -q
+Exit code: 1
+
+...........FFFFFFFFFFFFFFFFF.                                            [100%]
+================================== FAILURES ===================================
+_ test_strict_quoted_fields_semicolons_doubled_quotes_and_lf["a;b";"c""d";""-expected0] _
+
+text = '"a;b";"c""d";""', expected = [['a;b', 'c"d', '']]
+
+    @pytest.mark.parametrize("text,expected", [
+        ('"a;b";"c""d";""', [["a;b", 'c"d', ""]]),
+        ('"""a"""', [['"a"']]),
+        ('""', [[""]]),
+        ('";"', [[";"]]),
+        ('a;"b\nc";d\nz;q', [["a", "b\nc", "d"], ["z", "q"]]),
+        ('" \t\u00a0 "', [[" \t\u00a0 "]]),
+    ])
+    def test_strict_quoted_fields_semicolons_doubled_quotes_and_lf(text, expected):
+        actual = parse(text)
+>       assert [row.fields for row in actual] == expected
+E       assert [['"a', 'b"', '"c""d"', '""']] == [['a;b', 'c"d', '']]
+E         
+E         At index 0 diff: ['"a', 'b"', '"c""d"', '""'] != ['a;b', 'c"d', '']
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:53: AssertionError
+_ test_strict_quoted_fields_semicolons_doubled_quotes_and_lf["""a"""-expected1] _
+
+text = '"""a"""', expected = [['"a"']]
+
+    @pytest.mark.parametrize("text,expected", [
+        ('"a;b";"c""d";""', [["a;b", 'c"d', ""]]),
+        ('"""a"""', [['"a"']]),
+        ('""', [[""]]),
+        ('";"', [[";"]]),
+        ('a;"b\nc";d\nz;q', [["a", "b\nc", "d"], ["z", "q"]]),
+        ('" \t\u00a0 "', [[" \t\u00a0 "]]),
+    ])
+    def test_strict_quoted_fields_semicolons_doubled_quotes_and_lf(text, expected):
+        actual = parse(text)
+>       assert [row.fields for row in actual] == expected
+E       assert [['"""a"""']] == [['"a"']]
+E         
+E         At index 0 diff: ['"""a"""'] != ['"a"']
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:53: AssertionError
+__ test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[""-expected2] ___
+
+text = '""', expected = [['']]
+
+    @pytest.mark.parametrize("text,expected", [
+        ('"a;b";"c""d";""', [["a;b", 'c"d', ""]]),
+        ('"""a"""', [['"a"']]),
+        ('""', [[""]]),
+        ('";"', [[";"]]),
+        ('a;"b\nc";d\nz;q', [["a", "b\nc", "d"], ["z", "q"]]),
+        ('" \t\u00a0 "', [[" \t\u00a0 "]]),
+    ])
+    def test_strict_quoted_fields_semicolons_doubled_quotes_and_lf(text, expected):
+        actual = parse(text)
+>       assert [row.fields for row in actual] == expected
+E       assert [['""']] == [['']]
+E         
+E         At index 0 diff: ['""'] != ['']
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:53: AssertionError
+__ test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[";"-expected3] __
+
+text = '";"', expected = [[';']]
+
+    @pytest.mark.parametrize("text,expected", [
+        ('"a;b";"c""d";""', [["a;b", 'c"d', ""]]),
+        ('"""a"""', [['"a"']]),
+        ('""', [[""]]),
+        ('";"', [[";"]]),
+        ('a;"b\nc";d\nz;q', [["a", "b\nc", "d"], ["z", "q"]]),
+        ('" \t\u00a0 "', [[" \t\u00a0 "]]),
+    ])
+    def test_strict_quoted_fields_semicolons_doubled_quotes_and_lf(text, expected):
+        actual = parse(text)
+>       assert [row.fields for row in actual] == expected
+E       assert [['"', '"']] == [[';']]
+E         
+E         At index 0 diff: ['"', '"'] != [';']
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:53: AssertionError
+_ test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[a;"b\nc";d\nz;q-expected4] _
+
+text = 'a;"b\nc";d\nz;q', expected = [['a', 'b\nc', 'd'], ['z', 'q']]
+
+    @pytest.mark.parametrize("text,expected", [
+        ('"a;b";"c""d";""', [["a;b", 'c"d', ""]]),
+        ('"""a"""', [['"a"']]),
+        ('""', [[""]]),
+        ('";"', [[";"]]),
+        ('a;"b\nc";d\nz;q', [["a", "b\nc", "d"], ["z", "q"]]),
+        ('" \t\u00a0 "', [[" \t\u00a0 "]]),
+    ])
+    def test_strict_quoted_fields_semicolons_doubled_quotes_and_lf(text, expected):
+        actual = parse(text)
+>       assert [row.fields for row in actual] == expected
+E       assert [['a', '"b'],...], ['z', 'q']] == [['a', 'b\nc'...], ['z', 'q']]
+E         
+E         At index 0 diff: ['a', '"b'] != ['a', 'b\nc', 'd']
+E         Left contains one more item: ['z', 'q']
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:53: AssertionError
+_ test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[" \t\xa0 "-expected5] _
+
+text = '" \t\xa0 "', expected = [[' \t\xa0 ']]
+
+    @pytest.mark.parametrize("text,expected", [
+        ('"a;b";"c""d";""', [["a;b", 'c"d', ""]]),
+        ('"""a"""', [['"a"']]),
+        ('""', [[""]]),
+        ('";"', [[";"]]),
+        ('a;"b\nc";d\nz;q', [["a", "b\nc", "d"], ["z", "q"]]),
+        ('" \t\u00a0 "', [[" \t\u00a0 "]]),
+    ])
+    def test_strict_quoted_fields_semicolons_doubled_quotes_and_lf(text, expected):
+        actual = parse(text)
+>       assert [row.fields for row in actual] == expected
+E       assert [['" \t\xa0 "']] == [[' \t\xa0 ']]
+E         
+E         At index 0 diff: ['" \t\xa0 "'] != [' \t\xa0 ']
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:53: AssertionError
+____ test_multiline_quoted_preserves_all_breaks_and_counts_physical_lines _____
+
+    def test_multiline_quoted_preserves_all_breaks_and_counts_physical_lines():
+        text = 'a;"b\r\nc\rd\n\ne";x\r\nz'
+>       actual = parse(text)
+                 ^^^^^^^^^^^
+
+tests\test_csv_syntax.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_syntax.py:8: in parse
+    return list(records(text, checkpoint))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'a;"b\r\nc\rd\n\ne";x\r\nz', checkpoint = None
+
+    def records(text, checkpoint=None):
+        start = 0
+        for line, part in enumerate(text.split("\n"), 1):
+            if start == len(text):
+                return
+            end = start + len(part)
+            end += end < len(text)
+            if end > start + len(part) and part.endswith("\r"):
+                part = part[:-1]
+            if "\r" in part:
+>               raise CsvSyntaxError(line, line, "Одиночный CR вне кавычек запрещён")
+E               mylibrary.csv_syntax.CsvSyntaxError: Строка 2, начало записи 2: Одиночный CR вне кавычек запрещён
+
+mylibrary\csv_syntax.py:33: CsvSyntaxError
+_____ test_strict_quote_errors_report_detection_and_record_start[a"b-1-1] _____
+
+text = 'a"b', detection = 1, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+____ test_strict_quote_errors_report_detection_and_record_start[ "a"-1-1] _____
+
+text = ' "a"', detection = 1, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+____ test_strict_quote_errors_report_detection_and_record_start[\t"a"-1-1] ____
+
+text = '\t"a"', detection = 1, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+___ test_strict_quote_errors_report_detection_and_record_start[a;"b" -1-1] ____
+
+text = 'a;"b" ', detection = 1, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+____ test_strict_quote_errors_report_detection_and_record_start["a"x-1-1] _____
+
+text = '"a"x', detection = 1, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+____ test_strict_quote_errors_report_detection_and_record_start["a""-1-1] _____
+
+text = '"a""', detection = 1, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+_____ test_strict_quote_errors_report_detection_and_record_start["a-1-1] ______
+
+text = '"a', detection = 1, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+____ test_strict_quote_errors_report_detection_and_record_start["a\n-2-1] _____
+
+text = '"a\n', detection = 2, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+___ test_strict_quote_errors_report_detection_and_record_start["a\nb"x-2-1] ___
+
+text = '"a\nb"x', detection = 2, start = 1
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+_ test_strict_quote_errors_report_detection_and_record_start[a;"b"\n"c"d-2-2] _
+
+text = 'a;"b"\n"c"d', detection = 2, start = 2
+
+    @pytest.mark.parametrize("text,detection,start", [
+        ('a"b', 1, 1), (' "a"', 1, 1), ('\t"a"', 1, 1),
+        ('a;"b" ', 1, 1), ('"a"x', 1, 1), ('"a""', 1, 1),
+        ('"a', 1, 1), ('"a\n', 2, 1), ('"a\nb"x', 2, 1),
+        ('a;"b"\n"c"d', 2, 2), ('"a"\rX', 1, 1),
+    ])
+    def test_strict_quote_errors_report_detection_and_record_start(text, detection, start):
+        from mylibrary.csv_syntax import CsvSyntaxError
+>       with pytest.raises(CsvSyntaxError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CsvSyntaxError
+
+tests\test_csv_syntax.py:74: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_csv_syntax.py::test_strict_quoted_fields_semicolons_doubled_quotes_and_lf["a;b";"c""d";""-expected0]
+FAILED tests/test_csv_syntax.py::test_strict_quoted_fields_semicolons_doubled_quotes_and_lf["""a"""-expected1]
+FAILED tests/test_csv_syntax.py::test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[""-expected2]
+FAILED tests/test_csv_syntax.py::test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[";"-expected3]
+FAILED tests/test_csv_syntax.py::test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[a;"b\nc";d\nz;q-expected4]
+FAILED tests/test_csv_syntax.py::test_strict_quoted_fields_semicolons_doubled_quotes_and_lf[" \t\xa0 "-expected5]
+FAILED tests/test_csv_syntax.py::test_multiline_quoted_preserves_all_breaks_and_counts_physical_lines
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start[a"b-1-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start[ "a"-1-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start[\t"a"-1-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start[a;"b" -1-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start["a"x-1-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start["a""-1-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start["a-1-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start["a\n-2-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start["a\nb"x-2-1]
+FAILED tests/test_csv_syntax.py::test_strict_quote_errors_report_detection_and_record_start[a;"b"\n"c"d-2-2]
+17 failed, 12 passed in 0.75s

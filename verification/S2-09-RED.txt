@@ -1,0 +1,20 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 81%]
+...........F
+================================== FAILURES ===================================
+_ test_empty_author_elements_rejected[\u0418\u0432\u0430\u043d\u043e\u0432;;\u041f\u0435\u0442\u0440\u043e\u0432] _
+
+author = 'Иванов;;Петров'
+
+    @pytest.mark.parametrize("author", ["Иванов;;Петров", ";Иванов", "Иванов;", "Иванов; \t;Петров", ";"])
+    def test_empty_author_elements_rejected(author):
+>       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_validation.py:122: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_empty_author_elements_rejected[\u0418\u0432\u0430\u043d\u043e\u0432;;\u041f\u0435\u0442\u0440\u043e\u0432]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 83 passed in 2.16s

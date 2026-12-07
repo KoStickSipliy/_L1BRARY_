@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_transaction.py tests/test_catalog_transactions.py -q
+Exit code: 0
+
+.............................................                            [100%]
+45 passed in 5.33s

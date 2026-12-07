@@ -1,0 +1,14 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_export.py --cov=mylibrary.csv_export --cov-branch --cov-report=term-missing --cov-fail-under=100 -q
+Exit code: 0
+
+...........                                                              [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.11-final-0 _______________
+
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+mylibrary\csv_export.py      24      0      2      0   100%
+---------------------------------------------------------------------
+TOTAL                        24      0      2      0   100%
+Required test coverage of 100% reached. Total coverage: 100.00%
+11 passed in 1.05s

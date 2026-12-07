@@ -1,0 +1,430 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_app.py -k startup or main_configures -q
+Exit code: 1
+
+FFFFFFFFF                                                                [100%]
+================================== FAILURES ===================================
+_ test_startup_checks_instance_before_catalog_and_always_releases_resources[secondary] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148FA35FA80>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{0ce7c40c-be1e-483e-a181-f5b2b171a45e}/Temp/pytest-of-linar/pytest-0/test_startup_checks_instance_b0')
+case = 'secondary'
+
+    @pytest.mark.parametrize('case', ['secondary', 'primary', 'constructor_error', 'instance_error', 'catalog_error', 'window_error'])
+    def test_startup_checks_instance_before_catalog_and_always_releases_resources(qapp, monkeypatch, tmp_path, case):
+        from mylibrary import app
+        from mylibrary.catalog import CatalogError
+        events, holder = [], {}
+        class TestInstanceError(RuntimeError):
+            pass
+        class Guard(QObject):
+            activation_requested = Signal()
+            def __init__(self):
+                super().__init__()
+                events.append('guard')
+                holder['guard'] = self
+                if case == 'constructor_error':
+                    raise TestInstanceError('Ошибка блокировки')
+            def acquire_or_notify(self):
+                events.append('acquire')
+                if case == 'instance_error':
+                    raise TestInstanceError('Ошибка локальной связи')
+                return case != 'secondary'
+            def close(self):
+                events.append('unlock')
+        class Store:
+            def __init__(self):
+                events.append('catalog')
+                if case == 'catalog_error':
+                    raise CatalogError(tmp_path / 'db', 'Отказ')
+            def close(self):
+                events.append('close_catalog')
+        class Window:
+            def __init__(self, store):
+                events.append('window')
+                if case == 'window_error':
+                    raise CatalogError(tmp_path / 'db', 'Ошибка чтения')
+            def show(self):
+                events.append('show')
+        class App:
+            def exec(self):
+                events.append('exec')
+                holder['guard'].activation_requested.emit()
+                return 7
+        monkeypatch.setattr(app, 'InstanceError', TestInstanceError, raising=False)
+        monkeypatch.setattr(app, 'SingleInstance', Guard, raising=False)
+        monkeypatch.setattr(app, 'Catalog', Store, raising=False)
+        monkeypatch.setattr(app, 'MainWindow', Window, raising=False)
+        monkeypatch.setattr(app, 'activate_window', lambda window: events.append('activate'))
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append('error'), raising=False)
+>       result = app.run(App())
+                 ^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'run'
+
+tests\test_app.py:124: AttributeError
+_ test_startup_checks_instance_before_catalog_and_always_releases_resources[primary] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148F984EEA0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{0ce7c40c-be1e-483e-a181-f5b2b171a45e}/Temp/pytest-of-linar/pytest-0/test_startup_checks_instance_b1')
+case = 'primary'
+
+    @pytest.mark.parametrize('case', ['secondary', 'primary', 'constructor_error', 'instance_error', 'catalog_error', 'window_error'])
+    def test_startup_checks_instance_before_catalog_and_always_releases_resources(qapp, monkeypatch, tmp_path, case):
+        from mylibrary import app
+        from mylibrary.catalog import CatalogError
+        events, holder = [], {}
+        class TestInstanceError(RuntimeError):
+            pass
+        class Guard(QObject):
+            activation_requested = Signal()
+            def __init__(self):
+                super().__init__()
+                events.append('guard')
+                holder['guard'] = self
+                if case == 'constructor_error':
+                    raise TestInstanceError('Ошибка блокировки')
+            def acquire_or_notify(self):
+                events.append('acquire')
+                if case == 'instance_error':
+                    raise TestInstanceError('Ошибка локальной связи')
+                return case != 'secondary'
+            def close(self):
+                events.append('unlock')
+        class Store:
+            def __init__(self):
+                events.append('catalog')
+                if case == 'catalog_error':
+                    raise CatalogError(tmp_path / 'db', 'Отказ')
+            def close(self):
+                events.append('close_catalog')
+        class Window:
+            def __init__(self, store):
+                events.append('window')
+                if case == 'window_error':
+                    raise CatalogError(tmp_path / 'db', 'Ошибка чтения')
+            def show(self):
+                events.append('show')
+        class App:
+            def exec(self):
+                events.append('exec')
+                holder['guard'].activation_requested.emit()
+                return 7
+        monkeypatch.setattr(app, 'InstanceError', TestInstanceError, raising=False)
+        monkeypatch.setattr(app, 'SingleInstance', Guard, raising=False)
+        monkeypatch.setattr(app, 'Catalog', Store, raising=False)
+        monkeypatch.setattr(app, 'MainWindow', Window, raising=False)
+        monkeypatch.setattr(app, 'activate_window', lambda window: events.append('activate'))
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append('error'), raising=False)
+>       result = app.run(App())
+                 ^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'run'
+
+tests\test_app.py:124: AttributeError
+_ test_startup_checks_instance_before_catalog_and_always_releases_resources[constructor_error] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148FA9F0A70>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{0ce7c40c-be1e-483e-a181-f5b2b171a45e}/Temp/pytest-of-linar/pytest-0/test_startup_checks_instance_b2')
+case = 'constructor_error'
+
+    @pytest.mark.parametrize('case', ['secondary', 'primary', 'constructor_error', 'instance_error', 'catalog_error', 'window_error'])
+    def test_startup_checks_instance_before_catalog_and_always_releases_resources(qapp, monkeypatch, tmp_path, case):
+        from mylibrary import app
+        from mylibrary.catalog import CatalogError
+        events, holder = [], {}
+        class TestInstanceError(RuntimeError):
+            pass
+        class Guard(QObject):
+            activation_requested = Signal()
+            def __init__(self):
+                super().__init__()
+                events.append('guard')
+                holder['guard'] = self
+                if case == 'constructor_error':
+                    raise TestInstanceError('Ошибка блокировки')
+            def acquire_or_notify(self):
+                events.append('acquire')
+                if case == 'instance_error':
+                    raise TestInstanceError('Ошибка локальной связи')
+                return case != 'secondary'
+            def close(self):
+                events.append('unlock')
+        class Store:
+            def __init__(self):
+                events.append('catalog')
+                if case == 'catalog_error':
+                    raise CatalogError(tmp_path / 'db', 'Отказ')
+            def close(self):
+                events.append('close_catalog')
+        class Window:
+            def __init__(self, store):
+                events.append('window')
+                if case == 'window_error':
+                    raise CatalogError(tmp_path / 'db', 'Ошибка чтения')
+            def show(self):
+                events.append('show')
+        class App:
+            def exec(self):
+                events.append('exec')
+                holder['guard'].activation_requested.emit()
+                return 7
+        monkeypatch.setattr(app, 'InstanceError', TestInstanceError, raising=False)
+        monkeypatch.setattr(app, 'SingleInstance', Guard, raising=False)
+        monkeypatch.setattr(app, 'Catalog', Store, raising=False)
+        monkeypatch.setattr(app, 'MainWindow', Window, raising=False)
+        monkeypatch.setattr(app, 'activate_window', lambda window: events.append('activate'))
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append('error'), raising=False)
+>       result = app.run(App())
+                 ^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'run'
+
+tests\test_app.py:124: AttributeError
+_ test_startup_checks_instance_before_catalog_and_always_releases_resources[instance_error] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148FA3539B0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{0ce7c40c-be1e-483e-a181-f5b2b171a45e}/Temp/pytest-of-linar/pytest-0/test_startup_checks_instance_b3')
+case = 'instance_error'
+
+    @pytest.mark.parametrize('case', ['secondary', 'primary', 'constructor_error', 'instance_error', 'catalog_error', 'window_error'])
+    def test_startup_checks_instance_before_catalog_and_always_releases_resources(qapp, monkeypatch, tmp_path, case):
+        from mylibrary import app
+        from mylibrary.catalog import CatalogError
+        events, holder = [], {}
+        class TestInstanceError(RuntimeError):
+            pass
+        class Guard(QObject):
+            activation_requested = Signal()
+            def __init__(self):
+                super().__init__()
+                events.append('guard')
+                holder['guard'] = self
+                if case == 'constructor_error':
+                    raise TestInstanceError('Ошибка блокировки')
+            def acquire_or_notify(self):
+                events.append('acquire')
+                if case == 'instance_error':
+                    raise TestInstanceError('Ошибка локальной связи')
+                return case != 'secondary'
+            def close(self):
+                events.append('unlock')
+        class Store:
+            def __init__(self):
+                events.append('catalog')
+                if case == 'catalog_error':
+                    raise CatalogError(tmp_path / 'db', 'Отказ')
+            def close(self):
+                events.append('close_catalog')
+        class Window:
+            def __init__(self, store):
+                events.append('window')
+                if case == 'window_error':
+                    raise CatalogError(tmp_path / 'db', 'Ошибка чтения')
+            def show(self):
+                events.append('show')
+        class App:
+            def exec(self):
+                events.append('exec')
+                holder['guard'].activation_requested.emit()
+                return 7
+        monkeypatch.setattr(app, 'InstanceError', TestInstanceError, raising=False)
+        monkeypatch.setattr(app, 'SingleInstance', Guard, raising=False)
+        monkeypatch.setattr(app, 'Catalog', Store, raising=False)
+        monkeypatch.setattr(app, 'MainWindow', Window, raising=False)
+        monkeypatch.setattr(app, 'activate_window', lambda window: events.append('activate'))
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append('error'), raising=False)
+>       result = app.run(App())
+                 ^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'run'
+
+tests\test_app.py:124: AttributeError
+_ test_startup_checks_instance_before_catalog_and_always_releases_resources[catalog_error] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148FA353680>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{0ce7c40c-be1e-483e-a181-f5b2b171a45e}/Temp/pytest-of-linar/pytest-0/test_startup_checks_instance_b4')
+case = 'catalog_error'
+
+    @pytest.mark.parametrize('case', ['secondary', 'primary', 'constructor_error', 'instance_error', 'catalog_error', 'window_error'])
+    def test_startup_checks_instance_before_catalog_and_always_releases_resources(qapp, monkeypatch, tmp_path, case):
+        from mylibrary import app
+        from mylibrary.catalog import CatalogError
+        events, holder = [], {}
+        class TestInstanceError(RuntimeError):
+            pass
+        class Guard(QObject):
+            activation_requested = Signal()
+            def __init__(self):
+                super().__init__()
+                events.append('guard')
+                holder['guard'] = self
+                if case == 'constructor_error':
+                    raise TestInstanceError('Ошибка блокировки')
+            def acquire_or_notify(self):
+                events.append('acquire')
+                if case == 'instance_error':
+                    raise TestInstanceError('Ошибка локальной связи')
+                return case != 'secondary'
+            def close(self):
+                events.append('unlock')
+        class Store:
+            def __init__(self):
+                events.append('catalog')
+                if case == 'catalog_error':
+                    raise CatalogError(tmp_path / 'db', 'Отказ')
+            def close(self):
+                events.append('close_catalog')
+        class Window:
+            def __init__(self, store):
+                events.append('window')
+                if case == 'window_error':
+                    raise CatalogError(tmp_path / 'db', 'Ошибка чтения')
+            def show(self):
+                events.append('show')
+        class App:
+            def exec(self):
+                events.append('exec')
+                holder['guard'].activation_requested.emit()
+                return 7
+        monkeypatch.setattr(app, 'InstanceError', TestInstanceError, raising=False)
+        monkeypatch.setattr(app, 'SingleInstance', Guard, raising=False)
+        monkeypatch.setattr(app, 'Catalog', Store, raising=False)
+        monkeypatch.setattr(app, 'MainWindow', Window, raising=False)
+        monkeypatch.setattr(app, 'activate_window', lambda window: events.append('activate'))
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append('error'), raising=False)
+>       result = app.run(App())
+                 ^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'run'
+
+tests\test_app.py:124: AttributeError
+_ test_startup_checks_instance_before_catalog_and_always_releases_resources[window_error] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148FAA00150>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{0ce7c40c-be1e-483e-a181-f5b2b171a45e}/Temp/pytest-of-linar/pytest-0/test_startup_checks_instance_b5')
+case = 'window_error'
+
+    @pytest.mark.parametrize('case', ['secondary', 'primary', 'constructor_error', 'instance_error', 'catalog_error', 'window_error'])
+    def test_startup_checks_instance_before_catalog_and_always_releases_resources(qapp, monkeypatch, tmp_path, case):
+        from mylibrary import app
+        from mylibrary.catalog import CatalogError
+        events, holder = [], {}
+        class TestInstanceError(RuntimeError):
+            pass
+        class Guard(QObject):
+            activation_requested = Signal()
+            def __init__(self):
+                super().__init__()
+                events.append('guard')
+                holder['guard'] = self
+                if case == 'constructor_error':
+                    raise TestInstanceError('Ошибка блокировки')
+            def acquire_or_notify(self):
+                events.append('acquire')
+                if case == 'instance_error':
+                    raise TestInstanceError('Ошибка локальной связи')
+                return case != 'secondary'
+            def close(self):
+                events.append('unlock')
+        class Store:
+            def __init__(self):
+                events.append('catalog')
+                if case == 'catalog_error':
+                    raise CatalogError(tmp_path / 'db', 'Отказ')
+            def close(self):
+                events.append('close_catalog')
+        class Window:
+            def __init__(self, store):
+                events.append('window')
+                if case == 'window_error':
+                    raise CatalogError(tmp_path / 'db', 'Ошибка чтения')
+            def show(self):
+                events.append('show')
+        class App:
+            def exec(self):
+                events.append('exec')
+                holder['guard'].activation_requested.emit()
+                return 7
+        monkeypatch.setattr(app, 'InstanceError', TestInstanceError, raising=False)
+        monkeypatch.setattr(app, 'SingleInstance', Guard, raising=False)
+        monkeypatch.setattr(app, 'Catalog', Store, raising=False)
+        monkeypatch.setattr(app, 'MainWindow', Window, raising=False)
+        monkeypatch.setattr(app, 'activate_window', lambda window: events.append('activate'))
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append('error'), raising=False)
+>       result = app.run(App())
+                 ^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'run'
+
+tests\test_app.py:124: AttributeError
+_ test_main_configures_language_before_run_and_reports_missing_translation[False] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148FAA00450>
+language_error = False
+
+    @pytest.mark.parametrize('language_error', [False, True])
+    def test_main_configures_language_before_run_and_reports_missing_translation(qapp, monkeypatch, language_error):
+        from mylibrary import app
+        events = []
+        monkeypatch.setattr(app, 'QApplication', lambda args: events.append(args) or qapp)
+        def language(application):
+            assert application is qapp
+            events.append('language')
+            if language_error:
+                raise RuntimeError('Не удалось загрузить русский перевод Qt')
+            return object()
+        monkeypatch.setattr(app, 'configure_language', language)
+        monkeypatch.setattr(app, 'run', lambda application: events.append('run') or 0, raising=False)
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append(message), raising=False)
+>       assert app.main(['test']) == (1 if language_error else 0)
+               ^^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'main'
+
+tests\test_app.py:151: AttributeError
+_ test_main_configures_language_before_run_and_reports_missing_translation[True] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000148FAA47020>
+language_error = True
+
+    @pytest.mark.parametrize('language_error', [False, True])
+    def test_main_configures_language_before_run_and_reports_missing_translation(qapp, monkeypatch, language_error):
+        from mylibrary import app
+        events = []
+        monkeypatch.setattr(app, 'QApplication', lambda args: events.append(args) or qapp)
+        def language(application):
+            assert application is qapp
+            events.append('language')
+            if language_error:
+                raise RuntimeError('Не удалось загрузить русский перевод Qt')
+            return object()
+        monkeypatch.setattr(app, 'configure_language', language)
+        monkeypatch.setattr(app, 'run', lambda application: events.append('run') or 0, raising=False)
+        monkeypatch.setattr(app, 'show_startup_error', lambda message: events.append(message), raising=False)
+>       assert app.main(['test']) == (1 if language_error else 0)
+               ^^^^^^^^
+E       AttributeError: module 'mylibrary.app' has no attribute 'main'
+
+tests\test_app.py:151: AttributeError
+__________ test_startup_error_uses_russian_button_without_translator __________
+
+qapp = <PySide6.QtWidgets.QApplication(0x148f99a57d0) at 0x00000148FA4319C0>
+
+    def test_startup_error_uses_russian_button_without_translator(qapp):
+        from PySide6.QtCore import QTimer
+>       from mylibrary.app import show_startup_error
+E       ImportError: cannot import name 'show_startup_error' from 'mylibrary.app' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\app.py)
+
+tests\test_app.py:157: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_app.py::test_startup_checks_instance_before_catalog_and_always_releases_resources[secondary]
+FAILED tests/test_app.py::test_startup_checks_instance_before_catalog_and_always_releases_resources[primary]
+FAILED tests/test_app.py::test_startup_checks_instance_before_catalog_and_always_releases_resources[constructor_error]
+FAILED tests/test_app.py::test_startup_checks_instance_before_catalog_and_always_releases_resources[instance_error]
+FAILED tests/test_app.py::test_startup_checks_instance_before_catalog_and_always_releases_resources[catalog_error]
+FAILED tests/test_app.py::test_startup_checks_instance_before_catalog_and_always_releases_resources[window_error]
+FAILED tests/test_app.py::test_main_configures_language_before_run_and_reports_missing_translation[False]
+FAILED tests/test_app.py::test_main_configures_language_before_run_and_reports_missing_translation[True]
+FAILED tests/test_app.py::test_startup_error_uses_russian_button_without_translator
+9 failed, 8 deselected in 0.91s

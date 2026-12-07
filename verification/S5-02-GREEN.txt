@@ -1,0 +1,39 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py tests/test_table.py -q
+Exit code: 1
+
+.........FF                                                              [100%]
+================================== FAILURES ===================================
+_ test_enter_requests_open_once_and_other_keys_keep_standard_behavior[16777220] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x1cf6a2672d0) at 0x000001CF6ABC4880>
+key = <Key.Key_Return: 16777220>
+
+    @pytest.mark.parametrize("key", [Qt.Key_Return, Qt.Key_Enter])
+    def test_enter_requests_open_once_and_other_keys_keep_standard_behavior(qapp, key):
+        view = table.BookTableView()
+        model = table.BookTableModel([book()])
+        view.setModel(model)
+>       opened = QSignalSpy(view.open_requested)
+                            ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'BookTableView' object has no attribute 'open_requested'
+
+tests\test_table.py:95: AttributeError
+_ test_enter_requests_open_once_and_other_keys_keep_standard_behavior[16777221] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x1cf6a2672d0) at 0x000001CF6ABC4880>
+key = <Key.Key_Enter: 16777221>
+
+    @pytest.mark.parametrize("key", [Qt.Key_Return, Qt.Key_Enter])
+    def test_enter_requests_open_once_and_other_keys_keep_standard_behavior(qapp, key):
+        view = table.BookTableView()
+        model = table.BookTableModel([book()])
+        view.setModel(model)
+>       opened = QSignalSpy(view.open_requested)
+                            ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'BookTableView' object has no attribute 'open_requested'
+
+tests\test_table.py:95: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_enter_requests_open_once_and_other_keys_keep_standard_behavior[16777220]
+FAILED tests/test_table.py::test_enter_requests_open_once_and_other_keys_keep_standard_behavior[16777221]
+2 failed, 9 passed in 1.14s

@@ -1,0 +1,177 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k invalid_utf8 -q
+Exit code: 1
+
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+_____ test_invalid_utf8_stops_without_line_number_or_partial_books[\xff] ______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{af896006-9ad3-40c7-bd76-40cac880a9a4}/Temp/pytest-of-linar/pytest-0/test_invalid_utf8_stops_withou0')
+bad = b'\xff'
+
+    @pytest.mark.parametrize("bad", [b"\xff", b"\xc0\xaf", b"\xed\xa0\x80", b"\xe2\x82", "Книга".encode("cp1251")])
+    def test_invalid_utf8_stops_without_line_number_or_partial_books(tmp_path, bad):
+>       result = check_file(tmp_path, HEADER + b"\n" + ROW + b"\n" + bad)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:24: in check_csv
+    parsed = iter(records(content.decode("utf-8-sig")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = <memory at 0x0000016147583AC0>, errors = 'strict'
+
+    def decode(input, errors='strict'):
+        prefix = 0
+        if input[:3] == codecs.BOM_UTF8:
+            input = input[3:]
+            prefix = 3
+>       (output, consumed) = codecs.utf_8_decode(input, errors, True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 103: invalid start byte
+E       decoding with 'utf-8-sig' codec failed
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\encodings\utf_8_sig.py:23: UnicodeDecodeError
+___ test_invalid_utf8_stops_without_line_number_or_partial_books[\xc0\xaf] ____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{af896006-9ad3-40c7-bd76-40cac880a9a4}/Temp/pytest-of-linar/pytest-0/test_invalid_utf8_stops_withou1')
+bad = b'\xc0\xaf'
+
+    @pytest.mark.parametrize("bad", [b"\xff", b"\xc0\xaf", b"\xed\xa0\x80", b"\xe2\x82", "Книга".encode("cp1251")])
+    def test_invalid_utf8_stops_without_line_number_or_partial_books(tmp_path, bad):
+>       result = check_file(tmp_path, HEADER + b"\n" + ROW + b"\n" + bad)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:24: in check_csv
+    parsed = iter(records(content.decode("utf-8-sig")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = <memory at 0x0000016147738400>, errors = 'strict'
+
+    def decode(input, errors='strict'):
+        prefix = 0
+        if input[:3] == codecs.BOM_UTF8:
+            input = input[3:]
+            prefix = 3
+>       (output, consumed) = codecs.utf_8_decode(input, errors, True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc0 in position 103: invalid start byte
+E       decoding with 'utf-8-sig' codec failed
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\encodings\utf_8_sig.py:23: UnicodeDecodeError
+_ test_invalid_utf8_stops_without_line_number_or_partial_books[\xed\xa0\x80] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{af896006-9ad3-40c7-bd76-40cac880a9a4}/Temp/pytest-of-linar/pytest-0/test_invalid_utf8_stops_withou2')
+bad = b'\xed\xa0\x80'
+
+    @pytest.mark.parametrize("bad", [b"\xff", b"\xc0\xaf", b"\xed\xa0\x80", b"\xe2\x82", "Книга".encode("cp1251")])
+    def test_invalid_utf8_stops_without_line_number_or_partial_books(tmp_path, bad):
+>       result = check_file(tmp_path, HEADER + b"\n" + ROW + b"\n" + bad)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:24: in check_csv
+    parsed = iter(records(content.decode("utf-8-sig")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = <memory at 0x0000016147583340>, errors = 'strict'
+
+    def decode(input, errors='strict'):
+        prefix = 0
+        if input[:3] == codecs.BOM_UTF8:
+            input = input[3:]
+            prefix = 3
+>       (output, consumed) = codecs.utf_8_decode(input, errors, True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'utf-8' codec can't decode byte 0xed in position 103: invalid continuation byte
+E       decoding with 'utf-8-sig' codec failed
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\encodings\utf_8_sig.py:23: UnicodeDecodeError
+___ test_invalid_utf8_stops_without_line_number_or_partial_books[\xe2\x82] ____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{af896006-9ad3-40c7-bd76-40cac880a9a4}/Temp/pytest-of-linar/pytest-0/test_invalid_utf8_stops_withou3')
+bad = b'\xe2\x82'
+
+    @pytest.mark.parametrize("bad", [b"\xff", b"\xc0\xaf", b"\xed\xa0\x80", b"\xe2\x82", "Книга".encode("cp1251")])
+    def test_invalid_utf8_stops_without_line_number_or_partial_books(tmp_path, bad):
+>       result = check_file(tmp_path, HEADER + b"\n" + ROW + b"\n" + bad)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:24: in check_csv
+    parsed = iter(records(content.decode("utf-8-sig")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = <memory at 0x00000161475834C0>, errors = 'strict'
+
+    def decode(input, errors='strict'):
+        prefix = 0
+        if input[:3] == codecs.BOM_UTF8:
+            input = input[3:]
+            prefix = 3
+>       (output, consumed) = codecs.utf_8_decode(input, errors, True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 103-104: unexpected end of data
+E       decoding with 'utf-8-sig' codec failed
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\encodings\utf_8_sig.py:23: UnicodeDecodeError
+_ test_invalid_utf8_stops_without_line_number_or_partial_books[\xca\xed\xe8\xe3\xe0] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{af896006-9ad3-40c7-bd76-40cac880a9a4}/Temp/pytest-of-linar/pytest-0/test_invalid_utf8_stops_withou4')
+bad = b'\xca\xed\xe8\xe3\xe0'
+
+    @pytest.mark.parametrize("bad", [b"\xff", b"\xc0\xaf", b"\xed\xa0\x80", b"\xe2\x82", "Книга".encode("cp1251")])
+    def test_invalid_utf8_stops_without_line_number_or_partial_books(tmp_path, bad):
+>       result = check_file(tmp_path, HEADER + b"\n" + ROW + b"\n" + bad)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:24: in check_csv
+    parsed = iter(records(content.decode("utf-8-sig")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = <memory at 0x0000016147738B80>, errors = 'strict'
+
+    def decode(input, errors='strict'):
+        prefix = 0
+        if input[:3] == codecs.BOM_UTF8:
+            input = input[3:]
+            prefix = 3
+>       (output, consumed) = codecs.utf_8_decode(input, errors, True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'utf-8' codec can't decode byte 0xca in position 103: invalid continuation byte
+E       decoding with 'utf-8-sig' codec failed
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\encodings\utf_8_sig.py:23: UnicodeDecodeError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_invalid_utf8_stops_without_line_number_or_partial_books[\xff]
+FAILED tests/test_csv_import.py::test_invalid_utf8_stops_without_line_number_or_partial_books[\xc0\xaf]
+FAILED tests/test_csv_import.py::test_invalid_utf8_stops_without_line_number_or_partial_books[\xed\xa0\x80]
+FAILED tests/test_csv_import.py::test_invalid_utf8_stops_without_line_number_or_partial_books[\xe2\x82]
+FAILED tests/test_csv_import.py::test_invalid_utf8_stops_without_line_number_or_partial_books[\xca\xed\xe8\xe3\xe0]
+5 failed, 2 deselected in 0.61s

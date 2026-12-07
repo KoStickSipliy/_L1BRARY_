@@ -1,0 +1,27 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_new_book_fields_are_empty_unread_and_metadata_readonly _________
+
+store = <mylibrary.catalog.Catalog object at 0x00000297474596A0>, dialogs = []
+
+    def test_new_book_fields_are_empty_unread_and_metadata_readonly(store, dialogs):
+>       dialog = open_dialog(store, dialogs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_book_dialog.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <mylibrary.catalog.Catalog object at 0x00000297474596A0>, dialogs = []
+original = None
+
+    def open_dialog(store, dialogs, original=None):
+>       from mylibrary.book_dialog import BookDialog
+E       ModuleNotFoundError: No module named 'mylibrary.book_dialog'
+
+tests\test_book_dialog.py:29: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_new_book_fields_are_empty_unread_and_metadata_readonly
+1 failed in 0.97s

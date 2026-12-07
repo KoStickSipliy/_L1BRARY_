@@ -1,0 +1,99 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k cancellation or byte_progress -q
+Exit code: 1
+
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+____________ test_cancellation_before_accessing_file_needs_no_file ____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1feeeb39-75a9-4567-bb9a-4d56fc65ef85}/Temp/pytest-of-linar/pytest-0/test_cancellation_before_acces0')
+
+    def test_cancellation_before_accessing_file_needs_no_file(tmp_path):
+        from mylibrary.csv_import import check_csv
+        result = check_csv(tmp_path / "does-not-exist.csv", cancelled=lambda: True)
+>       assert_cancelled(result)
+
+tests\test_csv_import.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = CsvResult(books=(), bytes_read=0, record_count=0, complete=False, errors=(), total_errors=None, message="CSV C:\\Users...}\\\\Temp\\\\pytest-of-linar\\\\pytest-0\\\\test_cancellation_before_acces0\\\\does-not-exist.csv'", syntax_error=None)
+
+    def assert_cancelled(result):
+>       assert result.cancelled and not result.complete and not result.ok
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'CsvResult' object has no attribute 'cancelled'
+
+tests\test_csv_import.py:238: AttributeError
+_______ test_cancellation_while_reading_stops_after_actual_first_block ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1feeeb39-75a9-4567-bb9a-4d56fc65ef85}/Temp/pytest-of-linar/pytest-0/test_cancellation_while_readin0')
+
+    def test_cancellation_while_reading_stops_after_actual_first_block(tmp_path):
+        cancel = False
+        def progress(processed, total):
+            nonlocal cancel
+            cancel = processed > 0
+        result = check_file(tmp_path, HEADER + b'\nA;B;;;;"' + b"X" * 200_000 + b'"',
+                            progress=progress, cancelled=lambda: cancel)
+>       assert_cancelled(result)
+
+tests\test_csv_import.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = CsvResult(books=(), bytes_read=200052, record_count=1, complete=True, errors=(CsvIssue(record_start=2, field=None, reason='ожидается 7 полей, получено 6'),), total_errors=1, message='', syntax_error=None)
+
+    def assert_cancelled(result):
+>       assert result.cancelled and not result.complete and not result.ok
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'CsvResult' object has no attribute 'cancelled'
+
+tests\test_csv_import.py:238: AttributeError
+_ test_cancellation_inside_large_quoted_record_after_reading_is_still_available _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1feeeb39-75a9-4567-bb9a-4d56fc65ef85}/Temp/pytest-of-linar/pytest-0/test_cancellation_inside_large0')
+
+    def test_cancellation_inside_large_quoted_record_after_reading_is_still_available(tmp_path):
+        content = HEADER + b'\nA;B;;;;"' + b"X" * 200_000 + b'"'
+        read_complete = False
+        after_read_checks = 0
+        def progress(processed, total):
+            nonlocal read_complete
+            read_complete = processed == len(content)
+        def cancelled():
+            nonlocal after_read_checks
+            if read_complete:
+                after_read_checks += 1
+            return after_read_checks >= 3
+        result = check_file(tmp_path, content, progress=progress, cancelled=cancelled)
+>       assert_cancelled(result)
+
+tests\test_csv_import.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+result = CsvResult(books=(), bytes_read=200052, record_count=1, complete=True, errors=(CsvIssue(record_start=2, field=None, reason='ожидается 7 полей, получено 6'),), total_errors=1, message='', syntax_error=None)
+
+    def assert_cancelled(result):
+>       assert result.cancelled and not result.complete and not result.ok
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: 'CsvResult' object has no attribute 'cancelled'
+
+tests\test_csv_import.py:238: AttributeError
+____ test_byte_progress_is_monotonic_and_false_cancellation_allows_result _____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1feeeb39-75a9-4567-bb9a-4d56fc65ef85}/Temp/pytest-of-linar/pytest-0/test_byte_progress_is_monotoni0')
+
+    def test_byte_progress_is_monotonic_and_false_cancellation_allows_result(tmp_path):
+        updates = []
+        content = codecs.BOM_UTF8 + HEADER + b"\n" + ROW
+        result = check_file(tmp_path, content, progress=lambda n, size: updates.append((n, size)),
+                            cancelled=lambda: False)
+>       assert result.ok and not result.cancelled and result.report == ""
+                                 ^^^^^^^^^^^^^^^^
+E       AttributeError: 'CsvResult' object has no attribute 'cancelled'
+
+tests\test_csv_import.py:284: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_cancellation_before_accessing_file_needs_no_file
+FAILED tests/test_csv_import.py::test_cancellation_while_reading_stops_after_actual_first_block
+FAILED tests/test_csv_import.py::test_cancellation_inside_large_quoted_record_after_reading_is_still_available
+FAILED tests/test_csv_import.py::test_byte_progress_is_monotonic_and_false_cancellation_allows_result
+4 failed, 42 deselected in 0.79s

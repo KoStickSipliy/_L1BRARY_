@@ -1,0 +1,3 @@
+COMMAND: .venv-check\Scripts\python.exe -m pip check
+EXIT CODE: 0
+No broken requirements found.

@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_search_genre_and_status_controls_filter_actual_rows -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_search_genre_and_status_controls_filter_actual_rows ___________
+
+store = <mylibrary.catalog.Catalog object at 0x000001C1956016A0>
+opened = [<mylibrary.main_window.MainWindow(0x1c192ed9390) at 0x000001C19628F280>]
+
+    def test_search_genre_and_status_controls_filter_actual_rows(store, opened):
+        first, second, third = seed_books(store)
+        window = open_window(store, opened)
+        window.search.setText("  МАСТЕР  ")
+>       assert visible_ids(window) == [first.id]
+E       AssertionError: assert ['a7d734e4-c6...0b2551623554'] == ['f0579b38-20...0b2551623554']
+E         
+E         At index 0 diff: 'a7d734e4-c6ca-46db-9059-e439c90646eb' != 'f0579b38-20d6-4a38-965a-0b2551623554'
+E         Left contains 2 more items, first extra item: '5459d275-3096-4aa3-92bb-e501b714e986'
+E         Use -v to get more diff
+
+tests\test_main_window.py:99: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_search_genre_and_status_controls_filter_actual_rows
+1 failed in 0.91s

@@ -1,0 +1,17 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_statistics.py -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+____________________ test_statistics_empty_and_each_status ____________________
+
+    def test_statistics_empty_and_each_status():
+>       empty = query.statistics([])
+                ^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.query' has no attribute 'statistics'
+
+tests\test_statistics.py:21: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_statistics.py::test_statistics_empty_and_each_status - Attr...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.56s

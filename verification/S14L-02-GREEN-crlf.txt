@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_launcher.py -q
+Exit code: 0
+
+..                                                                       [100%]
+2 passed in 2.12s

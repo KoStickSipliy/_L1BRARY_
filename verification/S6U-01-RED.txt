@@ -1,0 +1,150 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py -q
+Exit code: 1
+
+EEEEEEEEEEEEE                                                            [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[ ] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\xa0b] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\u2028b] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\u2029b] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\nb] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[\n\n] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[\U0001f600A\xa0B\u2028C\u2029D\nE\U0001f600\ue000\ufdd0] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\u2029\u2028\u2029\nb] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[a\rb] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[a\r\nb] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[\r\n\r\n] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+_ ERROR at setup of test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[\U0001f600\r\u0442\u0435\u043a\u0441\u0442\n\u0435\u0449\u0451] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2bc2f032e90) at 0x000002BC2F814480>
+
+    @pytest.fixture
+    def note(qapp):
+>       from mylibrary.note_edit import NoteEdit
+E       ModuleNotFoundError: No module named 'mylibrary.note_edit'
+
+tests\test_note_edit.py:11: ModuleNotFoundError
+=========================== short test summary info ===========================
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[ ]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\xa0b]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\u2028b]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\u2029b]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\nb]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[\n\n]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[\U0001f600A\xa0B\u2028C\u2029D\nE\U0001f600\ue000\ufdd0]
+ERROR tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[a\u2029\u2028\u2029\nb]
+ERROR tests/test_note_edit.py::test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[a\rb]
+ERROR tests/test_note_edit.py::test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[a\r\nb]
+ERROR tests/test_note_edit.py::test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[\r\n\r\n]
+ERROR tests/test_note_edit.py::test_only_ascii_cr_and_crlf_are_canonicalized_to_lf[\U0001f600\r\u0442\u0435\u043a\u0441\u0442\n\u0435\u0449\u0451]
+13 errors in 1.28s

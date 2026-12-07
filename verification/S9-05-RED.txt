@@ -1,0 +1,19 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_worker.py -q
+Exit code: 2
+
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/test_import_worker.py _________________
+ImportError while importing test module 'C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\tests\test_import_worker.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+.python\cpython-3.13.11-windows-x86_64-none\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_import_worker.py:4: in <module>
+    from mylibrary.import_worker import CheckWorker
+E   ModuleNotFoundError: No module named 'mylibrary.import_worker'
+=========================== short test summary info ===========================
+ERROR tests/test_import_worker.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.55s

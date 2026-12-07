@@ -1,0 +1,68 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest --cov=mylibrary --cov-branch --cov-report=term-missing --cov-fail-under=100 -q
+Exit code: 1
+
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 44%]
+...........................F............................................ [ 53%]
+........................................................................ [ 61%]
+........................................................................ [ 70%]
+........................................................................ [ 79%]
+........................................................................ [ 88%]
+........................................................................ [ 97%]
+.....................
+ERROR: Coverage failure: total of 99 is less than fail-under=100
+                                                                         [100%]
+================================== FAILURES ===================================
+________ test_standard_tab_order_shift_tab_and_russian_control_labels _________
+
+store = <mylibrary.catalog.Catalog object at 0x000001A718F2E150>
+opened = [<mylibrary.main_window.MainWindow(0x1a71760f660) at 0x000001A716D6A140>]
+qapp = <PySide6.QtWidgets.QApplication(0x1a714752270) at 0x000001A7158A2B80>
+
+    def test_standard_tab_order_shift_tab_and_russian_control_labels(store, opened, qapp):
+        seed_books(store)
+        window = open_window(store, opened)
+        window.activateWindow()
+        window.search.setFocus()
+        QTest.qWait(20)
+        assert window.search.hasFocus()
+        chain = [window.genre_filter, window.status_filter, window.year_from, window.year_to,
+                 window.sort_field, window.sort_direction, window.reset_button, window.add_button,
+                 window.table, window.search]
+        for target in chain:
+            QTest.keyClick(qapp.focusWidget(), Qt.Key_Tab)
+>           assert target.hasFocus()
+E           assert False
+E            +  where False = <built-in method hasFocus of BookTableView object at 0x000001A716D74C40>()
+E            +    where <built-in method hasFocus of BookTableView object at 0x000001A716D74C40> = <mylibrary.table.BookTableView(0x1a714b35b50) at 0x000001A716D74C40>.hasFocus
+
+tests\test_main_window.py:344: AssertionError
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.11-final-0 _______________
+
+Name                          Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------
+mylibrary\__init__.py             0      0      0      0   100%
+mylibrary\book_dialog.py        127      0     34      0   100%
+mylibrary\catalog.py            107      0     14      0   100%
+mylibrary\csv_import.py         112      0     34      0   100%
+mylibrary\csv_syntax.py          75      0     32      0   100%
+mylibrary\import_control.py      34      0     10      0   100%
+mylibrary\import_dialog.py      115      0     16      0   100%
+mylibrary\import_worker.py       49      3      4      1    92%   29-30, 54
+mylibrary\main_window.py        246      1     50      1    99%   126
+mylibrary\metadata.py            33      0      8      0   100%
+mylibrary\note_edit.py           81      0     18      0   100%
+mylibrary\qt_text.py              2      0      0      0   100%
+mylibrary\query.py               89      0     14      0   100%
+mylibrary\table.py               50      0     10      0   100%
+mylibrary\validation.py          91      0     42      0   100%
+-------------------------------------------------------------------------
+TOTAL                          1211      4    286      2    99%
+FAIL Required test coverage of 100% not reached. Total coverage: 99.60%
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_standard_tab_order_shift_tab_and_russian_control_labels
+1 failed, 812 passed in 79.61s (0:01:19)

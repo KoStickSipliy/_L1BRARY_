@@ -1,0 +1,47 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py::test_add_normalizes_all_fields_and_closes_only_after_catalog_commit tests/test_book_dialog.py::test_edit_saves_all_fields_keeps_uuid_and_date_and_clears_old_errors -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____ test_add_normalizes_all_fields_and_closes_only_after_catalog_commit _____
+
+store = <mylibrary.catalog.Catalog object at 0x0000025EFEF096A0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25efc7d3160) at 0x0000025EFFB6C840>]
+
+    def test_add_normalizes_all_fields_and_closes_only_after_catalog_commit(store, dialogs):
+        dialog = open_dialog(store, dialogs)
+        fill(dialog, title="  Е\u0308ж  ", author=" Первый ;   Второй ", year="002000", genre=" Роман ",
+             status="reading", rating="005", note=" Строка\r\nследующая ")
+        assert store.all_books() == []
+        accepted = QSignalSpy(dialog.accepted)
+        QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+>       assert accepted.count() == 1 and not dialog.isVisible()
+E       assert (0 == 1)
+E        +  where 0 = <built-in method count of PySide6.QtTest.QSignalSpy object at 0x0000025EFFB8E540>()
+E        +    where <built-in method count of PySide6.QtTest.QSignalSpy object at 0x0000025EFFB8E540> = <PySide6.QtTest.QSignalSpy object at 0x0000025EFFB8E540>.count
+
+tests\test_book_dialog.py:148: AssertionError
+____ test_edit_saves_all_fields_keeps_uuid_and_date_and_clears_old_errors _____
+
+store = <mylibrary.catalog.Catalog object at 0x0000025EFFBE3390>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25efd000670) at 0x0000025EFEF28E40>]
+
+    def test_edit_saves_all_fields_keeps_uuid_and_date_and_clears_old_errors(store, dialogs):
+        original = store.add({"title": "До", "author": "Автор", "year": "2000", "genre": "Роман",
+                              "status": "read", "rating": "2", "note": "Раньше"})
+        dialog = open_dialog(store, dialogs, original)
+        fill(dialog, title="")
+        QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+        assert dialog.errors["title"].text()
+        fill(dialog, title="После", author="Новый", year="", genre="", status="unread", rating="5", note="")
+        assert store.get(original.id) == original
+        QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+        saved = dialog.saved_book
+>       assert saved is not None
+E       assert None is not None
+
+tests\test_book_dialog.py:170: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_add_normalizes_all_fields_and_closes_only_after_catalog_commit
+FAILED tests/test_book_dialog.py::test_edit_saves_all_fields_keeps_uuid_and_date_and_clears_old_errors
+2 failed in 0.82s

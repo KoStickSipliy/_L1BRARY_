@@ -1,0 +1,84 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_export_window.py -q
+Exit code: 1
+
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_____ test_export_actions_use_current_order_and_last_valid_filters[False] _____
+
+qapp = <PySide6.QtWidgets.QApplication(0x107b42f6f10) at 0x00000107B4ED8100>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{3e1961a8-9f75-43e4-89b0-f236d2bb76d2}/Temp/pytest-of-linar/pytest-0/test_export_actions_use_curren0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000107B4A2C8A0>
+selection = False
+
+    @pytest.mark.parametrize('selection', [False, True])
+    def test_export_actions_use_current_order_and_last_valid_filters(qapp, tmp_path, monkeypatch, selection):
+        store = Catalog(tmp_path / 'db')
+        store.add({'title': 'Альфа', 'author': 'Автор', 'year': '2000'})
+        store.add({'title': 'Бета', 'author': 'Автор', 'year': '2020'})
+        window = MainWindow(store)
+        window.year_from.setText('2010')
+        window.year_to.setText('2001')  # сохраняется последний корректный отбор
+        window.sort_direction.setCurrentIndex(1)
+        path = tmp_path / 'export.csv'
+        calls, messages = [], []
+        def pick(*args):
+            calls.append(args)
+            return str(path), ''
+        monkeypatch.setattr(QFileDialog, 'getSaveFileName', pick)
+        monkeypatch.setattr(QMessageBox, 'information', lambda *args: messages.append(args[-1]))
+>       (window.export_selection_button if selection else window.export_all_button).click()
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'export_all_button'
+
+tests\test_export_window.py:25: AttributeError
+_____ test_export_actions_use_current_order_and_last_valid_filters[True] ______
+
+qapp = <PySide6.QtWidgets.QApplication(0x107b42f6f10) at 0x00000107B4ED8100>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{3e1961a8-9f75-43e4-89b0-f236d2bb76d2}/Temp/pytest-of-linar/pytest-0/test_export_actions_use_curren1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000107B4053230>
+selection = True
+
+    @pytest.mark.parametrize('selection', [False, True])
+    def test_export_actions_use_current_order_and_last_valid_filters(qapp, tmp_path, monkeypatch, selection):
+        store = Catalog(tmp_path / 'db')
+        store.add({'title': 'Альфа', 'author': 'Автор', 'year': '2000'})
+        store.add({'title': 'Бета', 'author': 'Автор', 'year': '2020'})
+        window = MainWindow(store)
+        window.year_from.setText('2010')
+        window.year_to.setText('2001')  # сохраняется последний корректный отбор
+        window.sort_direction.setCurrentIndex(1)
+        path = tmp_path / 'export.csv'
+        calls, messages = [], []
+        def pick(*args):
+            calls.append(args)
+            return str(path), ''
+        monkeypatch.setattr(QFileDialog, 'getSaveFileName', pick)
+        monkeypatch.setattr(QMessageBox, 'information', lambda *args: messages.append(args[-1]))
+>       (window.export_selection_button if selection else window.export_all_button).click()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'export_selection_button'
+
+tests\test_export_window.py:25: AttributeError
+___________ test_export_cancel_and_write_error_never_report_success ___________
+
+qapp = <PySide6.QtWidgets.QApplication(0x107b42f6f10) at 0x00000107B4ED8100>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{3e1961a8-9f75-43e4-89b0-f236d2bb76d2}/Temp/pytest-of-linar/pytest-0/test_export_cancel_and_write_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000107B4F3E330>
+
+    def test_export_cancel_and_write_error_never_report_success(qapp, tmp_path, monkeypatch):
+        store = Catalog(tmp_path / 'db')
+        window = MainWindow(store)
+        messages, errors = [], []
+        monkeypatch.setattr(QMessageBox, 'information', lambda *args: messages.append(args[-1]))
+        monkeypatch.setattr(QMessageBox, 'critical', lambda *args: errors.append(args[-1]))
+        monkeypatch.setattr(QFileDialog, 'getSaveFileName', lambda *args: ('', ''))
+>       window.export_all_button.click()
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'export_all_button'
+
+tests\test_export_window.py:42: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_export_window.py::test_export_actions_use_current_order_and_last_valid_filters[False]
+FAILED tests/test_export_window.py::test_export_actions_use_current_order_and_last_valid_filters[True]
+FAILED tests/test_export_window.py::test_export_cancel_and_write_error_never_report_success
+3 failed in 1.25s

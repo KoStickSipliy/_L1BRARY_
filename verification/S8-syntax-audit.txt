@@ -1,0 +1,7 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/S8-syntax-audit.py
+Exit code: 0
+
+Exhaustive syntax audit: 97656 inputs, 0 differences
+Checked: grammar, fields, physical start lines, offsets, blank flags
+
+Read-only audit of existing application code, not a TDD cycle.

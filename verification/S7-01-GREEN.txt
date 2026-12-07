@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_window_changes.py tests/test_main_window.py -q
+Exit code: 0
+
+.............................                                            [100%]
+29 passed in 3.07s

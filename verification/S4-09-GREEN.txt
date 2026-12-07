@@ -1,0 +1,86 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py -q
+Exit code: 1
+
+........................................................................ [ 72%]
+............F.F.F...........                                             [100%]
+================================== FAILURES ===================================
+_ test_equal_values_always_use_numeric_uuid_ascending[title-\u0430-\u0410-False] _
+
+field = 'title', left = 'а', right = 'А', descending = False
+
+    @pytest.mark.parametrize("descending", [False, True])
+    @pytest.mark.parametrize("field,left,right", [
+        ("title", "а", "А"), ("author", "Е", "е"), ("title", "Ё", "ё"),
+        ("year", 2000, 2000), ("rating", 3, 3), ("year", None, None),
+        ("rating", None, None),
+        ("added_at", datetime(2026, 1, 1, tzinfo=timezone.utc),
+                     datetime(2026, 1, 1, tzinfo=timezone.utc)),
+    ])
+    def test_equal_values_always_use_numeric_uuid_ascending(field, left, right, descending):
+        first = book(1, id="a0000000-0000-0000-0000-000000000000", **{field: left})
+        second = book(2, id="B0000000-0000-0000-0000-000000000000", **{field: right})
+        state = query.ViewState()
+        state.sort_field = field
+        state.descending = descending
+>       assert state.select([second, first]) == [first, second]
+E       AssertionError: assert [Book(title='...imezone.utc))] == [Book(title='...imezone.utc))]
+E         
+E         At index 0 diff: Book(title='А', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='B0000000-0000-0000-0000-000000000000', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)) != Book(title='а', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='a0000000-0000-0000-0000-000000000000', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))
+E         Use -v to get more diff
+
+tests\test_query.py:213: AssertionError
+_ test_equal_values_always_use_numeric_uuid_ascending[author-\u0415-\u0435-False] _
+
+field = 'author', left = 'Е', right = 'е', descending = False
+
+    @pytest.mark.parametrize("descending", [False, True])
+    @pytest.mark.parametrize("field,left,right", [
+        ("title", "а", "А"), ("author", "Е", "е"), ("title", "Ё", "ё"),
+        ("year", 2000, 2000), ("rating", 3, 3), ("year", None, None),
+        ("rating", None, None),
+        ("added_at", datetime(2026, 1, 1, tzinfo=timezone.utc),
+                     datetime(2026, 1, 1, tzinfo=timezone.utc)),
+    ])
+    def test_equal_values_always_use_numeric_uuid_ascending(field, left, right, descending):
+        first = book(1, id="a0000000-0000-0000-0000-000000000000", **{field: left})
+        second = book(2, id="B0000000-0000-0000-0000-000000000000", **{field: right})
+        state = query.ViewState()
+        state.sort_field = field
+        state.descending = descending
+>       assert state.select([second, first]) == [first, second]
+E       AssertionError: assert [Book(title='...imezone.utc))] == [Book(title='...imezone.utc))]
+E         
+E         At index 0 diff: Book(title='Книга', author='е', year=None, genre=None, status='unread', rating=None, note=None, id='B0000000-0000-0000-0000-000000000000', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)) != Book(title='Книга', author='Е', year=None, genre=None, status='unread', rating=None, note=None, id='a0000000-0000-0000-0000-000000000000', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))
+E         Use -v to get more diff
+
+tests\test_query.py:213: AssertionError
+_ test_equal_values_always_use_numeric_uuid_ascending[title-\u0401-\u0451-False] _
+
+field = 'title', left = 'Ё', right = 'ё', descending = False
+
+    @pytest.mark.parametrize("descending", [False, True])
+    @pytest.mark.parametrize("field,left,right", [
+        ("title", "а", "А"), ("author", "Е", "е"), ("title", "Ё", "ё"),
+        ("year", 2000, 2000), ("rating", 3, 3), ("year", None, None),
+        ("rating", None, None),
+        ("added_at", datetime(2026, 1, 1, tzinfo=timezone.utc),
+                     datetime(2026, 1, 1, tzinfo=timezone.utc)),
+    ])
+    def test_equal_values_always_use_numeric_uuid_ascending(field, left, right, descending):
+        first = book(1, id="a0000000-0000-0000-0000-000000000000", **{field: left})
+        second = book(2, id="B0000000-0000-0000-0000-000000000000", **{field: right})
+        state = query.ViewState()
+        state.sort_field = field
+        state.descending = descending
+>       assert state.select([second, first]) == [first, second]
+E       AssertionError: assert [Book(title='...imezone.utc))] == [Book(title='...imezone.utc))]
+E         
+E         At index 0 diff: Book(title='ё', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='B0000000-0000-0000-0000-000000000000', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)) != Book(title='Ё', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='a0000000-0000-0000-0000-000000000000', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))
+E         Use -v to get more diff
+
+tests\test_query.py:213: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_equal_values_always_use_numeric_uuid_ascending[title-\u0430-\u0410-False]
+FAILED tests/test_query.py::test_equal_values_always_use_numeric_uuid_ascending[author-\u0415-\u0435-False]
+FAILED tests/test_query.py::test_equal_values_always_use_numeric_uuid_ascending[title-\u0401-\u0451-False]
+3 failed, 97 passed in 1.31s

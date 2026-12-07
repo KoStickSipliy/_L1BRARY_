@@ -1,0 +1,15 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_windows_identity.py::test_current_user_sid_matches_independent_windows_whoami -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_current_user_sid_matches_independent_windows_whoami ___________
+
+    def test_current_user_sid_matches_independent_windows_whoami():
+>       from mylibrary.windows_identity import current_user_sid
+E       ModuleNotFoundError: No module named 'mylibrary.windows_identity'
+
+tests\test_windows_identity.py:10: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_windows_identity.py::test_current_user_sid_matches_independent_windows_whoami
+1 failed in 0.40s

@@ -1,0 +1,37 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_cancel_after_last_check_does_not_offer_confirmation -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_cancel_after_last_check_does_not_offer_confirmation ___________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1d6d46eda90) at 0x000001D6D4FDBC80>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{4b9da9c3-ff51-407d-9c2b-bc81f9e0a840}/Temp/pytest-of-linar/pytest-0/test_cancel_after_last_check_d0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D6D4411F30>
+
+    def test_cancel_after_last_check_does_not_offer_confirmation(qapp, tmp_path, monkeypatch):
+        from mylibrary.csv_import import CsvResult
+        from mylibrary.validation import BookData
+        started, release = Event(), Event()
+        def slow_check(path, progress, cancelled):
+            started.set()
+            release.wait()
+            return CsvResult((BookData(title="A", author="B"),), 1, 1)
+        monkeypatch.setattr("mylibrary.import_worker.check_csv", slow_check)
+        store = Catalog(tmp_path / "db")
+        dialog = ImportDialog(store.path, tmp_path / "any.csv")
+        dialog.show()
+        wait_for(started.is_set)
+        dialog.cancel_button.click()
+        release.set()
+        wait_for(lambda: dialog.worker is None)
+>       assert not dialog.confirm_button.isVisible()
+E       assert not True
+E        +  where True = <built-in method isVisible of PySide6.QtWidgets.QPushButton object at 0x000001D6D4FF7040>()
+E        +    where <built-in method isVisible of PySide6.QtWidgets.QPushButton object at 0x000001D6D4FF7040> = <PySide6.QtWidgets.QPushButton(0x1d6d214f850) at 0x000001D6D4FF7040>.isVisible
+E        +      where <PySide6.QtWidgets.QPushButton(0x1d6d214f850) at 0x000001D6D4FF7040> = <mylibrary.import_dialog.ImportDialog(0x1d6d143fca0) at 0x000001D6D4FF6F00>.confirm_button
+
+tests\test_import_dialog.py:94: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_cancel_after_last_check_does_not_offer_confirmation
+1 failed in 0.90s

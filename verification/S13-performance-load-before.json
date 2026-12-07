@@ -1,0 +1,76 @@
+{
+  "collected_at": "2026-11-24T15:09:10.9743186+03:00",
+  "phase": "before benchmark; root pytest and other agents idle",
+  "cpu": [
+    {
+      "Name": "_Total",
+      "PercentProcessorTime": 5
+    }
+  ],
+  "memory": {
+    "FreePhysicalMemory": 862284,
+    "TotalVisibleMemorySize": 6224844
+  },
+  "processes": [
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 23212,
+      "CPU": 942.921875
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 18436,
+      "CPU": 686.25
+    },
+    {
+      "ProcessName": "explorer",
+      "Id": 17068,
+      "CPU": 367.265625
+    },
+    {
+      "ProcessName": "codex",
+      "Id": 20940,
+      "CPU": 300.84375
+    },
+    {
+      "ProcessName": "brave",
+      "Id": 10336,
+      "CPU": 281.171875
+    },
+    {
+      "ProcessName": "xray",
+      "Id": 11448,
+      "CPU": 237.765625
+    },
+    {
+      "ProcessName": "brave",
+      "Id": 21124,
+      "CPU": 203.25
+    },
+    {
+      "ProcessName": "brave",
+      "Id": 16388,
+      "CPU": 149.0
+    },
+    {
+      "ProcessName": "brave",
+      "Id": 8320,
+      "CPU": 136.53125
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 3380,
+      "CPU": 112.328125
+    },
+    {
+      "ProcessName": "brave",
+      "Id": 16096,
+      "CPU": 94.09375
+    },
+    {
+      "ProcessName": "v2rayN",
+      "Id": 14004,
+      "CPU": 84.703125
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_launcher.py::test_bat_keeps_application_error_code_and_russian_message -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_bat_keeps_application_error_code_and_russian_message __________
+
+launcher_project = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{9237adb0-e51d-458a-bfb2-be8bd8371619}/Temp/pytest-of-linar/pytest-0/test_bat_keeps_application_err0/Учебная библиотека с пробелами')
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{9237adb0-e51d-458a-bfb2-be8bd8371619}/Temp/pytest-of-linar/pytest-0/test_bat_keeps_application_err0')
+
+    def test_bat_keeps_application_error_code_and_russian_message(launcher_project, tmp_path):
+        result = run_launcher(launcher_project, tmp_path, LAUNCHER_EXIT_CODE="37")
+        assert result.returncode == 37, result.stdout + result.stderr
+        assert (tmp_path / "launch.json").exists()
+>       assert "Приложение завершилось с ошибкой. Код: 37" in result.stdout
+E       assert 'Приложение завершилось с ошибкой. Код: 37' in ''
+E        +  where '' = CompletedProcess(args='"C:\\WINDOWS\\System32\\cmd.exe" /d /s /c ""C:\\Users\\linar\\AppData\\Local\\Packages\\OpenAI....st-0\\test_bat_keeps_application_err0\\Учебная библиотека с пробелами\\run.bat""', returncode=37, stdout='', stderr='').stdout
+
+tests\test_launcher.py:81: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_launcher.py::test_bat_keeps_application_error_code_and_russian_message
+1 failed in 1.96s

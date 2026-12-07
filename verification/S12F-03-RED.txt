@@ -1,0 +1,40 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_file_dialog.py -k directory_navigation -q
+Exit code: 1
+
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_ test_save_extension_keeps_standard_directory_navigation_and_empty_name[True] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x1b5217ddcd0) at 0x000001B52214B080>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{441d561f-c2e8-413e-a780-cefbc574ed1e}/Temp/pytest-of-linar/pytest-0/test_save_extension_keeps_stan1')
+empty = True
+
+    @pytest.mark.parametrize('empty', [False, True])
+    def test_save_extension_keeps_standard_directory_navigation_and_empty_name(qapp, tmp_path, empty):
+        from mylibrary.file_dialog import FileDialog
+        folder = tmp_path / 'nested'
+        folder.mkdir()
+        seen, errors = [], []
+        def navigate():
+            dialog = qapp.activeModalWidget()
+            dialog.findChild(QLineEdit, 'fileNameEdit').setText('' if empty else str(folder))
+            try:
+                dialog.accept()
+                seen.append((dialog.isVisible(), dialog.directory().absolutePath()))
+            except Exception as error:
+                errors.append(error)
+            dialog.reject()
+        QTimer.singleShot(100, navigate)
+        chosen, _ = FileDialog.getSaveFileName(None, 'Сохранение', str(tmp_path / 'copy.plbackup'), 'Копии (*.plbackup)')
+        assert not errors
+        assert chosen == ''
+>       assert seen == [(True, str(tmp_path if empty else folder).replace('\\', '/'))]
+E       AssertionError: assert [(False, 'C:/...keeps_stan1')] == [(True, 'C:/U...keeps_stan1')]
+E         
+E         At index 0 diff: (False, 'C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{441d561f-c2e8-413e-a780-cefbc574ed1e}/Temp/pytest-of-linar/pytest-0/test_save_extension_keeps_stan1') != (True, 'C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{441d561f-c2e8-413e-a780-cefbc574ed1e}/Temp/pytest-of-linar/pytest-0/test_save_extension_keeps_stan1')
+E         Use -v to get more diff
+
+tests\test_file_dialog.py:96: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_file_dialog.py::test_save_extension_keeps_standard_directory_navigation_and_empty_name[True]
+1 failed, 1 passed, 12 deselected in 1.31s

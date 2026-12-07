@@ -1,0 +1,58 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__ test_start_between_lock_and_listen_waits_or_takes_over_after_crash[False] __
+
+workers = <function workers.<locals>.start at 0x000001E9F2CA39C0>
+owner_dies = False
+
+    @pytest.mark.parametrize("owner_dies", [False, True])
+    def test_start_between_lock_and_listen_waits_or_takes_over_after_crash(workers, owner_dies):
+        first = workers(mode="delay")
+        wait_for(lambda: (first.folder / "locked").exists())
+        second = workers()
+        wait_for(lambda: (second.folder / "starting").exists())
+        time.sleep(.2)
+>       assert second.process.poll() is None, second.output.read_text(encoding="utf-8")
+E       AssertionError: Traceback (most recent call last):
+E           File "C:\Users\linar\AppData\Local\Temp\pytest-of-linar\pytest-12\test_start_between_lock_and_li0\ipc_driver.py", line 25, in <module>
+E             primary = guard.acquire_or_notify()
+E           File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\single_instance.py", line 52, in acquire_or_notify
+E             raise InstanceError("Не удалось активировать существующее окно приложения")
+E         mylibrary.single_instance.InstanceError: Не удалось активировать существующее окно приложения
+E         
+E       assert 1 is None
+E        +  where 1 = poll()
+E        +    where poll = <Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...>.poll
+E        +      where <Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...> = namespace(process=<Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...>, folder=WindowsPath...al\\Temp\\pytest-of-linar\\pytest-12\\test_start_between_lock_and_li0\\worker1\\output.txt' mode='w' encoding='utf-8'>).process
+
+tests\test_single_instance.py:173: AssertionError
+__ test_start_between_lock_and_listen_waits_or_takes_over_after_crash[True] ___
+
+workers = <function workers.<locals>.start at 0x000001E9F2CA2520>
+owner_dies = True
+
+    @pytest.mark.parametrize("owner_dies", [False, True])
+    def test_start_between_lock_and_listen_waits_or_takes_over_after_crash(workers, owner_dies):
+        first = workers(mode="delay")
+        wait_for(lambda: (first.folder / "locked").exists())
+        second = workers()
+        wait_for(lambda: (second.folder / "starting").exists())
+        time.sleep(.2)
+>       assert second.process.poll() is None, second.output.read_text(encoding="utf-8")
+E       AssertionError: Traceback (most recent call last):
+E           File "C:\Users\linar\AppData\Local\Temp\pytest-of-linar\pytest-12\test_start_between_lock_and_li1\ipc_driver.py", line 25, in <module>
+E             primary = guard.acquire_or_notify()
+E           File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\single_instance.py", line 52, in acquire_or_notify
+E             raise InstanceError("Не удалось активировать существующее окно приложения")
+E         mylibrary.single_instance.InstanceError: Не удалось активировать существующее окно приложения
+E         
+E       assert 1 is None
+E        +  where 1 = poll()
+E        +    where poll = <Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...>.poll
+E        +      where <Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...> = namespace(process=<Popen: returncode: 1 args: ['C:\\Users\\linar\\Desktop\\_KoStick_folder\\__...>, folder=WindowsPath...al\\Temp\\pytest-of-linar\\pytest-12\\test_start_between_lock_and_li1\\worker1\\output.txt' mode='w' encoding='utf-8'>).process
+
+tests\test_single_instance.py:173: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_start_between_lock_and_listen_waits_or_takes_over_after_crash[False]
+FAILED tests/test_single_instance.py::test_start_between_lock_and_listen_waits_or_takes_over_after_crash[True]
+2 failed, 8 deselected in 2.93s

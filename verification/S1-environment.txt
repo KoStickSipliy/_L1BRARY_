@@ -1,0 +1,4 @@
+COMMAND: .venv\Scripts\python.exe -m pytest tests/test_environment.py -q
+EXIT CODE: 0
+..............                                                           [100%]
+14 passed in 8.52s

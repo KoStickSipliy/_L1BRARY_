@@ -1,0 +1,8 @@
+
+=================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_single_instance.py ________________
+tests/test_single_instance.py::test_bad_command_or_close_with_pending_client_does_not_activate: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize
+=========================== short test summary info ===========================
+ERROR tests/test_single_instance.py - Failed: tests/test_single_instance.py::...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.58s

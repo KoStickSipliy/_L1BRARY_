@@ -1,0 +1,21 @@
+.............................................F                           [100%]
+================================== FAILURES ===================================
+_______ test_new_uuid_collision_with_restored_case_variant_is_rejected ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{ed51f8e4-b902-4f10-b319-6d98382d0c22}/Temp/pytest-of-linar/pytest-0/test_new_uuid_collision_with_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FBC6255240>
+
+    def test_new_uuid_collision_with_restored_case_variant_is_rejected(tmp_path, monkeypatch):
+        store = catalog.Catalog(tmp_path / "db")
+        book = store.add(RAW)
+        restored = replace(book, id="ABCDEFAB-1234-4234-8234-123456789ABC")
+        store.replace_all([restored])
+        monkeypatch.setattr(catalog, "new_metadata", lambda: (restored.id.lower(), restored.added_at))
+>       with pytest.raises(catalog.CatalogError, match="UNIQUE"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE CatalogError
+
+tests\test_catalog_transactions.py:208: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_catalog_transactions.py::test_new_uuid_collision_with_restored_case_variant_is_rejected
+1 failed, 45 passed in 1.95s

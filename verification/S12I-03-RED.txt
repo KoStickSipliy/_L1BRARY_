@@ -1,0 +1,33 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________ test_default_identity_uses_windows_sid_and_local_appdata ___________
+
+qapp = <PySide6.QtWidgets.QApplication(0x231ad76ed80) at 0x00000231ADF6AEC0>
+isolated_appdata = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-4/test_default_identity_uses_win0/local-app-data')
+
+    def test_default_identity_uses_windows_sid_and_local_appdata(qapp, isolated_appdata):
+        from hashlib import sha256
+>       from mylibrary.single_instance import SingleInstance, current_user_sid
+E       ImportError: cannot import name 'current_user_sid' from 'mylibrary.single_instance' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\single_instance.py)
+
+tests\test_single_instance.py:70: ImportError
+_________ test_sid_and_directory_failures_are_russian_instance_errors _________
+
+qapp = <PySide6.QtWidgets.QApplication(0x231ad76ed80) at 0x00000231ADF6AEC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-4/test_sid_and_directory_failure0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000231AD54F230>
+
+    def test_sid_and_directory_failures_are_russian_instance_errors(qapp, tmp_path, monkeypatch):
+        import mylibrary.single_instance as module
+        from mylibrary.windows_identity import IdentityError
+    
+        def fail():
+            raise IdentityError("Отказ SID")
+>       monkeypatch.setattr(module, "current_user_sid", fail)
+E       AttributeError: <module 'mylibrary.single_instance' from 'C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\mylibrary\\single_instance.py'> has no attribute 'current_user_sid'
+
+tests\test_single_instance.py:86: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_default_identity_uses_windows_sid_and_local_appdata
+FAILED tests/test_single_instance.py::test_sid_and_directory_failures_are_russian_instance_errors
+2 failed, 2 deselected in 0.45s

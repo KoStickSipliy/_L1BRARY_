@@ -1,0 +1,437 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py -q
+Exit code: 1
+
+..FFFFFFFFFFFFFFFFFFFFF                                                  [100%]
+================================== FAILURES ===================================
+__________ test_read_valid_copy_preserves_identity_and_empty_catalog __________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_read_valid_copy_preserves0')
+
+    def test_read_valid_copy_preserves_identity_and_empty_catalog(tmp_path):
+>       from mylibrary.backup import read_backup, write_backup
+E       ImportError: cannot import name 'read_backup' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:61: ImportError
+__________ test_invalid_root_version_and_key_sets_are_rejected[None] __________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_0')
+content = None
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+________ test_invalid_root_version_and_key_sets_are_rejected[content1] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_1')
+content = []
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+___________ test_invalid_root_version_and_key_sets_are_rejected[1] ____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_2')
+content = 1
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+__________ test_invalid_root_version_and_key_sets_are_rejected[copy] __________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_3')
+content = 'copy'
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+________ test_invalid_root_version_and_key_sets_are_rejected[content4] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_4')
+content = {}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+________ test_invalid_root_version_and_key_sets_are_rejected[content5] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_5')
+content = {'format_version': 1}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+________ test_invalid_root_version_and_key_sets_are_rejected[content6] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_6')
+content = {'books': []}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+________ test_invalid_root_version_and_key_sets_are_rejected[content7] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_7')
+content = {'format_version': 1, 'books': [], 'extra': 1}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+________ test_invalid_root_version_and_key_sets_are_rejected[content8] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_8')
+content = {'format_version': 2, 'books': []}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+________ test_invalid_root_version_and_key_sets_are_rejected[content9] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_9')
+content = {'format_version': True, 'books': []}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content10] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_10')
+content = {'format_version': '1', 'books': []}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content11] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_11')
+content = {'format_version': 1.0, 'books': []}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content12] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_12')
+content = {'format_version': None, 'books': []}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content13] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_13')
+content = {'format_version': 1, 'books': None}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content14] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_14')
+content = {'format_version': 1, 'books': {}}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content15] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_15')
+content = {'format_version': 1, 'books': [None]}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content16] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_16')
+content = {'format_version': 1, 'books': [[]]}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content17] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_17')
+content = {'format_version': 1, 'books': [{}]}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content18] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_18')
+content = {'format_version': 1, 'books': [{'title': 'Книга', 'author': 'Автор', 'year': None, 'genre': None, ...}]}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+_______ test_invalid_root_version_and_key_sets_are_rejected[content19] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1b69081e-72cc-4e2b-aa6d-eb4b24a3a04d}/Temp/pytest-of-linar/pytest-0/test_invalid_root_version_and_19')
+content = {'format_version': 1, 'books': [{'author': 'Автор', 'year': None, 'genre': None, 'status': 'unread', ...}]}
+
+    @pytest.mark.parametrize("content", [None, [], 1, "copy", {},
+        {"format_version": 1}, {"books": []}, {"format_version": 1, "books": [], "extra": 1},
+        {"format_version": 2, "books": []}, {"format_version": True, "books": []},
+        {"format_version": "1", "books": []}, {"format_version": 1.0, "books": []},
+        {"format_version": None, "books": []}, {"format_version": 1, "books": None},
+        {"format_version": 1, "books": {}}, {"format_version": 1, "books": [None]},
+        {"format_version": 1, "books": [[]]}, {"format_version": 1, "books": [{}]},
+        {"format_version": 1, "books": [{**document()["books"][0], "extra": 1}]},
+        {"format_version": 1, "books": [{k: v for k, v in document()["books"][0].items() if k != "title"}]},
+    ])
+    def test_invalid_root_version_and_key_sets_are_rejected(tmp_path, content):
+>       from mylibrary.backup import BackupError, read_backup
+E       ImportError: cannot import name 'BackupError' from 'mylibrary.backup' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\backup.py)
+
+tests\test_backup.py:84: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_backup.py::test_read_valid_copy_preserves_identity_and_empty_catalog
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[None]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content1]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[1]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[copy]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content4]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content5]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content6]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content7]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content8]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content9]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content10]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content11]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content12]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content13]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content14]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content15]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content16]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content17]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content18]
+FAILED tests/test_backup.py::test_invalid_root_version_and_key_sets_are_rejected[content19]
+21 failed, 2 passed in 0.96s

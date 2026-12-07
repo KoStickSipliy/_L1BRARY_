@@ -1,0 +1,108 @@
+.FFFF..                                                                  [100%]
+================================== FAILURES ===================================
+_________ test_open_error_has_path_reason_and_preserves_file[corrupt] _________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{20f757ac-2a9b-4e0f-b94d-dee2b4554abb}/Temp/pytest-of-linar/pytest-0/test_open_error_has_path_reaso0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000027164232EA0>
+kind = 'corrupt'
+
+    @pytest.mark.parametrize("kind", ["corrupt", "directory", "parent_file", "permission"])
+    def test_open_error_has_path_reason_and_preserves_file(tmp_path, monkeypatch, kind):
+        path = tmp_path / "nested" / "db.sqlite3"
+        if kind == "corrupt":
+            path.parent.mkdir()
+            path.write_bytes(b"This is not SQLite\x00")
+        elif kind == "directory":
+            path.mkdir(parents=True)
+        elif kind == "parent_file":
+            path.parent.write_bytes(b"keep parent")
+        else:
+            def denied(*args, **kwargs):
+                raise PermissionError("access denied by test")
+            monkeypatch.setattr(Path, "mkdir", denied)
+>       with pytest.raises(catalog.CatalogError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'CatalogError'
+
+tests\test_catalog.py:43: AttributeError
+________ test_open_error_has_path_reason_and_preserves_file[directory] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{20f757ac-2a9b-4e0f-b94d-dee2b4554abb}/Temp/pytest-of-linar/pytest-0/test_open_error_has_path_reaso1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000027164C46690>
+kind = 'directory'
+
+    @pytest.mark.parametrize("kind", ["corrupt", "directory", "parent_file", "permission"])
+    def test_open_error_has_path_reason_and_preserves_file(tmp_path, monkeypatch, kind):
+        path = tmp_path / "nested" / "db.sqlite3"
+        if kind == "corrupt":
+            path.parent.mkdir()
+            path.write_bytes(b"This is not SQLite\x00")
+        elif kind == "directory":
+            path.mkdir(parents=True)
+        elif kind == "parent_file":
+            path.parent.write_bytes(b"keep parent")
+        else:
+            def denied(*args, **kwargs):
+                raise PermissionError("access denied by test")
+            monkeypatch.setattr(Path, "mkdir", denied)
+>       with pytest.raises(catalog.CatalogError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'CatalogError'
+
+tests\test_catalog.py:43: AttributeError
+_______ test_open_error_has_path_reason_and_preserves_file[parent_file] _______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{20f757ac-2a9b-4e0f-b94d-dee2b4554abb}/Temp/pytest-of-linar/pytest-0/test_open_error_has_path_reaso2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002716423E8B0>
+kind = 'parent_file'
+
+    @pytest.mark.parametrize("kind", ["corrupt", "directory", "parent_file", "permission"])
+    def test_open_error_has_path_reason_and_preserves_file(tmp_path, monkeypatch, kind):
+        path = tmp_path / "nested" / "db.sqlite3"
+        if kind == "corrupt":
+            path.parent.mkdir()
+            path.write_bytes(b"This is not SQLite\x00")
+        elif kind == "directory":
+            path.mkdir(parents=True)
+        elif kind == "parent_file":
+            path.parent.write_bytes(b"keep parent")
+        else:
+            def denied(*args, **kwargs):
+                raise PermissionError("access denied by test")
+            monkeypatch.setattr(Path, "mkdir", denied)
+>       with pytest.raises(catalog.CatalogError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'CatalogError'
+
+tests\test_catalog.py:43: AttributeError
+_______ test_open_error_has_path_reason_and_preserves_file[permission] ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{20f757ac-2a9b-4e0f-b94d-dee2b4554abb}/Temp/pytest-of-linar/pytest-0/test_open_error_has_path_reaso3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000027164B318C0>
+kind = 'permission'
+
+    @pytest.mark.parametrize("kind", ["corrupt", "directory", "parent_file", "permission"])
+    def test_open_error_has_path_reason_and_preserves_file(tmp_path, monkeypatch, kind):
+        path = tmp_path / "nested" / "db.sqlite3"
+        if kind == "corrupt":
+            path.parent.mkdir()
+            path.write_bytes(b"This is not SQLite\x00")
+        elif kind == "directory":
+            path.mkdir(parents=True)
+        elif kind == "parent_file":
+            path.parent.write_bytes(b"keep parent")
+        else:
+            def denied(*args, **kwargs):
+                raise PermissionError("access denied by test")
+            monkeypatch.setattr(Path, "mkdir", denied)
+>       with pytest.raises(catalog.CatalogError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'CatalogError'
+
+tests\test_catalog.py:43: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_catalog.py::test_open_error_has_path_reason_and_preserves_file[corrupt]
+FAILED tests/test_catalog.py::test_open_error_has_path_reason_and_preserves_file[directory]
+FAILED tests/test_catalog.py::test_open_error_has_path_reason_and_preserves_file[parent_file]
+FAILED tests/test_catalog.py::test_open_error_has_path_reason_and_preserves_file[permission]
+4 failed, 3 passed in 1.18s

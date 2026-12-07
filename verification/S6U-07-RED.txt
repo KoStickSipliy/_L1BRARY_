@@ -1,0 +1,81 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter -q
+Exit code: 1
+
+FFFF.                                                                    [100%]
+================================== FAILURES ===================================
+_ test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufeff] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1bdb8f1da40) at 0x000001BDB976E300>
+qapp = <PySide6.QtWidgets.QApplication(0x1bdb8edf970) at 0x000001BDB974B580>
+value = '\ufeff'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "\ufeffX", "\ufffe", "\ufffeX", "ab"])
+    def test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter(note, qapp, value):
+        note.setPlainText(value)
+        note.selectAll()
+        note.copy()
+>       assert qapp.clipboard().text() == value
+E       AssertionError: assert '' == '\ufeff'
+E         
+E         - ﻿
+
+tests\test_note_edit.py:215: AssertionError
+_ test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufeffX] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1bdb8f1ec40) at 0x000001BDB9C8FD40>
+qapp = <PySide6.QtWidgets.QApplication(0x1bdb8edf970) at 0x000001BDB974B580>
+value = '\ufeffX'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "\ufeffX", "\ufffe", "\ufffeX", "ab"])
+    def test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter(note, qapp, value):
+        note.setPlainText(value)
+        note.selectAll()
+        note.copy()
+>       assert qapp.clipboard().text() == value
+E       AssertionError: assert 'X' == '\ufeffX'
+E         
+E         - ﻿X
+E         + X
+
+tests\test_note_edit.py:215: AssertionError
+_ test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufffe] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1bdb8f1dc40) at 0x000001BDB9CEFB80>
+qapp = <PySide6.QtWidgets.QApplication(0x1bdb8edf970) at 0x000001BDB974B580>
+value = '\ufffe'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "\ufeffX", "\ufffe", "\ufffeX", "ab"])
+    def test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter(note, qapp, value):
+        note.setPlainText(value)
+        note.selectAll()
+        note.copy()
+>       assert qapp.clipboard().text() == value
+E       AssertionError: assert '' == '\ufffe'
+E         
+E         - ￾
+
+tests\test_note_edit.py:215: AssertionError
+_ test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufffeX] _
+
+note = <mylibrary.note_edit.NoteEdit(0x1bdb8f1e640) at 0x000001BDB9CE7EC0>
+qapp = <PySide6.QtWidgets.QApplication(0x1bdb8edf970) at 0x000001BDB974B580>
+value = '\ufffeX'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "\ufeffX", "\ufffe", "\ufffeX", "ab"])
+    def test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter(note, qapp, value):
+        note.setPlainText(value)
+        note.selectAll()
+        note.copy()
+>       assert qapp.clipboard().text() == value
+E       AssertionError: assert '堀' == '\ufffeX'
+E         
+E         - ￾X
+E         + 堀
+
+tests\test_note_edit.py:215: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufeff]
+FAILED tests/test_note_edit.py::test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufeffX]
+FAILED tests/test_note_edit.py::test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufffe]
+FAILED tests/test_note_edit.py::test_clipboard_transport_preserves_leading_literal_bom_and_noncharacter[\ufffeX]
+4 failed, 1 passed in 0.85s

@@ -1,0 +1,4 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_metadata.py -q
+EXIT CODE: 0
+..................................................                       [100%]
+50 passed in 1.22s

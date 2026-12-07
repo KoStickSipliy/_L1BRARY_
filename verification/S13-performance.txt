@@ -1,0 +1,29 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/stage13_performance.py
+Started: 2026-11-24T15:24:09.2053953+03:00
+search-title-common: rows=2222 seconds=0.551566, 0.575634, 0.553938, 0.619362, 0.589865, 0.547755
+search-title-rare: rows=11 seconds=0.468580, 0.456100, 0.444747, 0.442481, 0.436087, 0.437775
+search-title-none: rows=0 seconds=0.377705, 0.366660, 0.425268, 0.410125, 0.354767, 0.351506
+search-author-common: rows=2500 seconds=0.577194, 0.569000, 0.745064, 0.667919, 0.610278, 0.583215
+search-author-rare: rows=1 seconds=0.431168, 0.387721, 0.362110, 0.360292, 0.421513, 0.378491
+search-author-none: rows=0 seconds=0.357832, 0.354291, 0.346275, 0.356763, 0.365765, 0.362655
+genre: rows=3336 seconds=0.588467, 0.579949, 0.576695, 0.558749, 0.584651, 0.577996
+status-unread: rows=3334 seconds=0.594990, 0.584245, 0.593338, 0.617343, 0.678985, 0.615087
+status-reading: rows=3333 seconds=0.609481, 0.623902, 0.635258, 0.615843, 0.591758, 0.571418
+status-read: rows=3333 seconds=0.601630, 0.658810, 0.600845, 0.611869, 0.617482, 0.602834
+year-lower: rows=4998 seconds=0.626765, 0.625945, 0.620148, 0.616172, 0.615226, 0.619952
+year-upper: rows=4998 seconds=0.617788, 0.610678, 0.607398, 0.609099, 0.618573, 0.610065
+year-range: rows=4998 seconds=0.553595, 0.540626, 0.554782, 0.542893, 0.543751, 0.539754
+combined: rows=397 seconds=0.461241, 0.443308, 0.520354, 0.471774, 0.473179, 0.474349
+sort-title-asc: rows=10000 seconds=0.657974, 0.667473, 0.680449, 0.673409, 0.676200, 0.684244
+sort-title-desc: rows=10000 seconds=0.678029, 0.764408, 0.696989, 0.677479, 0.760526, 0.721266
+sort-author-asc: rows=10000 seconds=0.570144, 0.561308, 0.569704, 0.572246, 0.574108, 0.575351
+sort-author-desc: rows=10000 seconds=0.558629, 0.553844, 0.569772, 0.570622, 0.568914, 0.558909
+sort-year-asc: rows=10000 seconds=0.552761, 0.541183, 0.478296, 0.475327, 0.456220, 0.475111
+sort-year-desc: rows=10000 seconds=0.480918, 0.483284, 0.466530, 0.497633, 0.503591, 0.499608
+sort-rating-asc: rows=10000 seconds=0.481030, 0.478554, 0.465189, 0.466015, 0.482217, 0.480275
+sort-rating-desc: rows=10000 seconds=0.483506, 0.481617, 0.457044, 0.484950, 0.467034, 0.470354
+sort-added_at-asc: rows=10000 seconds=0.484348, 0.474479, 0.489255, 0.482469, 0.476872, 0.479178
+sort-added_at-desc: rows=10000 seconds=0.475379, 0.471225, 0.464972, 0.488227, 0.486794, 0.472593
+reset-preserving-sort: rows=10000 seconds=0.619107, 0.616356, 0.735452, 0.612606, 0.612392, 0.612441
+Verified 10000 books; 25 scenarios x6; maximum=0.764408s; report=C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\verification\S13-performance.json
+Exit code: 0

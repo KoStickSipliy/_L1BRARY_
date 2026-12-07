@@ -1,0 +1,53 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py::test_null_numeric_values_always_last -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+______________ test_null_numeric_values_always_last[False-year] _______________
+
+field = 'year', descending = False
+
+    @pytest.mark.parametrize("field", ["year", "rating"])
+    @pytest.mark.parametrize("descending", [False, True])
+    def test_null_numeric_values_always_last(field, descending):
+        missing = book(3)
+        first, second = book(1, **{field: 1}), book(2, **{field: 5})
+        books = [missing, second, first]
+        before = books.copy()
+        state = query.ViewState()
+        state.sort_field = field
+        state.descending = descending
+        expected = [second, first, missing] if descending else [first, second, missing]
+>       assert state.select(books) == expected
+               ^^^^^^^^^^^^^^^^^^^
+
+tests\test_query.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.query.ViewState object at 0x000001BBB901D2B0>
+books = [Book(title='Книга', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='00000000-0000...id='00000000-0000-0000-0000-000000000001', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))]
+
+    def select(self, books):
+        conditions = self.conditions
+        text = conditions.query
+        selected = [book for book in books
+                if (text in _fold(book.title) or text in _fold(book.author))
+                and (not conditions.genre or _fold(book.genre or "") == conditions.genre)
+                and (not conditions.status or book.status == conditions.status)
+                and (conditions.year_from is None or
+                     book.year is not None and book.year >= conditions.year_from)
+                and (conditions.year_to is None or
+                     book.year is not None and book.year <= conditions.year_to)]
+        if self.sort_field in ("title", "author"):
+            collator = _collator()
+            return sorted(selected, key=lambda item: collator.sortKey(getattr(item, self.sort_field)),
+                          reverse=self.descending)
+>       return sorted(selected, key=lambda item: getattr(item, self.sort_field), reverse=self.descending)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'int' and 'NoneType'
+
+mylibrary\query.py:81: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_null_numeric_values_always_last[False-year]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.63s

@@ -1,0 +1,22 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 46%]
+.............................................................F
+================================== FAILURES ===================================
+_________________ test_numbers_only_ascii_digits[\u0661-year] _________________
+
+field = 'year', value = '١'
+fixed_today = <function fixed_today.<locals>.<lambda> at 0x0000017544913060>
+
+    @pytest.mark.parametrize("field", ["year", "rating"])
+    @pytest.mark.parametrize("value", ["١", "５", "+1", "-1", "1.0", "1,000", "1 000", "1_0", "0x10", "NaN", "1\n2"])
+    def test_numbers_only_ascii_digits(field, value, fixed_today):
+>       with pytest.raises(ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+tests\test_validation.py:196: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_numbers_only_ascii_digits[\u0661-year]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 133 passed in 2.52s

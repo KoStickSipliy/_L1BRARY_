@@ -1,0 +1,21 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 70%]
+................F
+================================== FAILURES ===================================
+_______________ test_internal_line_breaks_rejected[\r\n-title] ________________
+
+field = 'title', ending = '\r\n'
+
+    @pytest.mark.parametrize("field", ["title", "author", "genre"])
+    @pytest.mark.parametrize("ending", ["\r\n", "\r", "\n"])
+    def test_internal_line_breaks_rejected(field, ending):
+>       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_validation.py:130: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_internal_line_breaks_rejected[\r\n-title]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 88 passed in 2.18s

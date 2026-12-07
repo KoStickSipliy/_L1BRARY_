@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_standard_tab_order_shift_tab_and_russian_control_labels -q
+Exit code: 0
+
+.                                                                        [100%]
+1 passed in 0.75s

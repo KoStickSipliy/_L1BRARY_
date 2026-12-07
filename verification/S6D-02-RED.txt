@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py -q
+Exit code: 1
+
+.F.                                                                      [100%]
+================================== FAILURES ===================================
+______ test_edit_uses_same_form_and_loads_every_user_and_automatic_field ______
+
+store = <mylibrary.catalog.Catalog object at 0x000001A9B7745450>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x1a9b4192070) at 0x000001A9B7715040>]
+
+    def test_edit_uses_same_form_and_loads_every_user_and_automatic_field(store, dialogs):
+        from mylibrary.metadata import display_added_at
+        book = store.add({"title": "Книга", "author": "Автор; Второй", "year": "2000",
+                          "genre": "Роман", "status": "reading", "rating": "4", "note": "Заметка\nещё"})
+        dialog = open_dialog(store, dialogs, book)
+>       assert dialog.windowTitle() == "Редактирование книги"
+E       AssertionError: assert 'Добавление книги' == 'Редактирование книги'
+E         
+E         - Редактирование книги
+E         + Добавление книги
+
+tests\test_book_dialog.py:60: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_edit_uses_same_form_and_loads_every_user_and_automatic_field
+1 failed, 2 passed in 0.86s

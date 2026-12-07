@@ -1,0 +1,26 @@
+{
+  "completed": false,
+  "reason": "Stopped after completed first failing scenario to reproduce and fix measured table date-conversion bottleneck",
+  "command": ".venv\\Scripts\\python.exe -X utf8 verification/stage13_performance.py",
+  "seed": 20261124,
+  "books": 10000,
+  "qt_platform": "windows",
+  "scenarios": [
+    {
+      "scenario": "search-title-common",
+      "rows": 2222,
+      "seconds": [
+        4.501967,
+        4.561887,
+        4.966183,
+        4.491351,
+        5.092304,
+        5.6933
+      ],
+      "maximum": 5.6933
+    }
+  ],
+  "maximum_seconds": 5.6933,
+  "all_measured_under_2_seconds": false,
+  "note": "Values transcribed exactly from retained raw stdout S13-performance-initial.txt; not a complete 25-scenario run; worker explicitly terminated after first completed scenario."
+}

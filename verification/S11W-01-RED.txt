@@ -1,0 +1,94 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup_window.py -q
+Exit code: 1
+
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_ test_restore_success_resets_only_after_commit_and_preserves_identity[False] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2c81b469cc0) at 0x000002C81C0C3780>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8f037303-cac3-485f-9db5-97f0f295db66}/Temp/pytest-of-linar/pytest-0/test_restore_success_resets_on0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C81C1143E0>
+empty = False
+
+    @pytest.mark.parametrize('empty', [False, True])
+    def test_restore_success_resets_only_after_commit_and_preserves_identity(qapp, tmp_path, monkeypatch, empty):
+        store = Catalog(tmp_path / 'db')
+        old = store.add({'title': 'Старая', 'author': 'Автор', 'genre': 'Роман', 'year': '2000'})
+        path = tmp_path / 'copy.plbackup'
+        new = store.add({'title': 'Новая', 'author': 'Другой', 'status': 'read', 'rating': '5'})
+        copy_file(path, [] if empty else [new])
+        store.delete(new.id)
+        window = MainWindow(store)
+        window.show()
+        configure(window, old)
+        monkeypatch.setattr(QFileDialog, 'getOpenFileName', lambda *args: (str(path), ''))
+        messages, seen = [], []
+        monkeypatch.setattr(QMessageBox, 'information', lambda *args: messages.append(args[-1]))
+        confirm(qapp, True, seen)
+>       window.restore_button.click()
+        ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'restore_button'. Did you mean: 'reset_button'?
+
+tests\test_backup_window.py:66: AttributeError
+_ test_restore_success_resets_only_after_commit_and_preserves_identity[True] __
+
+qapp = <PySide6.QtWidgets.QApplication(0x2c81b469cc0) at 0x000002C81C0C3780>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8f037303-cac3-485f-9db5-97f0f295db66}/Temp/pytest-of-linar/pytest-0/test_restore_success_resets_on1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C81B323230>
+empty = True
+
+    @pytest.mark.parametrize('empty', [False, True])
+    def test_restore_success_resets_only_after_commit_and_preserves_identity(qapp, tmp_path, monkeypatch, empty):
+        store = Catalog(tmp_path / 'db')
+        old = store.add({'title': 'Старая', 'author': 'Автор', 'genre': 'Роман', 'year': '2000'})
+        path = tmp_path / 'copy.plbackup'
+        new = store.add({'title': 'Новая', 'author': 'Другой', 'status': 'read', 'rating': '5'})
+        copy_file(path, [] if empty else [new])
+        store.delete(new.id)
+        window = MainWindow(store)
+        window.show()
+        configure(window, old)
+        monkeypatch.setattr(QFileDialog, 'getOpenFileName', lambda *args: (str(path), ''))
+        messages, seen = [], []
+        monkeypatch.setattr(QMessageBox, 'information', lambda *args: messages.append(args[-1]))
+        confirm(qapp, True, seen)
+>       window.restore_button.click()
+        ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'restore_button'. Did you mean: 'reset_button'?
+
+tests\test_backup_window.py:66: AttributeError
+_____ test_restore_cancel_file_or_confirmation_preserves_catalog_and_view _____
+
+qapp = <PySide6.QtWidgets.QApplication(0x2c81b469cc0) at 0x000002C81C0C3780>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8f037303-cac3-485f-9db5-97f0f295db66}/Temp/pytest-of-linar/pytest-0/test_restore_cancel_file_or_co0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C81C1732F0>
+
+    def test_restore_cancel_file_or_confirmation_preserves_catalog_and_view(qapp, tmp_path, monkeypatch):
+        store = Catalog(tmp_path / 'db')
+        old = store.add({'title': 'Старая', 'author': 'Автор', 'genre': 'Роман', 'year': '2000'})
+        window = MainWindow(store)
+        window.show()
+        configure(window, old)
+        initial = snapshot(window)
+        monkeypatch.setattr(QFileDialog, 'getOpenFileName', lambda *args: ('', ''))
+>       window.restore_button.click()
+        ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'restore_button'. Did you mean: 'reset_button'?
+
+tests\test_backup_window.py:89: AttributeError
+-------------------------- Captured stderr teardown ---------------------------
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\tests\test_backup_window.py", line 27, in answer
+    assert isinstance(box, QMessageBox)
+AssertionError: assert False
+ +  where False = isinstance(None, QMessageBox)
+Traceback (most recent call last):
+  File "C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\tests\test_backup_window.py", line 27, in answer
+    assert isinstance(box, QMessageBox)
+AssertionError: assert False
+ +  where False = isinstance(None, QMessageBox)
+=========================== short test summary info ===========================
+FAILED tests/test_backup_window.py::test_restore_success_resets_only_after_commit_and_preserves_identity[False]
+FAILED tests/test_backup_window.py::test_restore_success_resets_only_after_commit_and_preserves_identity[True]
+FAILED tests/test_backup_window.py::test_restore_cancel_file_or_confirmation_preserves_catalog_and_view
+3 failed in 1.01s

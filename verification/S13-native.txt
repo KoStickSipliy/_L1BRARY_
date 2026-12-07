@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest --gui-real -p no:faulthandler -q tests/test_table.py::test_other_columns_do_not_convert_date_during_layout tests/test_table.py::test_model_reads_timezone_once_per_refresh_and_preserves_historical_dst tests/test_main_window.py::test_large_catalog_layout_limits_display_queries_without_losing_rows
+Exit code: 0
+
+...                                                                      [100%]
+3 passed in 4.94s

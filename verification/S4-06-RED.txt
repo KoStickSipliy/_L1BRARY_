@@ -1,0 +1,35 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py::test_text_sort_follows_russian_controls_and_both_directions tests/test_query.py::test_default_sort_is_title_ascending -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+_ test_text_sort_follows_russian_controls_and_both_directions[\u0435-\u0451-False-title] _
+
+field = 'title', descending = False, left = 'е', right = 'ё'
+
+    @pytest.mark.parametrize("field", ["title", "author"])
+    @pytest.mark.parametrize("descending", [False, True])
+    @pytest.mark.parametrize("left,right", [("е", "ё"), ("ё", "ж"),
+                                              ("книга 10", "книга 2"),
+                                              ("A", "А"), ("аб", "а-б")])
+    def test_text_sort_follows_russian_controls_and_both_directions(field, descending, left, right):
+        previous_locale = QLocale()
+        QLocale.setDefault(QLocale("en_US"))
+        try:
+            first, second = book(1, **{field: left}), book(2, **{field: right})
+            books = [second, first]
+            before = books.copy()
+            state = query.ViewState()
+            state.sort_field = field
+            state.descending = descending
+>           assert state.select(books) == ([second, first] if descending else [first, second])
+E           AssertionError: assert [Book(title='...imezone.utc))] == [Book(title='...imezone.utc))]
+E             
+E             At index 0 diff: Book(title='ё', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='00000000-0000-0000-0000-000000000002', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)) != Book(title='е', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='00000000-0000-0000-0000-000000000001', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))
+E             Use -v to get more diff
+
+tests\test_query.py:156: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_text_sort_follows_russian_controls_and_both_directions[\u0435-\u0451-False-title]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.64s

@@ -1,0 +1,8 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py tests/test_note_edit.py tests/test_unicode_boundary.py tests/test_window_changes.py tests/test_form_integration.py tests/test_main_window.py --gui-real -p no:faulthandler -q
+Exit code: 0
+
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+....                                                                     [100%]
+220 passed in 54.80s

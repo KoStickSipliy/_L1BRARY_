@@ -1,0 +1,178 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k file_io -q
+Exit code: 1
+
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+________ test_file_io_failure_returns_path_reason_and_no_import[stat] _________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{05911333-c28e-48ef-937f-7aeadfc64c2e}/Temp/pytest-of-linar/pytest-0/test_file_io_failure_returns_p0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024030D7C3E0>
+failure = 'stat'
+
+    @pytest.mark.parametrize("failure", ["stat", "open", "read"])
+    def test_file_io_failure_returns_path_reason_and_no_import(tmp_path, monkeypatch, failure):
+        from mylibrary.csv_import import check_csv
+        path = tmp_path / "недоступный.csv"
+        path.write_bytes(HEADER + b"\n" + ROW + b"\n" + b" " * 70_000)
+        if failure == "stat":
+            path.unlink()
+        else:
+            original_open = Path.open
+            class BrokenReader:
+                def __init__(self, stream):
+                    self.stream = stream
+                    self.calls = 0
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    self.stream.close()
+                def read(self, count):
+                    self.calls += 1
+                    if self.calls == 2:
+                        raise OSError("сбой чтения")
+                    return self.stream.read(count)
+            def opening(current, *args, **kwargs):
+                if current == path:
+                    if failure == "open":
+                        raise PermissionError("отказ доступа")
+                    return BrokenReader(original_open(current, *args, **kwargs))
+                return original_open(current, *args, **kwargs)
+            monkeypatch.setattr(Path, "open", opening)
+>       result = check_csv(path)
+                 ^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\csv_import.py:58: in check_csv
+    size = path.stat().st_size
+           ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{05911333-c28e-48ef-937f-7aeadfc64c2e}/Temp/pytest-of-linar/pytest-0/test_file_io_failure_returns_p0/недоступный.csv')
+follow_symlinks = True
+
+    def stat(self, *, follow_symlinks=True):
+        """
+        Return the result of the stat() system call on this path, like
+        os.stat() does.
+        """
+>       return os.stat(self, follow_symlinks=follow_symlinks)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [WinError 2] Не удается найти указанный файл: 'C:\\Users\\linar\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{05911333-c28e-48ef-937f-7aeadfc64c2e}\\Temp\\pytest-of-linar\\pytest-0\\test_file_io_failure_returns_p0\\недоступный.csv'
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\pathlib\_local.py:515: FileNotFoundError
+________ test_file_io_failure_returns_path_reason_and_no_import[open] _________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{05911333-c28e-48ef-937f-7aeadfc64c2e}/Temp/pytest-of-linar/pytest-0/test_file_io_failure_returns_p1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024030C22EA0>
+failure = 'open'
+
+    @pytest.mark.parametrize("failure", ["stat", "open", "read"])
+    def test_file_io_failure_returns_path_reason_and_no_import(tmp_path, monkeypatch, failure):
+        from mylibrary.csv_import import check_csv
+        path = tmp_path / "недоступный.csv"
+        path.write_bytes(HEADER + b"\n" + ROW + b"\n" + b" " * 70_000)
+        if failure == "stat":
+            path.unlink()
+        else:
+            original_open = Path.open
+            class BrokenReader:
+                def __init__(self, stream):
+                    self.stream = stream
+                    self.calls = 0
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    self.stream.close()
+                def read(self, count):
+                    self.calls += 1
+                    if self.calls == 2:
+                        raise OSError("сбой чтения")
+                    return self.stream.read(count)
+            def opening(current, *args, **kwargs):
+                if current == path:
+                    if failure == "open":
+                        raise PermissionError("отказ доступа")
+                    return BrokenReader(original_open(current, *args, **kwargs))
+                return original_open(current, *args, **kwargs)
+            monkeypatch.setattr(Path, "open", opening)
+>       result = check_csv(path)
+                 ^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\csv_import.py:64: in check_csv
+    with path.open("rb") as source:
+         ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+current = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{05911333-c28e-48ef-937f-7aeadfc64c2e}/Temp/pytest-of-linar/pytest-0/test_file_io_failure_returns_p1/недоступный.csv')
+args = ('rb',), kwargs = {}
+
+    def opening(current, *args, **kwargs):
+        if current == path:
+            if failure == "open":
+>               raise PermissionError("отказ доступа")
+E               PermissionError: отказ доступа
+
+tests\test_csv_import.py:225: PermissionError
+________ test_file_io_failure_returns_path_reason_and_no_import[read] _________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{05911333-c28e-48ef-937f-7aeadfc64c2e}/Temp/pytest-of-linar/pytest-0/test_file_io_failure_returns_p2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024030D7A0F0>
+failure = 'read'
+
+    @pytest.mark.parametrize("failure", ["stat", "open", "read"])
+    def test_file_io_failure_returns_path_reason_and_no_import(tmp_path, monkeypatch, failure):
+        from mylibrary.csv_import import check_csv
+        path = tmp_path / "недоступный.csv"
+        path.write_bytes(HEADER + b"\n" + ROW + b"\n" + b" " * 70_000)
+        if failure == "stat":
+            path.unlink()
+        else:
+            original_open = Path.open
+            class BrokenReader:
+                def __init__(self, stream):
+                    self.stream = stream
+                    self.calls = 0
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    self.stream.close()
+                def read(self, count):
+                    self.calls += 1
+                    if self.calls == 2:
+                        raise OSError("сбой чтения")
+                    return self.stream.read(count)
+            def opening(current, *args, **kwargs):
+                if current == path:
+                    if failure == "open":
+                        raise PermissionError("отказ доступа")
+                    return BrokenReader(original_open(current, *args, **kwargs))
+                return original_open(current, *args, **kwargs)
+            monkeypatch.setattr(Path, "open", opening)
+>       result = check_csv(path)
+                 ^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:229: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\csv_import.py:65: in check_csv
+    while chunk := source.read(65_536):
+                   ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <test_csv_import.test_file_io_failure_returns_path_reason_and_no_import.<locals>.BrokenReader object at 0x0000024030CFACF0>
+count = 65536
+
+    def read(self, count):
+        self.calls += 1
+        if self.calls == 2:
+>           raise OSError("сбой чтения")
+E           OSError: сбой чтения
+
+tests\test_csv_import.py:220: OSError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_file_io_failure_returns_path_reason_and_no_import[stat]
+FAILED tests/test_csv_import.py::test_file_io_failure_returns_path_reason_and_no_import[open]
+FAILED tests/test_csv_import.py::test_file_io_failure_returns_path_reason_and_no_import[read]
+3 failed, 39 deselected in 0.65s

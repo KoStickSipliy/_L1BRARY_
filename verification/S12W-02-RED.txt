@@ -1,0 +1,21 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_windows_identity.py::test_open_token_failure_has_russian_error_without_using_or_closing_token -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__ test_open_token_failure_has_russian_error_without_using_or_closing_token ___
+
+native = namespace(failure='open', closed=[4886718345], freed=[2346902911696], opened=[(18446744073709551615, 8)], information=...n object at 0x000002226E63AFD0>, ConvertSidToStringSidW=<test_windows_identity.Function object at 0x000002226E650DD0>))
+
+    def test_open_token_failure_has_russian_error_without_using_or_closing_token(native):
+        from mylibrary.windows_identity import IdentityError, current_user_sid
+    
+        native.failure = "open"
+>       with pytest.raises(IdentityError, match="пользователя Windows.*5"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE IdentityError
+
+tests\test_windows_identity.py:83: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_windows_identity.py::test_open_token_failure_has_russian_error_without_using_or_closing_token
+1 failed in 0.36s

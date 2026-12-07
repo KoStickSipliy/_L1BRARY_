@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py -q
+Exit code: 3221225477
+
+...........................                                              [100%]
+27 passed in 0.70s

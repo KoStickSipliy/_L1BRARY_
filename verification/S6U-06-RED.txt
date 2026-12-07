@@ -1,0 +1,77 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_form_new_edit_and_noop_save_preserve_note_and_count_exact_codepoints -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_form_new_edit_and_noop_save_preserve_note_and_count_exact_codepoints[False] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x26baace5ba0) at 0x0000026BAB75DD00>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{d32e45b3-3d83-4c49-bc7b-588bcde1eca8}/Temp/pytest-of-linar/pytest-0/test_form_new_edit_and_noop_sa0')
+editing = False
+
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_form_new_edit_and_noop_save_preserve_note_and_count_exact_codepoints(qapp, tmp_path, editing):
+        from mylibrary.book_dialog import BookDialog
+        from mylibrary.catalog import Catalog
+        from mylibrary.validation import normalize_text
+        source = "😀A\u00a0B\u2028C\u2029D\nE\ufeff\ufdd0\ufdd1\ufffe"
+        catalog = Catalog(tmp_path / "library.sqlite3")
+        original = catalog.add({"title": "До", "author": "Автор", "note": source}) if editing else None
+        dialog = BookDialog(catalog, original)
+        try:
+            dialog.show()
+            if editing:
+                assert dialog.raw_data()["note"] == source
+                assert dialog.discard_changes() is True
+            else:
+                dialog.fields["title"].setText("Новая")
+                dialog.fields["author"].setText("Автор")
+                dialog.fields["note"].setPlainText(source)
+>           assert dialog.raw_data()["note"] == source
+E           AssertionError: assert '😀A B\nC\nD\n...eff\n\n\ufffe' == '😀A\xa0B\u202...0\ufdd1\ufffe'
+E             
+E             - 😀A B
+E             
+E             - C
+E             
+E             + 😀A B
+E             + C...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:165: AssertionError
+_ test_form_new_edit_and_noop_save_preserve_note_and_count_exact_codepoints[True] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x26baace5ba0) at 0x0000026BAB75DD00>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{d32e45b3-3d83-4c49-bc7b-588bcde1eca8}/Temp/pytest-of-linar/pytest-0/test_form_new_edit_and_noop_sa1')
+editing = True
+
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_form_new_edit_and_noop_save_preserve_note_and_count_exact_codepoints(qapp, tmp_path, editing):
+        from mylibrary.book_dialog import BookDialog
+        from mylibrary.catalog import Catalog
+        from mylibrary.validation import normalize_text
+        source = "😀A\u00a0B\u2028C\u2029D\nE\ufeff\ufdd0\ufdd1\ufffe"
+        catalog = Catalog(tmp_path / "library.sqlite3")
+        original = catalog.add({"title": "До", "author": "Автор", "note": source}) if editing else None
+        dialog = BookDialog(catalog, original)
+        try:
+            dialog.show()
+            if editing:
+>               assert dialog.raw_data()["note"] == source
+E               AssertionError: assert '😀A B\nC\nD\n...eff\n\n\ufffe' == '😀A\xa0B\u202...0\ufdd1\ufffe'
+E                 
+E                 - 😀A B
+E                 
+E                 - C
+E                 
+E                 + 😀A B
+E                 + C...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:159: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_form_new_edit_and_noop_save_preserve_note_and_count_exact_codepoints[False]
+FAILED tests/test_note_edit.py::test_form_new_edit_and_noop_save_preserve_note_and_count_exact_codepoints[True]
+2 failed in 0.86s

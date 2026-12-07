@@ -1,0 +1,28 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_export.py -q
+Exit code: 1
+
+........FF                                                               [100%]
+================================== FAILURES ===================================
+__________________ test_write_error_contains_path_and_reason __________________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{d1d8c342-c745-4286-a852-bff5916d127c}/Temp/pytest-of-linar/pytest-0/test_write_error_contains_path0')
+
+    def test_write_error_contains_path_and_reason(tmp_path):
+>       from mylibrary.csv_export import ExportError, export_csv
+E       ImportError: cannot import name 'ExportError' from 'mylibrary.csv_export' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\csv_export.py)
+
+tests\test_csv_export.py:87: ImportError
+___________________ test_write_error_after_open_is_wrapped ____________________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{d1d8c342-c745-4286-a852-bff5916d127c}/Temp/pytest-of-linar/pytest-0/test_write_error_after_open_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025A81F17CB0>
+
+    def test_write_error_after_open_is_wrapped(tmp_path, monkeypatch):
+>       from mylibrary.csv_export import ExportError, export_csv
+E       ImportError: cannot import name 'ExportError' from 'mylibrary.csv_export' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\csv_export.py)
+
+tests\test_csv_export.py:99: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_export.py::test_write_error_contains_path_and_reason - ...
+FAILED tests/test_csv_export.py::test_write_error_after_open_is_wrapped - Imp...
+2 failed, 8 passed in 1.14s

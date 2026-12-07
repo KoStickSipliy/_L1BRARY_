@@ -1,0 +1,53 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py::test_excessive_json_nesting_has_russian_backup_error -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_excessive_json_nesting_has_russian_backup_error _____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{9c46d4c5-8fc5-40f1-86bb-3603a2aaa446}/Temp/pytest-of-linar/pytest-0/test_excessive_json_nesting_ha0')
+
+    def test_excessive_json_nesting_has_russian_backup_error(tmp_path):
+        from mylibrary.backup import BackupError, read_backup
+    
+        path = tmp_path / "nested.plbackup"
+        path.write_text("[" * 10000 + "]" * 10000, encoding="utf-8")
+        with pytest.raises(BackupError, match="Слишком большая вложенность JSON"):
+>           read_backup(path)
+
+tests\test_backup.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\backup.py:63: in read_backup
+    document = json.load(source, object_pairs_hook=_unique_object,
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:298: in load
+    return loads(fp.read(),
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\__init__.py:365: in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x000002586840AAD0>
+s = '[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]'
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\json\decoder.py:361: RecursionError
+=========================== short test summary info ===========================
+FAILED tests/test_backup.py::test_excessive_json_nesting_has_russian_backup_error
+1 failed in 0.64s

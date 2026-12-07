@@ -1,0 +1,72 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_syntax.py::test_crlf_and_lf_can_mix_and_count_one_physical_line_each tests/test_csv_syntax.py::test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line -q
+Exit code: 1
+
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+__________ test_crlf_and_lf_can_mix_and_count_one_physical_line_each __________
+
+    def test_crlf_and_lf_can_mix_and_count_one_physical_line_each():
+        text = "a;b\r\nc;d\ne;f\r\n"
+>       assert [(r.start_line, r.fields, r.end_offset) for r in parse(text)] == [
+            (1, ["a", "b"], 5), (2, ["c", "d"], 9), (3, ["e", "f"], 14)]
+E       AssertionError: assert [(1, ['a', 'b..., 'f\r'], 14)] == [(1, ['a', 'b...e', 'f'], 14)]
+E         
+E         At index 0 diff: (1, ['a', 'b\r'], 5) != (1, ['a', 'b'], 5)
+E         Use -v to get more diff
+
+tests\test_csv_syntax.py:26: AssertionError
+_ test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\rb-1] _
+
+text = 'a\rb', line = 1
+
+    @pytest.mark.parametrize("text,line", [("a\rb", 1), ("a\r", 1), ("a\nb\rc", 2),
+                                           ("a\r\n \t\r ", 2)])
+    def test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line(text, line):
+>       with pytest.raises(ValueError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_csv_syntax.py:33: Failed
+_ test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\r-1] __
+
+text = 'a\r', line = 1
+
+    @pytest.mark.parametrize("text,line", [("a\rb", 1), ("a\r", 1), ("a\nb\rc", 2),
+                                           ("a\r\n \t\r ", 2)])
+    def test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line(text, line):
+>       with pytest.raises(ValueError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_csv_syntax.py:33: Failed
+_ test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\nb\rc-2] _
+
+text = 'a\nb\rc', line = 2
+
+    @pytest.mark.parametrize("text,line", [("a\rb", 1), ("a\r", 1), ("a\nb\rc", 2),
+                                           ("a\r\n \t\r ", 2)])
+    def test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line(text, line):
+>       with pytest.raises(ValueError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_csv_syntax.py:33: Failed
+_ test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\r\n \t\r -2] _
+
+text = 'a\r\n \t\r ', line = 2
+
+    @pytest.mark.parametrize("text,line", [("a\rb", 1), ("a\r", 1), ("a\nb\rc", 2),
+                                           ("a\r\n \t\r ", 2)])
+    def test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line(text, line):
+>       with pytest.raises(ValueError) as raised:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_csv_syntax.py:33: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_csv_syntax.py::test_crlf_and_lf_can_mix_and_count_one_physical_line_each
+FAILED tests/test_csv_syntax.py::test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\rb-1]
+FAILED tests/test_csv_syntax.py::test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\r-1]
+FAILED tests/test_csv_syntax.py::test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\nb\rc-2]
+FAILED tests/test_csv_syntax.py::test_lone_cr_outside_quotes_is_syntax_error_even_in_whitespace_line[a\r\n \t\r -2]
+5 failed in 0.45s

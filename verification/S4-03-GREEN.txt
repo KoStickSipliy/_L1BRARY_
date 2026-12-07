@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py -q
+Exit code: 1
+
+.................F...........                                            [100%]
+================================== FAILURES ===================================
+_______________________ test_all_filters_apply_together _______________________
+
+    def test_all_filters_apply_together():
+        state = query.ViewState()
+        books = [book(1, title="Мастер", genre="Роман", year=1967, status="read"),
+                 book(2, title="Мастер", genre="Роман", year=1966, status="read"),
+                 book(3, title="Другое", genre="Роман", year=1967, status="read"),
+                 book(4, title="Мастер", genre="Фантастика", year=1967, status="read"),
+                 book(5, title="Мастер", genre="Роман", year=1967, status="reading")]
+        assert state.set_filters(search="мастер", genre="РОМАН", status="read",
+                                 year_from="1967", year_to="1967") is None
+        assert state.select(books) == [books[0]]
+>       assert len(books) == 3
+E       AssertionError: assert 5 == 3
+E        +  where 5 = len([Book(title='Мастер', author='Автор', year=1967, genre='Роман', status='read', rating=None, note=None, id='00000000-00...id='00000000-0000-0000-0000-000000000005', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))])
+
+tests\test_query.py:59: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_all_filters_apply_together - AssertionError:...
+1 failed, 28 passed in 0.74s

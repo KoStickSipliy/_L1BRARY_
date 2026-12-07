@@ -1,0 +1,43 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_changes.py -xq
+EXIT CODE: 1
+.................F
+================================== FAILURES ===================================
+________ test_substantial_or_invalid_edits_count_as_changes[year-abc] _________
+
+field = 'year', value = 'abc'
+
+    @pytest.mark.parametrize("field,value", [("title", "другая книга"), ("author", "другой автор"),
+        ("year", "6"), ("rating", "4"), ("genre", "Роман"), ("status", "read"), ("note", "другая заметка"),
+        ("year", "abc"), ("year", "0"), ("rating", "6"), ("title", "\ud800"), ("title", "x\x00"),
+        ("author", "Иванов;;Петров"), ("title", "а" * 201)])
+    def test_substantial_or_invalid_edits_count_as_changes(field, value):
+        current = {**BASE, field: value}
+>       assert rules.has_changes(current, BASE)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_changes.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\validation.py:111: in has_changes
+    return any(_comparison_value(current, field, year) != _comparison_value(initial, field, year)
+mylibrary\validation.py:111: in <genexpr>
+    return any(_comparison_value(current, field, year) != _comparison_value(initial, field, year)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\validation.py:105: in _comparison_value
+    return _parse_integer(value, field, year if field == "year" else 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 'abc', field = 'year', maximum = 2026
+
+    def _parse_integer(value, field, maximum):
+        if not value:
+            return None
+        if not value.isascii() or not value.isdecimal():
+>           raise _field_error(field, "допустимы только ASCII-цифры 0–9")
+E           mylibrary.validation.ValidationError: Год издания: допустимы только ASCII-цифры 0–9
+
+mylibrary\validation.py:61: ValidationError
+=========================== short test summary info ===========================
+FAILED tests/test_changes.py::test_substantial_or_invalid_edits_count_as_changes[year-abc]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 17 passed in 1.62s

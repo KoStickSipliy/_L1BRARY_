@@ -1,0 +1,55 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode tests/test_note_edit.py::test_copy_partial_selection_uses_qt_utf16_offsets tests/test_note_edit.py::test_paste_uses_plain_text_even_when_rich_text_is_available -q
+Exit code: 1
+
+FF.                                                                      [100%]
+================================== FAILURES ===================================
+_______ test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode ________
+
+note = <mylibrary.note_edit.NoteEdit(0x2a69d611850) at 0x000002A6A0307040>
+qapp = <PySide6.QtWidgets.QApplication(0x2a69fa1a420) at 0x000002A6A0329540>
+
+    def test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode(note, qapp):
+        initial = "😀A\u00a0B\u2028C\u2029D\nE\ufeff\ufdd0\ufdd1\ufffe"
+        qapp.clipboard().setText(initial)
+        note.paste()
+        assert note.toPlainText() == initial
+        note.selectAll()
+        note.copy()
+>       assert qapp.clipboard().text() == initial
+E       AssertionError: assert '😀A B\nC\nD\nE\u200b���' == '😀A\xa0B\u202...0\ufdd1\ufffe'
+E         
+E         - 😀A B
+E         
+E         - C
+E         
+E         + 😀A B
+E         + C...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:78: AssertionError
+______________ test_copy_partial_selection_uses_qt_utf16_offsets ______________
+
+note = <mylibrary.note_edit.NoteEdit(0x2a69cf039e0) at 0x000002A6A000BE00>
+qapp = <PySide6.QtWidgets.QApplication(0x2a69fa1a420) at 0x000002A6A0329540>
+
+    def test_copy_partial_selection_uses_qt_utf16_offsets(note, qapp):
+        note.setPlainText("😀A\u2029B😀\nC")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        cursor.setPosition(7, QTextCursor.KeepAnchor)
+        note.setTextCursor(cursor)
+        note.copy()
+>       assert qapp.clipboard().text() == "A\u2029B😀"
+E       AssertionError: assert 'A\nB😀' == 'A\u2029B😀'
+E         
+E         - A
+E         
+E         + A
+E           B😀
+
+tests\test_note_edit.py:95: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode
+FAILED tests/test_note_edit.py::test_copy_partial_selection_uses_qt_utf16_offsets
+2 failed, 1 passed in 0.81s

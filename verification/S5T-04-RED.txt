@@ -1,0 +1,15 @@
+......F                                                                  [100%]
+================================== FAILURES ===================================
+_______________ test_view_is_standard_single_row_readonly_table _______________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1589abec900) at 0x000001589B4CBE40>
+
+    def test_view_is_standard_single_row_readonly_table(qapp):
+>       view = table.BookTableView()
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.table' has no attribute 'BookTableView'. Did you mean: 'BookTableModel'?
+
+tests\test_table.py:73: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_view_is_standard_single_row_readonly_table
+1 failed, 6 passed in 0.78s

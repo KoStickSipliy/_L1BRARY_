@@ -1,0 +1,6 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py -q
+Exit code: 0
+
+........................................................................ [ 97%]
+..                                                                       [100%]
+74 passed in 0.89s

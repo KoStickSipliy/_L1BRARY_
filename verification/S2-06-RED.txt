@@ -1,0 +1,22 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 94%]
+F
+================================== FAILURES ===================================
+________________ test_nfc_normalization[ \u0435\u0308 -\u0451] ________________
+
+raw = ' ё ', expected = 'ё'
+
+    @pytest.mark.parametrize("raw,expected", [(" е\u0308 ", "ё"), ("A\u030a", "Å"), ("x\u0301", "x\u0301")])
+    def test_nfc_normalization(raw, expected):
+>       assert normalize_text(raw, "title") == expected
+E       AssertionError: assert '\u0435\u0308' == '\u0451'
+E         
+E         - ё
+E         + ё
+
+tests\test_validation.py:93: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_nfc_normalization[ \u0435\u0308 -\u0451]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 72 passed in 2.24s

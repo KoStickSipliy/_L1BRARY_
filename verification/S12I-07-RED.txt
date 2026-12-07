@@ -1,0 +1,56 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_secondary_grants_foreground_to_owner_before_activation _________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1e7612574b0) at 0x000001E761A4F7C0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-14/test_secondary_grants_foregrou0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E7611BFCE0>
+
+    def test_secondary_grants_foreground_to_owner_before_activation(qapp, tmp_path, monkeypatch):
+        import ctypes
+        from ctypes import wintypes
+        import mylibrary.single_instance as module
+    
+        calls = []
+        class Function:
+            def __call__(self, pid):
+                calls.append(("allow", pid))
+                return 1
+        function = Function()
+        monkeypatch.setattr(ctypes, "WinDLL", lambda *args, **kwargs: SimpleNamespace(AllowSetForegroundWindow=function))
+        class Socket:
+            def connectToServer(self, name): pass
+            def waitForConnected(self, timeout): return True
+            def write(self, data):
+                assert calls == [("allow", 12345)]
+                calls.append(("write", data))
+            def flush(self): pass
+            def waitForReadyRead(self, timeout): return True
+            def readAll(self): return b"ok\n"
+            def abort(self): calls.append(("abort",))
+        guard = module.SingleInstance(directory=tmp_path, sid=str(uuid4()))
+        monkeypatch.setattr(guard._lock, "getLockInfo", lambda: (12345, "host", "python"))
+        monkeypatch.setattr(module, "QLocalSocket", Socket)
+>       assert guard._notify() is True
+               ^^^^^^^^^^^^^^^
+
+tests\test_single_instance.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\single_instance.py:65: in _notify
+    socket.write(b"activate\n")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <test_single_instance.test_secondary_grants_foreground_to_owner_before_activation.<locals>.Socket object at 0x000001E761B20440>
+data = b'activate\n'
+
+    def write(self, data):
+>       assert calls == [("allow", 12345)]
+E       AssertionError: assert [] == [('allow', 12345)]
+E         
+E         Right contains one more item: ('allow', 12345)
+E         Use -v to get more diff
+
+tests\test_single_instance.py:255: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_secondary_grants_foreground_to_owner_before_activation
+1 failed in 0.51s

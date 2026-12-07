@@ -1,0 +1,70 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_file_dialog.py -q
+Exit code: 1
+
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+______________ test_standard_file_picker_uses_russian_file_types ______________
+
+qapp = <PySide6.QtWidgets.QApplication(0x2328d88be40) at 0x000002328E1BDBC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{384d0498-0b4c-403c-b8f8-acfd55bbd109}/Temp/pytest-of-linar/pytest-0/test_standard_file_picker_uses0')
+
+    def test_standard_file_picker_uses_russian_file_types(qapp, tmp_path):
+>       from mylibrary.file_dialog import FileDialog
+E       ModuleNotFoundError: No module named 'mylibrary.file_dialog'
+
+tests\test_file_dialog.py:7: ModuleNotFoundError
+____ test_file_picker_cancel_open_and_default_save_extension[False-False] _____
+
+qapp = <PySide6.QtWidgets.QApplication(0x2328d88be40) at 0x000002328E1BDBC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{384d0498-0b4c-403c-b8f8-acfd55bbd109}/Temp/pytest-of-linar/pytest-0/test_file_picker_cancel_open_a0')
+save = False, accept = False
+
+    @pytest.mark.parametrize('save,accept', [(False, False), (False, True), (True, False), (True, True)])
+    def test_file_picker_cancel_open_and_default_save_extension(qapp, tmp_path, save, accept):
+>       from mylibrary.file_dialog import FileDialog
+E       ModuleNotFoundError: No module named 'mylibrary.file_dialog'
+
+tests\test_file_dialog.py:18: ModuleNotFoundError
+_____ test_file_picker_cancel_open_and_default_save_extension[False-True] _____
+
+qapp = <PySide6.QtWidgets.QApplication(0x2328d88be40) at 0x000002328E1BDBC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{384d0498-0b4c-403c-b8f8-acfd55bbd109}/Temp/pytest-of-linar/pytest-0/test_file_picker_cancel_open_a1')
+save = False, accept = True
+
+    @pytest.mark.parametrize('save,accept', [(False, False), (False, True), (True, False), (True, True)])
+    def test_file_picker_cancel_open_and_default_save_extension(qapp, tmp_path, save, accept):
+>       from mylibrary.file_dialog import FileDialog
+E       ModuleNotFoundError: No module named 'mylibrary.file_dialog'
+
+tests\test_file_dialog.py:18: ModuleNotFoundError
+_____ test_file_picker_cancel_open_and_default_save_extension[True-False] _____
+
+qapp = <PySide6.QtWidgets.QApplication(0x2328d88be40) at 0x000002328E1BDBC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{384d0498-0b4c-403c-b8f8-acfd55bbd109}/Temp/pytest-of-linar/pytest-0/test_file_picker_cancel_open_a2')
+save = True, accept = False
+
+    @pytest.mark.parametrize('save,accept', [(False, False), (False, True), (True, False), (True, True)])
+    def test_file_picker_cancel_open_and_default_save_extension(qapp, tmp_path, save, accept):
+>       from mylibrary.file_dialog import FileDialog
+E       ModuleNotFoundError: No module named 'mylibrary.file_dialog'
+
+tests\test_file_dialog.py:18: ModuleNotFoundError
+_____ test_file_picker_cancel_open_and_default_save_extension[True-True] ______
+
+qapp = <PySide6.QtWidgets.QApplication(0x2328d88be40) at 0x000002328E1BDBC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{384d0498-0b4c-403c-b8f8-acfd55bbd109}/Temp/pytest-of-linar/pytest-0/test_file_picker_cancel_open_a3')
+save = True, accept = True
+
+    @pytest.mark.parametrize('save,accept', [(False, False), (False, True), (True, False), (True, True)])
+    def test_file_picker_cancel_open_and_default_save_extension(qapp, tmp_path, save, accept):
+>       from mylibrary.file_dialog import FileDialog
+E       ModuleNotFoundError: No module named 'mylibrary.file_dialog'
+
+tests\test_file_dialog.py:18: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_file_dialog.py::test_standard_file_picker_uses_russian_file_types
+FAILED tests/test_file_dialog.py::test_file_picker_cancel_open_and_default_save_extension[False-False]
+FAILED tests/test_file_dialog.py::test_file_picker_cancel_open_and_default_save_extension[False-True]
+FAILED tests/test_file_dialog.py::test_file_picker_cancel_open_and_default_save_extension[True-False]
+FAILED tests/test_file_dialog.py::test_file_picker_cancel_open_and_default_save_extension[True-True]
+5 failed in 0.77s

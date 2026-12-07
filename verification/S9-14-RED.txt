@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_close_before_scheduled_start_does_not_start_worker -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_close_before_scheduled_start_does_not_start_worker ___________
+
+qapp = <PySide6.QtWidgets.QApplication(0x21d86410f20) at 0x0000021D86F39F40>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{4e125247-3bc7-42d1-953d-8474020f9c30}/Temp/pytest-of-linar/pytest-0/test_close_before_scheduled_st0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021D86AA5F30>
+
+    def test_close_before_scheduled_start_does_not_start_worker(qapp, tmp_path, monkeypatch):
+        started = []
+        monkeypatch.setattr("mylibrary.import_dialog.CheckWorker.start", lambda self: started.append(True))
+        dialog = ImportDialog(tmp_path / "db", tmp_path / "file.csv")
+        dialog.show()
+        dialog.close()
+        QTest.qWait(30)
+>       assert not started
+E       assert not [True]
+
+tests\test_import_dialog.py:107: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_close_before_scheduled_start_does_not_start_worker
+1 failed in 0.80s

@@ -1,0 +1,11 @@
+...................                                                      [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.11-final-0 _______________
+
+Name                 Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------
+mylibrary\table.py      49      0     10      0   100%
+----------------------------------------------------------------
+TOTAL                   49      0     10      0   100%
+Required test coverage of 100% reached. Total coverage: 100.00%
+19 passed in 0.99s

@@ -1,0 +1,569 @@
+.................FFFFFFFFFFFFFFFFFFFFF                                   [100%]
+================================== FAILURES ===================================
+_ test_every_external_change_blocks_overwrite_even_noop[False-title-\u0427\u0443\u0436\u043e\u0435] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo0')
+field = 'title', value = 'Чужое', noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[False-author-\u0414\u0440\u0443\u0433\u043e\u0439] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo1')
+field = 'author', value = 'Другой', noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+___ test_every_external_change_blocks_overwrite_even_noop[False-year-2000] ____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo2')
+field = 'year', value = 2000, noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[False-genre-\u0420\u043e\u043c\u0430\u043d] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo3')
+field = 'genre', value = 'Роман', noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[False-status-reading] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo4')
+field = 'status', value = 'reading', noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+____ test_every_external_change_blocks_overwrite_even_noop[False-rating-4] ____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo5')
+field = 'rating', value = 4, noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[False-note-\u041f\u0440\u0430\u0432\u043a\u0430] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo6')
+field = 'note', value = 'Правка', noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[False-added_at-2001-01-01T00:00:01Z] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo7')
+field = 'added_at', value = '2001-01-01T00:00:01Z', noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[False-id-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo8')
+field = 'id', value = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+__ test_every_external_change_blocks_overwrite_even_noop[False-delete-None] ___
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo9')
+field = 'delete', value = None, noop = False
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[True-title-\u0427\u0443\u0436\u043e\u0435] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo10')
+field = 'title', value = 'Чужое', noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[True-author-\u0414\u0440\u0443\u0433\u043e\u0439] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo11')
+field = 'author', value = 'Другой', noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+____ test_every_external_change_blocks_overwrite_even_noop[True-year-2000] ____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo12')
+field = 'year', value = 2000, noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[True-genre-\u0420\u043e\u043c\u0430\u043d] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo13')
+field = 'genre', value = 'Роман', noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[True-status-reading] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo14')
+field = 'status', value = 'reading', noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+____ test_every_external_change_blocks_overwrite_even_noop[True-rating-4] _____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo15')
+field = 'rating', value = 4, noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[True-note-\u041f\u0440\u0430\u0432\u043a\u0430] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo16')
+field = 'note', value = 'Правка', noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[True-added_at-2001-01-01T00:00:01Z] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo17')
+field = 'added_at', value = '2001-01-01T00:00:01Z', noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_ test_every_external_change_blocks_overwrite_even_noop[True-id-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo18')
+field = 'id', value = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+___ test_every_external_change_blocks_overwrite_even_noop[True-delete-None] ___
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_every_external_change_blo19')
+field = 'delete', value = None, noop = True
+
+    @pytest.mark.parametrize("field,value", [
+        ("title", "Чужое"), ("author", "Другой"), ("year", 2000), ("genre", "Роман"),
+        ("status", "reading"), ("rating", 4), ("note", "Правка"),
+        ("added_at", "2001-01-01T00:00:01Z"), ("id", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+        ("delete", None),
+    ])
+    @pytest.mark.parametrize("noop", [False, True])
+    def test_every_external_change_blocks_overwrite_even_noop(tmp_path, field, value, noop):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        with sqlite3.connect(store.path) as other:
+            if field == "delete":
+                other.execute("DELETE FROM books")
+            else:
+                other.execute(f"UPDATE books SET {field}=?", (value,))
+        current = store.all_books()
+>       with pytest.raises(catalog.ConflictError) as raised:
+                           ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.catalog' has no attribute 'ConflictError'
+
+tests\test_catalog_transactions.py:99: AttributeError
+_______________ test_conflict_check_has_write_lock_before_read ________________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{8b4cfca3-97a3-4ca8-943f-90e2d1b816c9}/Temp/pytest-of-linar/pytest-0/test_conflict_check_has_write_0')
+
+    def test_conflict_check_has_write_lock_before_read(tmp_path):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        other = sqlite3.connect(store.path, timeout=0, isolation_level=None)
+        attempts = []
+        def concurrent_write(statement):
+            if statement.startswith("SELECT"):
+                try:
+                    other.execute("UPDATE books SET title='Потерянная правка'")
+                except sqlite3.OperationalError as error:
+                    attempts.append(str(error))
+        store._connection.set_trace_callback(concurrent_write)
+        assert store.update(original, RAW) == original
+>       assert attempts == ["database is locked"]
+E       AssertionError: assert [] == ['database is locked']
+E         
+E         Right contains one more item: 'database is locked'
+E         Use -v to get more diff
+
+tests\test_catalog_transactions.py:122: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-title-\u0427\u0443\u0436\u043e\u0435]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-author-\u0414\u0440\u0443\u0433\u043e\u0439]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-year-2000]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-genre-\u0420\u043e\u043c\u0430\u043d]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-status-reading]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-rating-4]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-note-\u041f\u0440\u0430\u0432\u043a\u0430]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-added_at-2001-01-01T00:00:01Z]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-id-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[False-delete-None]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-title-\u0427\u0443\u0436\u043e\u0435]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-author-\u0414\u0440\u0443\u0433\u043e\u0439]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-year-2000]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-genre-\u0420\u043e\u043c\u0430\u043d]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-status-reading]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-rating-4]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-note-\u041f\u0440\u0430\u0432\u043a\u0430]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-added_at-2001-01-01T00:00:01Z]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-id-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa]
+FAILED tests/test_catalog_transactions.py::test_every_external_change_blocks_overwrite_even_noop[True-delete-None]
+FAILED tests/test_catalog_transactions.py::test_conflict_check_has_write_lock_before_read
+21 failed, 17 passed in 2.06s

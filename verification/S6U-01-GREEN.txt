@@ -1,0 +1,30 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py -q
+Exit code: 1
+
+.......F.....                                                            [100%]
+================================== FAILURES ===================================
+_ test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[\U0001f600A\xa0B\u2028C\u2029D\nE\U0001f600\ue000\ufdd0] _
+
+note = <mylibrary.note_edit.NoteEdit(0x265ba32d210) at 0x00000265BAAEAD00>
+value = '😀A\xa0B\u2028C\u2029D\nE😀\ue000\ufdd0'
+
+    @pytest.mark.parametrize("value", ["", " ", "a\u00a0b", "a\u2028b", "a\u2029b", "a\nb", "\n\n",
+        "😀A\u00a0B\u2028C\u2029D\nE😀\ue000\ufdd0", "a\u2029\u2028\u2029\nb"])
+    def test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators(note, value):
+        note.setPlainText(value)
+>       assert note.toPlainText() == value
+E       AssertionError: assert '😀A\xa0B\u202...nE😀\ue000\n\n' == '😀A\xa0B\u202...0\ufdd0\ufdd0'
+E         
+E           😀A B
+E         
+E           C
+E         
+E           D
+E         - E😀﷐...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:24: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_note_roundtrip_preserves_unicode_and_distinguishes_line_separators[\U0001f600A\xa0B\u2028C\u2029D\nE\U0001f600\ue000\ufdd0]
+1 failed, 12 passed in 0.81s

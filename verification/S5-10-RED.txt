@@ -1,0 +1,31 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_genre_refresh_updates_variant_without_losing_active_condition -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_genre_refresh_updates_variant_without_losing_active_condition ______
+
+store = <mylibrary.catalog.Catalog object at 0x0000020A882D56A0>
+opened = [<mylibrary.main_window.MainWindow(0x20a88758570) at 0x0000020A88C196C0>]
+
+    def test_genre_refresh_updates_variant_without_losing_active_condition(store, opened):
+        first = store.add({"title": "А", "author": "Автор", "genre": "Роман"})
+        second = store.add({"title": "Б", "author": "Автор", "genre": "РОМАН"})
+        first = replace(first, id="00000000-0000-0000-0000-000000000001")
+        second = replace(second, id="00000000-0000-0000-0000-000000000002")
+        store.replace_all([first, second])
+        window = open_window(store, opened)
+        choose(window.genre_filter, "Роман")
+        store.delete(first.id)
+        store.add({"title": "В", "author": "Автор", "genre": "Сказка"})
+        window.refresh()
+>       assert window.genre_filter.currentText() == "РОМАН"
+E       AssertionError: assert 'Роман' == 'РОМАН'
+E         
+E         - РОМАН
+E         + Роман
+
+tests\test_main_window.py:318: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_genre_refresh_updates_variant_without_losing_active_condition
+1 failed in 0.85s

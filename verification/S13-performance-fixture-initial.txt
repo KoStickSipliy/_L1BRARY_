@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_performance_fixture.py -q
+Exit code: 1
+
+.F                                                                       [100%]
+================================== FAILURES ===================================
+____ test_performance_scenarios_include_ten_sorts_and_nonempty_combination ____
+
+    def test_performance_scenarios_include_ten_sorts_and_nonempty_combination():
+        cases = scenarios()
+        assert len(cases) == 25
+        assert len({name for name, _, _ in cases}) == len(cases)
+        assert len([name for name, _, _ in cases if name.startswith("sort-")]) == 10
+        books = fixture_books()
+        assert sum(b.author == "Редкий автор" for b in books) == 1
+>       assert any("книга" in b.title.casefold() and (b.genre or "").casefold() == "роман"
+                   and b.status == "read" and b.year is not None and 1900 <= b.year <= 2026
+                   for b in books)
+E       assert False
+E        +  where False = any(<generator object test_performance_scenarios_include_ten_sorts_and_nonempty_combination.<locals>.<genexpr> at 0x0000020E7801EB50>)
+
+tests\test_performance_fixture.py:33: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_performance_fixture.py::test_performance_scenarios_include_ten_sorts_and_nonempty_combination
+1 failed, 1 passed in 1.75s
+

@@ -1,0 +1,21 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -q
+Exit code: 1
+
+.....................F.                                                  [100%]
+================================== FAILURES ===================================
+__ test_wrong_field_count_is_one_structural_error_and_continues_next_records __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{ef65f6c6-d2b9-4cbb-9b90-fb7dc9885a4f}/Temp/pytest-of-linar/pytest-0/test_wrong_field_count_is_one_0')
+
+    def test_wrong_field_count_is_one_structural_error_and_continues_next_records(tmp_path):
+        result = check_file(tmp_path, HEADER + b'\nA;B;;;;\nA;B;;;;;;\n""\n;;;;;;\n' + ROW)
+>       assert result.complete and not result.books and result.record_count == 6
+E       AssertionError: assert (True and not () and 5 == 6)
+E        +  where True = CsvResult(books=(), bytes_read=130, record_count=5, complete=True, errors=(CsvIssue(record_start=2, field=None, reason...обязательное поле'), CsvIssue(record_start=5, field='author', reason='обязательное поле')), total_errors=5, message='').complete
+E        +  and   () = CsvResult(books=(), bytes_read=130, record_count=5, complete=True, errors=(CsvIssue(record_start=2, field=None, reason...обязательное поле'), CsvIssue(record_start=5, field='author', reason='обязательное поле')), total_errors=5, message='').books
+E        +  and   5 = CsvResult(books=(), bytes_read=130, record_count=5, complete=True, errors=(CsvIssue(record_start=2, field=None, reason...обязательное поле'), CsvIssue(record_start=5, field='author', reason='обязательное поле')), total_errors=5, message='').record_count
+
+tests\test_csv_import.py:85: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_wrong_field_count_is_one_structural_error_and_continues_next_records
+1 failed, 22 passed in 0.83s

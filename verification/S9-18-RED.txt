@@ -1,0 +1,32 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_long_validation_report_is_scrollable -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_long_validation_report_is_scrollable __________________
+
+qapp = <PySide6.QtWidgets.QApplication(0x2a5042f4550) at 0x000002A504CEE840>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{2fe890d4-a656-4ccb-b331-299df28972e6}/Temp/pytest-of-linar/pytest-0/test_long_validation_report_is0')
+
+    def test_long_validation_report_is_scrollable(qapp, tmp_path):
+        source = tmp_path / "invalid.csv"
+        source.write_text("title;author;year;genre;status;rating;note\n" + ";B;;;;;\n" * 110, encoding="utf-8")
+        dialog = ImportDialog(tmp_path / "db", source)
+        dialog.show()
+>       wait_for(lambda: dialog.worker is None and dialog.details.isVisible())
+
+tests\test_import_dialog.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_import_dialog.py:14: in wait_for
+    if predicate():
+       ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+>   wait_for(lambda: dialog.worker is None and dialog.details.isVisible())
+                                               ^^^^^^^^^^^^^^
+E   AttributeError: 'ImportDialog' object has no attribute 'details'
+
+tests\test_import_dialog.py:187: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_long_validation_report_is_scrollable
+1 failed in 0.76s

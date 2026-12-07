@@ -1,0 +1,10 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/stage13_performance.py
+Started: 2026-11-24T15:12:36.7307937+03:00
+After S13P-01 date-conversion fix; root and other agents not running tests.
+
+search-title-common: rows=2222 seconds=1.961986, 1.918467, 1.896634, 2.014920, 1.995635, 2.286940
+search-title-rare: rows=11 seconds=0.503983, 0.484802, 0.464023, 0.509061, 0.456149, 0.446075
+search-title-none: rows=0 seconds=0.362118, 0.350680, 0.358499, 0.354191, 0.370217, 0.353711
+
+Finished: 2026-11-24T15:13:59.1635752+03:00
+Exit code: -1

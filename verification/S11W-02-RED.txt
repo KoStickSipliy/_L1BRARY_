@@ -1,0 +1,32 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup_window.py::test_backup_button_saves_entire_catalog_and_offers_local_name -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_backup_button_saves_entire_catalog_and_offers_local_name ________
+
+qapp = <PySide6.QtWidgets.QApplication(0x269764178d0) at 0x0000026976E21F40>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{86072a98-8e1d-4619-8d3d-f90ff555ba29}/Temp/pytest-of-linar/pytest-0/test_backup_button_saves_entir0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026976DC03E0>
+
+    def test_backup_button_saves_entire_catalog_and_offers_local_name(qapp, tmp_path, monkeypatch):
+        store = Catalog(tmp_path / 'db')
+        book = store.add({'title': 'Старая', 'author': 'Автор', 'genre': 'Роман', 'year': '2000'})
+        window = MainWindow(store)
+        window.search.setText('Нет совпадений')
+        initial = snapshot(window)
+        path = tmp_path / 'saved.plbackup'
+        calls, messages = [], []
+        def pick(*args):
+            calls.append(args)
+            return str(path), ''
+        monkeypatch.setattr(QFileDialog, 'getSaveFileName', pick)
+        monkeypatch.setattr(QMessageBox, 'information', lambda *args: messages.append(args[-1]))
+>       window.backup_button.click()
+        ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'backup_button'
+
+tests\test_backup_window.py:115: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_backup_window.py::test_backup_button_saves_entire_catalog_and_offers_local_name
+1 failed in 0.91s

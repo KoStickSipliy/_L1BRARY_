@@ -1,0 +1,53 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_sort_controls_apply_all_ten_orders -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+_______ test_sort_controls_apply_all_ten_orders[title-False-positions0] _______
+
+store = <mylibrary.catalog.Catalog object at 0x00000254FEDD16A0>
+opened = [<mylibrary.main_window.MainWindow(0x254ff10b330) at 0x00000254FFA439C0>]
+field = 'title', descending = False, positions = [2, 1, 0]
+
+    @pytest.mark.parametrize("field,descending,positions", [
+        ("title", False, [2, 1, 0]), ("title", True, [0, 1, 2]),
+        ("author", False, [0, 2, 1]), ("author", True, [1, 2, 0]),
+        ("year", False, [0, 1, 2]), ("year", True, [1, 0, 2]),
+        ("rating", False, [1, 0, 2]), ("rating", True, [0, 1, 2]),
+        ("added_at", False, [1, 2, 0]), ("added_at", True, [0, 2, 1]),
+    ])
+    def test_sort_controls_apply_all_ten_orders(store, opened, field, descending, positions):
+        books = seed_books(store)
+        epoch = datetime(2026, 10, 7, 12, 30, tzinfo=timezone.utc)
+        store.replace_all([replace(book, added_at=epoch + timedelta(seconds=seconds))
+                           for book, seconds in zip(books, [2, 0, 1])])
+        window = open_window(store, opened)
+        choose(window.sort_field, field)
+        choose(window.sort_direction, descending)
+        assert window.state.sort_field == field
+        assert window.state.descending is descending
+        assert visible_ids(window) == [books[position].id for position in positions]
+        assert window.add_button.isEnabled()
+        book = store.add({"title": "Книга", "author": "Автор"})
+        window.refresh()
+        assert not window.empty_label.isVisible()
+        window.search.setText("без совпадений")
+        assert window.empty_label.isVisible()
+        assert window.empty_label.text() == "По вашему запросу ничего не найдено"
+        assert window.reset_button.text() == "Сбросить поиск и фильтры"
+        assert window.reset_button.isEnabled()
+        window.search.clear()
+        assert not window.empty_label.isVisible()
+        store.delete(book.id)
+        window.refresh()
+>       assert window.empty_label.text() == "В библиотеке пока нет книг"
+E       AssertionError: assert 'По вашему за...го не найдено' == 'В библиотеке пока нет книг'
+E         
+E         - В библиотеке пока нет книг
+E         + По вашему запросу ничего не найдено
+
+tests\test_main_window.py:208: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_sort_controls_apply_all_ten_orders[title-False-positions0]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.80s

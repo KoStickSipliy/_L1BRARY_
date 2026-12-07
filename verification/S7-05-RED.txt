@@ -1,0 +1,35 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_window_changes.py -k statistics -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___ test_statistics_shows_entire_catalog_rounds_half_up_and_ignores_filters ___
+
+window = <mylibrary.main_window.MainWindow(0x1ee3ec1b990) at 0x000001EE420FAC00>
+
+    def test_statistics_shows_entire_catalog_rounds_half_up_and_ignores_filters(window):
+>       assert window.statistics_label.text() == (
+               ^^^^^^^^^^^^^^^^^^^^^^^
+            "Всего книг: 0 | Не прочитана: 0 | Читаю: 0 | Прочитана: 0 | Средняя оценка: Нет оценок")
+E       AttributeError: 'MainWindow' object has no attribute 'statistics_label'
+
+tests\test_window_changes.py:142: AttributeError
+__________ test_statistics_refreshes_after_real_add_edit_and_delete ___________
+
+window = <mylibrary.main_window.MainWindow(0x1ee417e4fa0) at 0x000001EE420EED00>
+qapp = <PySide6.QtWidgets.QApplication(0x1ee415bf6c0) at 0x000001EE420EE040>
+
+    def test_statistics_refreshes_after_real_add_edit_and_delete(window, qapp):
+        window.add_button.click()
+        fill(window._book_dialog, title="Книга", author="Автор", rating="5")
+        window._book_dialog.save_button.click()
+>       assert window.statistics_label.text() == (
+               ^^^^^^^^^^^^^^^^^^^^^^^
+            "Всего книг: 1 | Не прочитана: 1 | Читаю: 0 | Прочитана: 0 | Средняя оценка: 5,0")
+E       AttributeError: 'MainWindow' object has no attribute 'statistics_label'
+
+tests\test_window_changes.py:161: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_window_changes.py::test_statistics_shows_entire_catalog_rounds_half_up_and_ignores_filters
+FAILED tests/test_window_changes.py::test_statistics_refreshes_after_real_add_edit_and_delete
+2 failed, 17 deselected in 0.95s

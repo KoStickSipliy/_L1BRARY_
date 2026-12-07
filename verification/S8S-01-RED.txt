@@ -1,0 +1,170 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_syntax.py -q
+Exit code: 1
+
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+____ test_unquoted_records_fields_lf_eof_and_original_offsets[-expected0] _____
+
+text = '', expected = []
+
+    @pytest.mark.parametrize("text,expected", [
+        ("", []),
+        ("a;b;c", [(1, ["a", "b", "c"], False, 5)]),
+        ("a;b;", [(1, ["a", "b", ""], False, 4)]),
+        (";", [(1, ["", ""], False, 1)]),
+        ("a;b\nc;d", [(1, ["a", "b"], False, 4), (2, ["c", "d"], False, 7)]),
+        ("a;b\n", [(1, ["a", "b"], False, 4)]),
+    ])
+    def test_unquoted_records_fields_lf_eof_and_original_offsets(text, expected):
+>       actual = parse(text)
+                 ^^^^^^^^^^^
+
+tests\test_csv_syntax.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = '', checkpoint = None
+
+    def parse(text, checkpoint=None):
+>       from mylibrary.csv_syntax import records
+E       ModuleNotFoundError: No module named 'mylibrary.csv_syntax'
+
+tests\test_csv_syntax.py:7: ModuleNotFoundError
+__ test_unquoted_records_fields_lf_eof_and_original_offsets[a;b;c-expected1] __
+
+text = 'a;b;c', expected = [(1, ['a', 'b', 'c'], False, 5)]
+
+    @pytest.mark.parametrize("text,expected", [
+        ("", []),
+        ("a;b;c", [(1, ["a", "b", "c"], False, 5)]),
+        ("a;b;", [(1, ["a", "b", ""], False, 4)]),
+        (";", [(1, ["", ""], False, 1)]),
+        ("a;b\nc;d", [(1, ["a", "b"], False, 4), (2, ["c", "d"], False, 7)]),
+        ("a;b\n", [(1, ["a", "b"], False, 4)]),
+    ])
+    def test_unquoted_records_fields_lf_eof_and_original_offsets(text, expected):
+>       actual = parse(text)
+                 ^^^^^^^^^^^
+
+tests\test_csv_syntax.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'a;b;c', checkpoint = None
+
+    def parse(text, checkpoint=None):
+>       from mylibrary.csv_syntax import records
+E       ModuleNotFoundError: No module named 'mylibrary.csv_syntax'
+
+tests\test_csv_syntax.py:7: ModuleNotFoundError
+__ test_unquoted_records_fields_lf_eof_and_original_offsets[a;b;-expected2] ___
+
+text = 'a;b;', expected = [(1, ['a', 'b', ''], False, 4)]
+
+    @pytest.mark.parametrize("text,expected", [
+        ("", []),
+        ("a;b;c", [(1, ["a", "b", "c"], False, 5)]),
+        ("a;b;", [(1, ["a", "b", ""], False, 4)]),
+        (";", [(1, ["", ""], False, 1)]),
+        ("a;b\nc;d", [(1, ["a", "b"], False, 4), (2, ["c", "d"], False, 7)]),
+        ("a;b\n", [(1, ["a", "b"], False, 4)]),
+    ])
+    def test_unquoted_records_fields_lf_eof_and_original_offsets(text, expected):
+>       actual = parse(text)
+                 ^^^^^^^^^^^
+
+tests\test_csv_syntax.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'a;b;', checkpoint = None
+
+    def parse(text, checkpoint=None):
+>       from mylibrary.csv_syntax import records
+E       ModuleNotFoundError: No module named 'mylibrary.csv_syntax'
+
+tests\test_csv_syntax.py:7: ModuleNotFoundError
+____ test_unquoted_records_fields_lf_eof_and_original_offsets[;-expected3] ____
+
+text = ';', expected = [(1, ['', ''], False, 1)]
+
+    @pytest.mark.parametrize("text,expected", [
+        ("", []),
+        ("a;b;c", [(1, ["a", "b", "c"], False, 5)]),
+        ("a;b;", [(1, ["a", "b", ""], False, 4)]),
+        (";", [(1, ["", ""], False, 1)]),
+        ("a;b\nc;d", [(1, ["a", "b"], False, 4), (2, ["c", "d"], False, 7)]),
+        ("a;b\n", [(1, ["a", "b"], False, 4)]),
+    ])
+    def test_unquoted_records_fields_lf_eof_and_original_offsets(text, expected):
+>       actual = parse(text)
+                 ^^^^^^^^^^^
+
+tests\test_csv_syntax.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = ';', checkpoint = None
+
+    def parse(text, checkpoint=None):
+>       from mylibrary.csv_syntax import records
+E       ModuleNotFoundError: No module named 'mylibrary.csv_syntax'
+
+tests\test_csv_syntax.py:7: ModuleNotFoundError
+_ test_unquoted_records_fields_lf_eof_and_original_offsets[a;b\nc;d-expected4] _
+
+text = 'a;b\nc;d'
+expected = [(1, ['a', 'b'], False, 4), (2, ['c', 'd'], False, 7)]
+
+    @pytest.mark.parametrize("text,expected", [
+        ("", []),
+        ("a;b;c", [(1, ["a", "b", "c"], False, 5)]),
+        ("a;b;", [(1, ["a", "b", ""], False, 4)]),
+        (";", [(1, ["", ""], False, 1)]),
+        ("a;b\nc;d", [(1, ["a", "b"], False, 4), (2, ["c", "d"], False, 7)]),
+        ("a;b\n", [(1, ["a", "b"], False, 4)]),
+    ])
+    def test_unquoted_records_fields_lf_eof_and_original_offsets(text, expected):
+>       actual = parse(text)
+                 ^^^^^^^^^^^
+
+tests\test_csv_syntax.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'a;b\nc;d', checkpoint = None
+
+    def parse(text, checkpoint=None):
+>       from mylibrary.csv_syntax import records
+E       ModuleNotFoundError: No module named 'mylibrary.csv_syntax'
+
+tests\test_csv_syntax.py:7: ModuleNotFoundError
+__ test_unquoted_records_fields_lf_eof_and_original_offsets[a;b\n-expected5] __
+
+text = 'a;b\n', expected = [(1, ['a', 'b'], False, 4)]
+
+    @pytest.mark.parametrize("text,expected", [
+        ("", []),
+        ("a;b;c", [(1, ["a", "b", "c"], False, 5)]),
+        ("a;b;", [(1, ["a", "b", ""], False, 4)]),
+        (";", [(1, ["", ""], False, 1)]),
+        ("a;b\nc;d", [(1, ["a", "b"], False, 4), (2, ["c", "d"], False, 7)]),
+        ("a;b\n", [(1, ["a", "b"], False, 4)]),
+    ])
+    def test_unquoted_records_fields_lf_eof_and_original_offsets(text, expected):
+>       actual = parse(text)
+                 ^^^^^^^^^^^
+
+tests\test_csv_syntax.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'a;b\n', checkpoint = None
+
+    def parse(text, checkpoint=None):
+>       from mylibrary.csv_syntax import records
+E       ModuleNotFoundError: No module named 'mylibrary.csv_syntax'
+
+tests\test_csv_syntax.py:7: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_syntax.py::test_unquoted_records_fields_lf_eof_and_original_offsets[-expected0]
+FAILED tests/test_csv_syntax.py::test_unquoted_records_fields_lf_eof_and_original_offsets[a;b;c-expected1]
+FAILED tests/test_csv_syntax.py::test_unquoted_records_fields_lf_eof_and_original_offsets[a;b;-expected2]
+FAILED tests/test_csv_syntax.py::test_unquoted_records_fields_lf_eof_and_original_offsets[;-expected3]
+FAILED tests/test_csv_syntax.py::test_unquoted_records_fields_lf_eof_and_original_offsets[a;b\nc;d-expected4]
+FAILED tests/test_csv_syntax.py::test_unquoted_records_fields_lf_eof_and_original_offsets[a;b\n-expected5]
+6 failed in 0.52s

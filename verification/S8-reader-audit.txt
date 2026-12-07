@@ -1,0 +1,7 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/S8-reader-audit.py
+Exit code: 0
+
+Complete CSV reader audit: 5040 header permutations, 0 differences
+Checked: UTF-8/BOM, quoted headers, mixed CRLF/LF, empty lines, Unicode, authors, normalization, NULL
+
+Read-only audit of existing application code, not a TDD cycle.

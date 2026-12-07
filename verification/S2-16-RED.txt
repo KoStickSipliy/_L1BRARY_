@@ -1,0 +1,16 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_changes.py -xq
+EXIT CODE: 1
+F
+================================== FAILURES ===================================
+_________________ test_new_form_without_edits_has_no_changes __________________
+
+    def test_new_form_without_edits_has_no_changes():
+>       assert not rules.has_changes({}, {})
+                   ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.validation' has no attribute 'has_changes'
+
+tests\test_changes.py:12: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_changes.py::test_new_form_without_edits_has_no_changes - At...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.62s

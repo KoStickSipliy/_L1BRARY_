@@ -1,0 +1,27 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py::test_save_invalid_fields_shows_each_error_preserves_all_input_and_form -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_save_invalid_fields_shows_each_error_preserves_all_input_and_form ____
+
+store = <mylibrary.catalog.Catalog object at 0x000002120B0D96A0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x212082145a0) at 0x000002120BCE0100>]
+
+    def test_save_invalid_fields_shows_each_error_preserves_all_input_and_form(store, dialogs):
+        dialog = open_dialog(store, dialogs)
+        fill(dialog, title="  ", author="Первый;;Второй", year="+2000", genre="Ж" * 101,
+             rating="6", note="З" * 2001)
+        before = dialog.raw_data()
+        rejected = QSignalSpy(dialog.rejected)
+        accepted = QSignalSpy(dialog.accepted)
+        QTest.mouseClick(dialog.save_button, Qt.LeftButton)
+>       assert {field for field, label in dialog.errors.items() if label.text()} == {
+                                          ^^^^^^^^^^^^^
+            "title", "author", "year", "genre", "rating", "note"}
+E       AttributeError: 'BookDialog' object has no attribute 'errors'
+
+tests\test_book_dialog.py:131: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_save_invalid_fields_shows_each_error_preserves_all_input_and_form
+1 failed in 0.75s

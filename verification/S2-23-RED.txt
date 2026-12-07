@@ -1,0 +1,17 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_metadata.py -xq
+EXIT CODE: 1
+..........................................F
+================================== FAILURES ===================================
+_________________________ test_display_utc_plus_three _________________________
+
+    def test_display_utc_plus_three():
+        moment = metadata.parse_utc("2026-10-07T12:30:45Z")
+>       assert metadata.display_added_at(moment, QTimeZone(3 * 3600)) == "07.10.2026 15:30"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.metadata' has no attribute 'display_added_at'
+
+tests\test_metadata.py:103: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_metadata.py::test_display_utc_plus_three - AttributeError: ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 42 passed in 1.67s

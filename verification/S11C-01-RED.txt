@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+________________ test_backup_name_uses_local_second_precision _________________
+
+    def test_backup_name_uses_local_second_precision():
+>       from mylibrary.backup import backup_name
+E       ModuleNotFoundError: No module named 'mylibrary.backup'
+
+tests\test_backup.py:35: ModuleNotFoundError
+_____________ test_write_backup_has_all_keys_types_and_exact_utc ______________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{b521d837-67bb-479e-a95a-3528030b12ae}/Temp/pytest-of-linar/pytest-0/test_write_backup_has_all_keys0')
+
+    def test_write_backup_has_all_keys_types_and_exact_utc(tmp_path):
+>       from mylibrary.backup import write_backup
+E       ModuleNotFoundError: No module named 'mylibrary.backup'
+
+tests\test_backup.py:44: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_backup.py::test_backup_name_uses_local_second_precision - M...
+FAILED tests/test_backup.py::test_write_backup_has_all_keys_types_and_exact_utc
+2 failed in 0.59s

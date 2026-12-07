@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py -q
+Exit code: 0
+
+..                                                                       [100%]
+2 passed in 0.35s

@@ -1,0 +1,6 @@
+{"secondary_exit": 0}
+{"title": "Экспорт CSV", "expected_hwnd": 526286, "foreground_hwnd": 526286, "match": true, "main_minimized": false, "target_minimized": false}
+{"secondary_exit": 0}
+{"title": "Личная библиотека", "expected_hwnd": 6686266, "foreground_hwnd": 6686266, "match": true, "main_minimized": false, "target_minimized": false}
+{"secondary_exit": 0}
+{"title": "Добавление книги", "expected_hwnd": 1705608, "foreground_hwnd": 1705608, "match": true, "main_minimized": false, "target_minimized": false}

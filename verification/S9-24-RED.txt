@@ -1,0 +1,46 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_long_operation_refreshes_progress_even_while_waiting_for_io -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_long_operation_refreshes_progress_even_while_waiting_for_io _______
+
+qapp = <PySide6.QtWidgets.QApplication(0x1bc13454df0) at 0x000001BC13D9C780>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{54625653-87b3-496d-9fe5-bfee6e601507}/Temp/pytest-of-linar/pytest-0/test_long_operation_refreshes_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BC13156520>
+
+    def test_long_operation_refreshes_progress_even_while_waiting_for_io(qapp, tmp_path, monkeypatch):
+        from mylibrary.csv_import import CsvResult
+        entered, release = Event(), Event()
+        def slow_check(path, progress, cancelled):
+            progress(0, 10)
+            entered.set()
+            release.wait(5)
+            return CsvResult((), 0, 0, complete=False, total_errors=None,
+                             message="Импорт отменён. Каталог не изменён", cancelled=True)
+        monkeypatch.setattr("mylibrary.import_worker.check_csv", slow_check)
+        dialog = ImportDialog(tmp_path / "db", tmp_path / "file.csv")
+        dialog.show()
+        try:
+            wait_for(entered.is_set)
+>           wait_for(lambda: "1 с" in dialog.progress.format())
+
+tests\test_import_dialog.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+predicate = <function test_long_operation_refreshes_progress_even_while_waiting_for_io.<locals>.<lambda> at 0x000001BC13DBB240>
+
+    def wait_for(predicate):
+        for _ in range(500):
+            if predicate():
+                return
+            QTest.qWait(10)
+>       assert predicate(), "Ожидаемое состояние диалога не наступило"
+E       AssertionError: Ожидаемое состояние диалога не наступило
+E       assert False
+E        +  where False = <function test_long_operation_refreshes_progress_even_while_waiting_for_io.<locals>.<lambda> at 0x000001BC13DBB240>()
+
+tests\test_import_dialog.py:18: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_long_operation_refreshes_progress_even_while_waiting_for_io
+1 failed in 9.11s

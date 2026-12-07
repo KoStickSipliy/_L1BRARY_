@@ -1,0 +1,115 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_window_changes.py -k saved_book -q
+Exit code: 1
+
+FFFF.                                                                    [100%]
+================================== FAILURES ===================================
+_ test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[False-False] _
+
+window = <mylibrary.main_window.MainWindow(0x173b46127e0) at 0x00000173B798FE00>
+editing = False, visible = False
+
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("visible", [False, True])
+    def test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged(window, editing, visible):
+        books = seed(window)
+        window.search.setText("А")
+        window.sort_direction.setCurrentIndex(1)
+        window.table.setCurrentIndex(window.model.index(0, 0))
+        window._show_book_form(books[0].id if editing else None)
+        dialog = window._book_dialog
+        fill(dialog, title="АА" if visible else "Скрыто", author="Другой")
+        dialog.save_button.click()
+        saved_id = dialog.saved_book.id
+        assert window.search.text() == "А"
+        assert window.sort_direction.currentData() is True
+        assert window.state.conditions.query == "а"
+>       assert window.selected_id == (saved_id if visible else None)
+E       AssertionError: assert '82bee170-3b98-4d6d-884b-a704d7684cbd' == None
+E        +  where '82bee170-3b98-4d6d-884b-a704d7684cbd' = <mylibrary.main_window.MainWindow(0x173b46127e0) at 0x00000173B798FE00>.selected_id
+
+tests\test_window_changes.py:101: AssertionError
+_ test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[False-True] _
+
+window = <mylibrary.main_window.MainWindow(0x173b7043170) at 0x00000173B7D608C0>
+editing = True, visible = False
+
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("visible", [False, True])
+    def test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged(window, editing, visible):
+        books = seed(window)
+        window.search.setText("А")
+        window.sort_direction.setCurrentIndex(1)
+        window.table.setCurrentIndex(window.model.index(0, 0))
+        window._show_book_form(books[0].id if editing else None)
+        dialog = window._book_dialog
+        fill(dialog, title="АА" if visible else "Скрыто", author="Другой")
+        dialog.save_button.click()
+        saved_id = dialog.saved_book.id
+        assert window.search.text() == "А"
+        assert window.sort_direction.currentData() is True
+        assert window.state.conditions.query == "а"
+>       assert window.selected_id == (saved_id if visible else None)
+E       AssertionError: assert '0c42dfc0-e030-4c1f-8e53-22424fcb66bb' == None
+E        +  where '0c42dfc0-e030-4c1f-8e53-22424fcb66bb' = <mylibrary.main_window.MainWindow(0x173b7043170) at 0x00000173B7D608C0>.selected_id
+
+tests\test_window_changes.py:101: AssertionError
+_ test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[True-False] _
+
+window = <mylibrary.main_window.MainWindow(0x173b71f57a0) at 0x00000173B7D70900>
+editing = False, visible = True
+
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("visible", [False, True])
+    def test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged(window, editing, visible):
+        books = seed(window)
+        window.search.setText("А")
+        window.sort_direction.setCurrentIndex(1)
+        window.table.setCurrentIndex(window.model.index(0, 0))
+        window._show_book_form(books[0].id if editing else None)
+        dialog = window._book_dialog
+        fill(dialog, title="АА" if visible else "Скрыто", author="Другой")
+        dialog.save_button.click()
+        saved_id = dialog.saved_book.id
+        assert window.search.text() == "А"
+        assert window.sort_direction.currentData() is True
+        assert window.state.conditions.query == "а"
+>       assert window.selected_id == (saved_id if visible else None)
+E       AssertionError: assert 'beca971e-188...-673be1cbedd9' == '81883d2a-8c6...-027ec67fd998'
+E         
+E         - 81883d2a-8c6e-413d-a9c0-027ec67fd998
+E         + beca971e-188a-4b74-9edd-673be1cbedd9
+
+tests\test_window_changes.py:101: AssertionError
+_ test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[True-True] _
+
+window = <mylibrary.main_window.MainWindow(0x173b725ee70) at 0x00000173B7E08840>
+editing = True, visible = True
+
+    @pytest.mark.parametrize("editing", [False, True])
+    @pytest.mark.parametrize("visible", [False, True])
+    def test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged(window, editing, visible):
+        books = seed(window)
+        window.search.setText("А")
+        window.sort_direction.setCurrentIndex(1)
+        window.table.setCurrentIndex(window.model.index(0, 0))
+        window._show_book_form(books[0].id if editing else None)
+        dialog = window._book_dialog
+        fill(dialog, title="АА" if visible else "Скрыто", author="Другой")
+        dialog.save_button.click()
+        saved_id = dialog.saved_book.id
+        assert window.search.text() == "А"
+        assert window.sort_direction.currentData() is True
+        assert window.state.conditions.query == "а"
+>       assert window.selected_id == (saved_id if visible else None)
+E       AssertionError: assert '8e8e9f2e-a44...-66f78c658f6f' == '0f1dc57e-df4...-95243eaa874e'
+E         
+E         - 0f1dc57e-df44-4fc3-a9b9-95243eaa874e
+E         + 8e8e9f2e-a440-4d5c-8ed2-66f78c658f6f
+
+tests\test_window_changes.py:101: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_window_changes.py::test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[False-False]
+FAILED tests/test_window_changes.py::test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[False-True]
+FAILED tests/test_window_changes.py::test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[True-False]
+FAILED tests/test_window_changes.py::test_saved_book_is_selected_only_if_visible_conditions_and_sort_unchanged[True-True]
+4 failed, 1 passed, 7 deselected in 1.27s

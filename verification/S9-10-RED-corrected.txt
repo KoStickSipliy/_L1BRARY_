@@ -1,0 +1,30 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_window.py -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_import_action_preserves_filters_sort_and_selection ___________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1e27afb9920) at 0x000001E27BA4D100>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bc65dd03-12c8-4dad-912e-e613559e9dea}/Temp/pytest-of-linar/pytest-0/test_import_action_preserves_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E27B9B1CD0>
+
+    def test_import_action_preserves_filters_sort_and_selection(qapp, tmp_path, monkeypatch):
+        source = tmp_path / "books.csv"
+        source.write_text("title;author;year;genre;status;rating;note\nАльфа;Автор;;;;;\n", encoding="utf-8")
+        store = Catalog(tmp_path / "db")
+        old = store.add({"title": "Исходная", "author": "Автор"})
+        window = MainWindow(store)
+        window.show()
+        window.search.setText("Автор")
+        window.sort_direction.setCurrentIndex(1)
+        window._select_id(old.id)
+        monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(source), ""))
+>       window.import_button.click()
+        ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'import_button'
+
+tests\test_import_window.py:27: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_import_window.py::test_import_action_preserves_filters_sort_and_selection
+1 failed in 1.00s

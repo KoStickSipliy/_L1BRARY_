@@ -1,0 +1,22 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+....F
+================================== FAILURES ===================================
+____________________ test_status_and_optional_text[unread] ____________________
+
+status = 'unread'
+
+    @pytest.mark.parametrize("status", ["unread", "reading", "read"])
+    def test_status_and_optional_text(status):
+        book = validate_book({"title": "Книга", "author": "Автор", "status": status,
+                              "genre": "Роман", "note": "Заметка"})
+        assert book.status == status
+>       assert book.genre == "Роман"
+E       AssertionError: assert None == 'Роман'
+E        +  where None = BookData(title='Книга', author='Автор', year=None, genre=None, status='unread', rating=None, note=None).genre
+
+tests\test_validation.py:35: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_status_and_optional_text[unread] - Asse...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 4 passed in 0.74s

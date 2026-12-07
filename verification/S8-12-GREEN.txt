@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k cancellation or byte_progress or progress_callback -q
+Exit code: 0
+
+......                                                                   [100%]
+6 passed, 51 deselected in 0.33s

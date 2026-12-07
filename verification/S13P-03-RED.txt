@@ -1,0 +1,45 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_large_catalog_layout_limits_display_queries_without_losing_rows -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+____ test_large_catalog_layout_limits_display_queries_without_losing_rows _____
+
+store = <mylibrary.catalog.Catalog object at 0x000001E07764D6A0>
+opened = [<mylibrary.main_window.MainWindow(0x1e074bbe000) at 0x000001E0785D90C0>]
+qapp = <PySide6.QtWidgets.QApplication(0x1e07708ff50) at 0x000001E077992C40>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E0776B55B0>
+
+    def test_large_catalog_layout_limits_display_queries_without_losing_rows(store, opened, qapp, monkeypatch):
+        """НФТ-03: подгонка ширины не сканирует тысячи невидимых ячеек."""
+        from verification.stage13_performance import fixture_books, flush_paint
+    
+        calls = []
+        original_model = main_window.BookTableModel
+    
+        class CountedModel(original_model):
+            def data(self, index, role=Qt.DisplayRole):
+                if role == Qt.DisplayRole:
+                    calls.append(index.column())
+                return super().data(index, role)
+    
+        monkeypatch.setattr(main_window, "BookTableModel", CountedModel)
+        books = fixture_books()
+        store.replace_all(books)
+        window = open_window(store, opened)
+        flush_paint(qapp, window)
+        calls.clear()
+        window.search.setText("БОРИС")
+        flush_paint(qapp, window)
+        assert {book.id for book in window.model.books} == {
+            book.id for book in books if "борис" in book.author.casefold()}
+        assert window.model.rowCount() == 2500
+>       assert 0 < len(calls) < 2000
+E       assert 10315 < 2000
+E        +  where 10315 = len([2, 2, 2, 2, 2, 2, ...])
+
+tests\test_main_window.py:62: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_large_catalog_layout_limits_display_queries_without_losing_rows
+1 failed in 5.65s
+

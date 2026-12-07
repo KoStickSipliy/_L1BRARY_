@@ -1,0 +1,1 @@
+PASS: 16 required files; 12 pinned dependencies; 24 clean-copy hashes; no system site packages; BAT UTF-8/CRLF; no stubs or source databases

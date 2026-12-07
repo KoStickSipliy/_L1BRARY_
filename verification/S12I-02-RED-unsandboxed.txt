@@ -1,0 +1,49 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_pipe_accepts_activation_after_complete_line_and_acknowledges ______
+
+qapp = <PySide6.QtWidgets.QApplication(0x2b88408f230) at 0x000002B8849130C0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-0/test_pipe_accepts_activation_a0')
+
+    def test_pipe_accepts_activation_after_complete_line_and_acknowledges(qapp, tmp_path):
+        from mylibrary.single_instance import SingleInstance
+        from PySide6.QtNetwork import QLocalSocket
+    
+        guard = SingleInstance(directory=tmp_path, sid=str(uuid4()))
+        activated = []
+        guard.activation_requested.connect(lambda: activated.append(True))
+        assert guard.acquire_or_notify()
+        socket = QLocalSocket()
+        socket.connectToServer(guard.server_name)
+        assert socket.waitForConnected(1000)
+        socket.write(b"act")
+        socket.flush()
+        for _ in range(10):
+            qapp.processEvents()
+            time.sleep(.005)
+        assert activated == []
+        socket.write(b"ivate\n")
+        socket.flush()
+>       pump(qapp, lambda: socket.bytesAvailable() > 0)
+
+tests\test_single_instance.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+qapp = <PySide6.QtWidgets.QApplication(0x2b88408f230) at 0x000002B8849130C0>
+condition = <function test_pipe_accepts_activation_after_complete_line_and_acknowledges.<locals>.<lambda> at 0x000002B8848F62A0>
+timeout = 5
+
+    def pump(qapp, condition, timeout=5):
+        end = time.monotonic() + timeout
+        while not condition() and time.monotonic() < end:
+            qapp.processEvents()
+            time.sleep(.005)
+>       assert condition(), "Ожидаемое локальное событие не получено"
+E       AssertionError: Ожидаемое локальное событие не получено
+E       assert False
+E        +  where False = <function test_pipe_accepts_activation_after_complete_line_and_acknowledges.<locals>.<lambda> at 0x000002B8848F62A0>()
+
+tests\test_single_instance.py:38: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_pipe_accepts_activation_after_complete_line_and_acknowledges
+1 failed in 5.45s

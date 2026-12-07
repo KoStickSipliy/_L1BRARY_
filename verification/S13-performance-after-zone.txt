@@ -1,0 +1,10 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/stage13_performance.py
+Started: 2026-11-24T15:18:28.4600376+03:00
+search-title-common: rows=2222 seconds=1.465566, 1.601637, 1.642849, 1.558443, 1.544167, 1.891610
+search-title-rare: rows=11 seconds=0.580143, 0.557903, 0.519701, 0.586743, 0.496916, 0.516827
+search-title-none: rows=0 seconds=0.376828, 0.393591, 0.381944, 0.411322, 0.525228, 0.399910
+search-author-common: rows=2500 seconds=2.104294, 1.557692, 1.661868, 1.657783, 1.750244, 1.513837
+search-author-rare: rows=1 seconds=0.421615, 0.396352, 0.706839, 0.605805, 0.451263, 0.378692
+search-author-none: rows=0 seconds=0.356114, 0.354995, 0.354109, 0.363704, 0.457275, 0.369339
+genre: rows=3336 seconds=1.469234, 1.486797, 1.483246, 1.441628, 1.538044, 1.505072
+status-unread: rows=3334 seconds=1.489014, 1.395051, 1.402685, 1.457251, 1.493983, 1.401939

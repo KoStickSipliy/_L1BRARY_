@@ -1,0 +1,91 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py::test_all_close_methods_without_changes_close_immediately -q
+Exit code: 1
+
+F..FF..F                                                                 [100%]
+================================== FAILURES ===================================
+___ test_all_close_methods_without_changes_close_immediately[False-cancel] ____
+
+store = <mylibrary.catalog.Catalog object at 0x000002A367729D30>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x2a365086960) at 0x000002A367748D40>]
+method = 'cancel', editing = False
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_all_close_methods_without_changes_close_immediately(store, dialogs, method, editing):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        before = store.all_books()
+        rejected = QSignalSpy(dialog.rejected)
+        request_close(dialog, method)
+>       assert rejected.count() == 1 and not dialog.isVisible()
+E       assert (0 == 1)
+E        +  where 0 = <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A368336380>()
+E        +    where <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A368336380> = <PySide6.QtTest.QSignalSpy object at 0x000002A368336380>.count
+
+tests\test_book_dialog.py:249: AssertionError
+____ test_all_close_methods_without_changes_close_immediately[False-altf4] ____
+
+store = <mylibrary.catalog.Catalog object at 0x000002A36766EEA0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x2a367c2fc00) at 0x000002A3683ECB00>]
+method = 'altf4', editing = False
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_all_close_methods_without_changes_close_immediately(store, dialogs, method, editing):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        before = store.all_books()
+        rejected = QSignalSpy(dialog.rejected)
+        request_close(dialog, method)
+>       assert rejected.count() == 1 and not dialog.isVisible()
+E       assert (0 == 1)
+E        +  where 0 = <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A3683EBB00>()
+E        +    where <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A3683EBB00> = <PySide6.QtTest.QSignalSpy object at 0x000002A3683EBB00>.count
+
+tests\test_book_dialog.py:249: AssertionError
+____ test_all_close_methods_without_changes_close_immediately[True-cancel] ____
+
+store = <mylibrary.catalog.Catalog object at 0x000002A3677E7820>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x2a367c30340) at 0x000002A368867900>]
+method = 'cancel', editing = True
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_all_close_methods_without_changes_close_immediately(store, dialogs, method, editing):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        before = store.all_books()
+        rejected = QSignalSpy(dialog.rejected)
+        request_close(dialog, method)
+>       assert rejected.count() == 1 and not dialog.isVisible()
+E       assert (0 == 1)
+E        +  where 0 = <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A368866F00>()
+E        +    where <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A368866F00> = <PySide6.QtTest.QSignalSpy object at 0x000002A368866F00>.count
+
+tests\test_book_dialog.py:249: AssertionError
+____ test_all_close_methods_without_changes_close_immediately[True-altf4] _____
+
+store = <mylibrary.catalog.Catalog object at 0x000002A36783F130>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x2a367cbe820) at 0x000002A3687FFE00>]
+method = 'altf4', editing = True
+
+    @pytest.mark.parametrize("method", ["cancel", "escape", "close", "altf4"])
+    @pytest.mark.parametrize("editing", [False, True])
+    def test_all_close_methods_without_changes_close_immediately(store, dialogs, method, editing):
+        original = store.add({"title": "Книга", "author": "Автор"}) if editing else None
+        dialog = open_dialog(store, dialogs, original)
+        before = store.all_books()
+        rejected = QSignalSpy(dialog.rejected)
+        request_close(dialog, method)
+>       assert rejected.count() == 1 and not dialog.isVisible()
+E       assert (0 == 1)
+E        +  where 0 = <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A3683E8800>()
+E        +    where <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000002A3683E8800> = <PySide6.QtTest.QSignalSpy object at 0x000002A3683E8800>.count
+
+tests\test_book_dialog.py:249: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_all_close_methods_without_changes_close_immediately[False-cancel]
+FAILED tests/test_book_dialog.py::test_all_close_methods_without_changes_close_immediately[False-altf4]
+FAILED tests/test_book_dialog.py::test_all_close_methods_without_changes_close_immediately[True-cancel]
+FAILED tests/test_book_dialog.py::test_all_close_methods_without_changes_close_immediately[True-altf4]
+4 failed, 4 passed in 1.11s

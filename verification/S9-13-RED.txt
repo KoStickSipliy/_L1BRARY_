@@ -1,0 +1,37 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_window.py::test_main_window_close_waits_for_import_thread -q
+Exit code: 3221226505
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______________ test_main_window_close_waits_for_import_thread ________________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1dee2cd7720) at 0x000001DEE36D8680>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1ec5e2d3-76db-4467-9970-883e5d10c0b8}/Temp/pytest-of-linar/pytest-0/test_main_window_close_waits_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DEE36F8180>
+
+    def test_main_window_close_waits_for_import_thread(qapp, tmp_path, monkeypatch):
+        from mylibrary.csv_import import CsvResult
+        started, release = Event(), Event()
+        def slow_check(path, progress, cancelled):
+            started.set()
+            release.wait()
+            return CsvResult((), 0, 0, complete=False, total_errors=None, cancelled=True,
+                             message="Импорт отменён. Каталог не изменён")
+        monkeypatch.setattr("mylibrary.import_worker.check_csv", slow_check)
+        monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: ("file.csv", ""))
+        store = Catalog(tmp_path / "db")
+        window = MainWindow(store)
+        window.show()
+        window.import_button.click()
+        wait_for(started.is_set)
+        dialog = window._import_dialog
+        window.close()
+>       assert window.isVisible()
+E       assert False
+E        +  where False = <built-in method isVisible of MainWindow object at 0x000001DEE3744680>()
+E        +    where <built-in method isVisible of MainWindow object at 0x000001DEE3744680> = <mylibrary.main_window.MainWindow(0x1dee094d8d0) at 0x000001DEE3744680>.isVisible
+
+tests\test_import_window.py:59: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_window.py::test_main_window_close_waits_for_import_thread
+1 failed in 0.86s

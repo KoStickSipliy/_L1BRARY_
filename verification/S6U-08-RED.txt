@@ -1,0 +1,62 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_input_method_replaces_selection_before_relative_replacement -q
+Exit code: 1
+
+FF.                                                                      [100%]
+================================== FAILURES ===================================
+_ test_input_method_replaces_selection_before_relative_replacement[0-1-AX\u2028] _
+
+note = <mylibrary.note_edit.NoteEdit(0x14ec7dd8110) at 0x0000014ECB09F680>
+replacement_start = 0, replacement_length = 1, expected = 'AX\u2028'
+
+    @pytest.mark.parametrize("replacement_start,replacement_length,expected", [
+        (0, 1, "AX\u2028"), (-1, 0, "X\u2028AE"), (0, 0, "AX\u2028E"),
+    ])
+    def test_input_method_replaces_selection_before_relative_replacement(note, replacement_start, replacement_length, expected):
+        note.setPlainText("ABCDE")
+        cursor = note.textCursor()
+        cursor.setPosition(1)
+        cursor.setPosition(4, QTextCursor.KeepAnchor)
+        note.setTextCursor(cursor)
+        event = QInputMethodEvent()
+        event.setCommitString("X\u2028", replacement_start, replacement_length)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == expected
+E       AssertionError: assert 'ABCDX\u2028' == 'AX\u2028'
+E         
+E         - AX
+E         
+E         + ABCDX
+
+tests\test_note_edit.py:233: AssertionError
+_ test_input_method_replaces_selection_before_relative_replacement[-1-0-X\u2028AE] _
+
+note = <mylibrary.note_edit.NoteEdit(0x14ec7bc5860) at 0x0000014ECB09F740>
+replacement_start = -1, replacement_length = 0, expected = 'X\u2028AE'
+
+    @pytest.mark.parametrize("replacement_start,replacement_length,expected", [
+        (0, 1, "AX\u2028"), (-1, 0, "X\u2028AE"), (0, 0, "AX\u2028E"),
+    ])
+    def test_input_method_replaces_selection_before_relative_replacement(note, replacement_start, replacement_length, expected):
+        note.setPlainText("ABCDE")
+        cursor = note.textCursor()
+        cursor.setPosition(1)
+        cursor.setPosition(4, QTextCursor.KeepAnchor)
+        note.setTextCursor(cursor)
+        event = QInputMethodEvent()
+        event.setCommitString("X\u2028", replacement_start, replacement_length)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == expected
+E       AssertionError: assert 'ABCX\u2028DE' == 'X\u2028AE'
+E         
+E         - X
+E         
+E         - AE
+E         + ABCX
+E         
+E         + DE
+
+tests\test_note_edit.py:233: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_input_method_replaces_selection_before_relative_replacement[0-1-AX\u2028]
+FAILED tests/test_note_edit.py::test_input_method_replaces_selection_before_relative_replacement[-1-0-X\u2028AE]
+2 failed, 1 passed in 0.90s

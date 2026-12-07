@@ -1,0 +1,76 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_window_changes.py::test_failed_delete_commit_preserves_rows_selection_then_retry_succeeds -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_failed_delete_commit_preserves_rows_selection_then_retry_succeeds ____
+
+self = <mylibrary.catalog.Catalog object at 0x00000293248BD6A0>
+
+    @contextmanager
+    def _errors(self):
+        try:
+>           yield
+
+mylibrary\catalog.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x00000293248BD6A0>
+
+    @contextmanager
+    def _transaction(self):
+        with self._errors():
+            self._connection.execute("BEGIN IMMEDIATE")
+            try:
+                yield
+>               self._connection.execute("COMMIT")
+E               sqlite3.OperationalError: database is locked
+
+mylibrary\catalog.py:82: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+window = <mylibrary.main_window.MainWindow(0x29324aa9e70) at 0x00000293255CCF00>
+qapp = <PySide6.QtWidgets.QApplication(0x29324b13ca0) at 0x00000293255B7380>
+
+    def test_failed_delete_commit_preserves_rows_selection_then_retry_succeeds(window, qapp):
+        books = seed(window)
+        window.table.setCurrentIndex(window.model.index(1, 0))
+        reader = sqlite3.connect(window.catalog.path)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        window.catalog._connection.execute("PRAGMA busy_timeout=0")
+        try:
+            answer_delete(qapp, "Удалить", [])
+>           window._delete_book(books[1].id)
+
+tests\test_window_changes.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\main_window.py:129: in _delete_book
+    self.catalog.delete(book_id)
+mylibrary\catalog.py:136: in delete
+    with self._transaction():
+         ^^^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\contextlib.py:148: in __exit__
+    next(self.gen)
+mylibrary\catalog.py:78: in _transaction
+    with self._errors():
+         ^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\contextlib.py:162: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x00000293248BD6A0>
+
+    @contextmanager
+    def _errors(self):
+        try:
+            yield
+        except sqlite3.Error as error:
+>           raise CatalogError(self.path, error) from error
+E           mylibrary.catalog.CatalogError: База данных C:\Users\linar\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{bbf051ee-ca9d-4f77-b209-ad9da5c6e533}\Temp\pytest-of-linar\pytest-0\test_failed_delete_commit_pres0\library.sqlite3: database is locked
+
+mylibrary\catalog.py:74: CatalogError
+=========================== short test summary info ===========================
+FAILED tests/test_window_changes.py::test_failed_delete_commit_preserves_rows_selection_then_retry_succeeds
+1 failed in 1.00s

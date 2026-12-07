@@ -1,0 +1,24 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py -q
+Exit code: 1
+
+....................................................F................... [ 72%]
+............................                                             [100%]
+================================== FAILURES ===================================
+___________ test_genres_use_whole_catalog_and_numeric_minimum_uuid ____________
+
+    def test_genres_use_whole_catalog_and_numeric_minimum_uuid():
+        books = [book(1, id="B0000000-0000-0000-0000-000000000000", genre="Роман"),
+                 book(2, id="a0000000-0000-0000-0000-000000000000", genre="РОМАН"),
+                 book(3, genre="Все"), book(4, genre="Всё"), book(5),
+                 book(6, genre="Straße"), book(7, genre="STRASSE")]
+        before = books.copy()
+>       assert query.genres(books) == ["Все", "Всё", "РОМАН", "Straße"]
+E       AssertionError: assert ['Straße', 'В...Всё', 'РОМАН'] == ['Все', 'Всё'...АН', 'Straße']
+E         
+E         At index 0 diff: 'Straße' != 'Все'
+E         Use -v to get more diff
+
+tests\test_query.py:132: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_genres_use_whole_catalog_and_numeric_minimum_uuid
+1 failed, 99 passed in 1.30s

@@ -1,0 +1,39 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_addition_progress_starts_at_zero_of_total_records -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_addition_progress_starts_at_zero_of_total_records ____________
+
+qapp = <PySide6.QtWidgets.QApplication(0x26d195c3900) at 0x0000026D1A0DCDC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bba38b48-1414-4b8d-ae9f-b287026d3c1b}/Temp/pytest-of-linar/pytest-0/test_addition_progress_starts_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000026D19CC6650>
+
+    def test_addition_progress_starts_at_zero_of_total_records(qapp, tmp_path, monkeypatch):
+        source = tmp_path / "books.csv"
+        source.write_text("title;author;year;genre;status;rating;note\nA;B;;;;;\nC;D;;;;;\n", encoding="utf-8")
+        store = Catalog(tmp_path / "db")
+        entered, release = Event(), Event()
+        original_insert = Catalog._insert
+        def slow_insert(self, book):
+            entered.set()
+            release.wait(5)
+            original_insert(self, book)
+        monkeypatch.setattr(Catalog, "_insert", slow_insert)
+        dialog = ImportDialog(store.path, source)
+        dialog.show()
+        try:
+            wait_for(lambda: dialog.confirm_button.isVisible())
+            dialog.confirm_button.click()
+            wait_for(entered.is_set)
+            assert dialog.progress.minimum() == 0
+>           assert dialog.progress.maximum() == 2
+E           assert 64 == 2
+E            +  where 64 = <built-in method maximum of PySide6.QtWidgets.QProgressBar object at 0x0000026D1A13AAC0>()
+E            +    where <built-in method maximum of PySide6.QtWidgets.QProgressBar object at 0x0000026D1A13AAC0> = <PySide6.QtWidgets.QProgressBar(0x26d16b572f0) at 0x0000026D1A13AAC0>.maximum
+E            +      where <PySide6.QtWidgets.QProgressBar(0x26d16b572f0) at 0x0000026D1A13AAC0> = <mylibrary.import_dialog.ImportDialog(0x26d1957ec10) at 0x0000026D1A0E4640>.progress
+
+tests\test_import_dialog.py:334: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_addition_progress_starts_at_zero_of_total_records
+1 failed in 1.57s

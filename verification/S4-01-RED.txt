@@ -1,0 +1,28 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+_ test_search_title_author_unicode_and_empty[\u041c\u0410\u0421\u0422\u0415\u0420-expected0] _
+
+search = 'МАСТЕР', expected = {1}
+
+    @pytest.mark.parametrize("search,expected", [
+        ("МАСТЕР", {1}), ("булгаков", {1}), ("струГАЦКИЙ", {2}),
+        ("елка", set()), ("е\u0308лка", {3}), ("STRASSE", {3}),
+        ("\u00a0 МАСТЕР \u3000", {1}), ("", {1, 2, 3}),
+        ("\u2009\t", {1, 2, 3}), ("\x1cМАСТЕР", set()),
+    ])
+    def test_search_title_author_unicode_and_empty(search, expected):
+        books = [book(1, title="Мастер и Маргарита", author="Михаил Булгаков"),
+                 book(2, title="Понедельник", author="Аркадий Стругацкий; Борис Стругацкий"),
+                 book(3, title="Ёлка", author="Straße")]
+>       state = query.ViewState()
+                ^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.query' has no attribute 'ViewState'
+
+tests\test_query.py:30: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_search_title_author_unicode_and_empty[\u041c\u0410\u0421\u0422\u0415\u0420-expected0]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.57s

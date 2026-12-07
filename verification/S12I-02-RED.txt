@@ -1,0 +1,26 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_pipe_accepts_activation_after_complete_line_and_acknowledges ______
+
+qapp = <PySide6.QtWidgets.QApplication(0x1f1b03aff30) at 0x000001F1B0BDDF80>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{50acba1b-c210-4e5a-95ed-6ec98f6e0b1f}/Temp/pytest-of-linar/pytest-0/test_pipe_accepts_activation_a0')
+
+    def test_pipe_accepts_activation_after_complete_line_and_acknowledges(qapp, tmp_path):
+        from mylibrary.single_instance import SingleInstance
+        from PySide6.QtNetwork import QLocalSocket
+    
+        guard = SingleInstance(directory=tmp_path, sid=str(uuid4()))
+        activated = []
+        guard.activation_requested.connect(lambda: activated.append(True))
+        assert guard.acquire_or_notify()
+        socket = QLocalSocket()
+        socket.connectToServer(guard.server_name)
+>       assert socket.waitForConnected(1000)
+E       assert False
+E        +  where False = <built-in method waitForConnected of PySide6.QtNetwork.QLocalSocket object at 0x000001F1B0C31DC0>(1000)
+E        +    where <built-in method waitForConnected of PySide6.QtNetwork.QLocalSocket object at 0x000001F1B0C31DC0> = <PySide6.QtNetwork.QLocalSocket(0x1f1ad826bb0) at 0x000001F1B0C31DC0>.waitForConnected
+
+tests\test_single_instance.py:51: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_pipe_accepts_activation_after_complete_line_and_acknowledges
+1 failed in 0.66s

@@ -1,0 +1,62 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_file_dialog.py -k retains -q
+Exit code: 1
+
+FF....                                                                   [100%]
+================================== FAILURES ===================================
+___ test_save_always_retains_selected_format_extension[other.txt-plbackup] ____
+
+qapp = <PySide6.QtWidgets.QApplication(0x1b3d2424dd0) at 0x000001B3D2CF9F80>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{b8e44ad8-b0cb-49cf-b381-b91d5090919e}/Temp/pytest-of-linar/pytest-0/test_save_always_retains_selec0')
+suffix = 'plbackup', typed = 'other.txt'
+
+    @pytest.mark.parametrize('suffix', ['plbackup', 'csv'])
+    @pytest.mark.parametrize('typed', ['other.txt', 'correct', 'UPPER'])
+    def test_save_always_retains_selected_format_extension(qapp, tmp_path, suffix, typed):
+        from mylibrary.file_dialog import FileDialog
+        name = f'UPPER.{suffix.upper()}' if typed == 'UPPER' else typed
+        def save():
+            dialog = qapp.activeModalWidget()
+            dialog.findChild(QLineEdit, 'fileNameEdit').setText(name)
+            dialog.accept()
+        QTimer.singleShot(100, save)
+        chosen, _ = FileDialog.getSaveFileName(None, 'Сохранение', str(tmp_path / f'copy.{suffix}'), f'Файлы (*.{suffix})')
+        expected = name if typed == 'UPPER' else name + '.' + suffix
+>       assert chosen == str(tmp_path / expected).replace('\\', '/')
+E       AssertionError: assert 'C:/Users/lin...ec0/other.txt' == 'C:/Users/lin....txt.plbackup'
+E         
+E         Skipping 177 identical leading characters in diff, use -v to show
+E         - 0/other.txt.plbackup
+E         + 0/other.txt
+
+tests\test_file_dialog.py:74: AssertionError
+______ test_save_always_retains_selected_format_extension[other.txt-csv] ______
+
+qapp = <PySide6.QtWidgets.QApplication(0x1b3d2424dd0) at 0x000001B3D2CF9F80>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{b8e44ad8-b0cb-49cf-b381-b91d5090919e}/Temp/pytest-of-linar/pytest-0/test_save_always_retains_selec1')
+suffix = 'csv', typed = 'other.txt'
+
+    @pytest.mark.parametrize('suffix', ['plbackup', 'csv'])
+    @pytest.mark.parametrize('typed', ['other.txt', 'correct', 'UPPER'])
+    def test_save_always_retains_selected_format_extension(qapp, tmp_path, suffix, typed):
+        from mylibrary.file_dialog import FileDialog
+        name = f'UPPER.{suffix.upper()}' if typed == 'UPPER' else typed
+        def save():
+            dialog = qapp.activeModalWidget()
+            dialog.findChild(QLineEdit, 'fileNameEdit').setText(name)
+            dialog.accept()
+        QTimer.singleShot(100, save)
+        chosen, _ = FileDialog.getSaveFileName(None, 'Сохранение', str(tmp_path / f'copy.{suffix}'), f'Файлы (*.{suffix})')
+        expected = name if typed == 'UPPER' else name + '.' + suffix
+>       assert chosen == str(tmp_path / expected).replace('\\', '/')
+E       AssertionError: assert 'C:/Users/lin...ec1/other.txt' == 'C:/Users/lin...other.txt.csv'
+E         
+E         Skipping 177 identical leading characters in diff, use -v to show
+E         - 1/other.txt.csv
+E         ?            ----
+E         + 1/other.txt
+
+tests\test_file_dialog.py:74: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_file_dialog.py::test_save_always_retains_selected_format_extension[other.txt-plbackup]
+FAILED tests/test_file_dialog.py::test_save_always_retains_selected_format_extension[other.txt-csv]
+2 failed, 4 passed, 6 deselected in 1.78s

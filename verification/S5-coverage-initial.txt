@@ -1,0 +1,28 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest --cov=mylibrary --cov-branch --cov-report=term-missing --cov-report=html --cov-report=json --cov-fail-under=100 -q
+Exit code: 0
+
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 62%]
+........................................................................ [ 78%]
+........................................................................ [ 94%]
+...........................                                              [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.11-final-0 _______________
+
+Name                       Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------
+mylibrary\__init__.py          0      0      0      0   100%
+mylibrary\catalog.py         101      0     12      0   100%
+mylibrary\main_window.py     157      0     26      0   100%
+mylibrary\metadata.py         33      0      8      0   100%
+mylibrary\query.py            88      0     14      0   100%
+mylibrary\table.py            49      0     10      0   100%
+mylibrary\validation.py       91      0     42      0   100%
+----------------------------------------------------------------------
+TOTAL                        519      0    112      0   100%
+Coverage HTML written to dir htmlcov
+Coverage JSON written to file coverage.json
+Required test coverage of 100% reached. Total coverage: 100.00%
+459 passed in 12.87s

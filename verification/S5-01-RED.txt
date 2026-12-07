@@ -1,0 +1,29 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_main_window_reads_catalog_in_default_order -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______________ test_main_window_reads_catalog_in_default_order _______________
+
+store = <mylibrary.catalog.Catalog object at 0x000002AF2AF416A0>, opened = []
+
+    def test_main_window_reads_catalog_in_default_order(store, opened):
+        store.add({"title": "Яблоко", "author": "Автор"})
+        store.add({"title": "Азбука", "author": "Автор"})
+>       window = open_window(store, opened)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_main_window.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <mylibrary.catalog.Catalog object at 0x000002AF2AF416A0>, opened = []
+
+    def open_window(store, opened):
+>       window = main_window.MainWindow(store)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.main_window' has no attribute 'MainWindow'
+
+tests\test_main_window.py:30: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_main_window_reads_catalog_in_default_order
+1 failed in 0.73s

@@ -1,0 +1,6 @@
+create: real BAT exit=0, clean module, isolated default database, native Windows Qt
+reopen: real BAT exit=0, clean module, isolated default database, native Windows Qt
+second-instance: exit=0, one owner, real IPC activation received
+offline: real BAT exit=0, clean module, isolated default database, native Windows Qt
+UI_READY: ShellExecute(Open) launched the real BAT; inspect and close the library window.
+PASS: clean BAT preparation/start/restart/second instance/offline; temporary data removed.

@@ -1,0 +1,24 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 54%]
+........................................F
+================================== FAILURES ===================================
+________________ test_integer_values_and_null[unread-year-1-1] ________________
+
+field = 'year', value = '1', expected = 1, status = 'unread'
+fixed_today = <function fixed_today.<locals>.<lambda> at 0x000001B17FDA0680>
+
+    @pytest.mark.parametrize("field,value,expected", [("year", "1", 1), ("year", "2026", 2026),
+        ("year", " 0005 ", 5), ("rating", "1", 1), ("rating", "005", 5),
+        ("year", " \t", None), ("rating", "", None)])
+    @pytest.mark.parametrize("status", ["unread", "reading", "read"])
+    def test_integer_values_and_null(field, value, expected, status, fixed_today):
+>       book = validate_book({"title": "Книга", "author": "Автор", field: value, "status": status}, today=fixed_today)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: validate_book() got an unexpected keyword argument 'today'
+
+tests\test_validation.py:188: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_integer_values_and_null[unread-year-1-1]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 112 passed in 2.19s

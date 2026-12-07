@@ -1,0 +1,344 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k syntax_error -q
+Exit code: 1
+
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total[] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{234ad73e-20f4-4241-aeef-910d217120f6}/Temp/pytest-of-linar/pytest-0/test_syntax_error_keeps_earlie0')
+prefix = b''
+
+    @pytest.mark.parametrize("prefix", [b"", b';;;;;;\n', b'""\n' * 101])
+    def test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total(tmp_path, prefix):
+        content = HEADER + b'\n' + prefix + b'A;B;;;;"first\nsecond\n'
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:66: in check_csv
+    for record in parsed:
+                  ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'title;author;year;genre;status;rating;note\nA;B;;;;"first\nsecond\n'
+checkpoint = None
+
+    def records(text, checkpoint=None):
+        offset = record_offset = 0
+        line = start_line = 1
+        fields, value = [], []
+        state = "start"
+        next_checkpoint = 0
+        while offset < len(text):
+            if checkpoint is not None and offset >= next_checkpoint:
+                checkpoint(offset)
+                next_checkpoint = offset + 4096
+            character = text[offset]
+            if state == "quoted":
+                if character == '"':
+                    state = "closed"
+                    offset += 1
+                    continue
+                if character == "\r" and text[offset:offset + 2] == "\r\n":
+                    value.append("\r\n")
+                    offset += 2
+                    line += 1
+                    continue
+                if character in "\r\n":
+                    line += 1
+                value.append(character)
+                offset += 1
+                continue
+            if state == "closed" and character == '"':
+                value.append('"')
+                state = "quoted"
+            elif character == '"':
+                if state != "start":
+                    raise CsvSyntaxError(line, start_line, "Кавычка допустима только в начале поля")
+                state = "quoted"
+            elif character == ";":
+                fields.append("".join(value))
+                value = []
+                state = "start"
+            elif character in "\r\n":
+                if character == "\r" and text[offset:offset + 2] != "\r\n":
+                    raise CsvSyntaxError(line, start_line, "Одиночный CR вне кавычек запрещён")
+                end = offset + (2 if character == "\r" else 1)
+                fields.append("".join(value))
+                yield Record(start_line, fields, not text[record_offset:offset].strip(WHITE_SPACE), end)
+                offset = record_offset = end
+                line += 1
+                start_line = line
+                fields, value = [], []
+                state = "start"
+                continue
+            elif state == "closed":
+                raise CsvSyntaxError(line, start_line, "Лишние символы после закрывающей кавычки")
+            else:
+                value.append(character)
+                state = "plain"
+            offset += 1
+        if checkpoint is not None:
+            checkpoint(len(text))
+        if state == "quoted":
+>           raise CsvSyntaxError(line, start_line, "Незакрытое поле в кавычках")
+E           mylibrary.csv_syntax.CsvSyntaxError: Строка 4, начало записи 2: Незакрытое поле в кавычках
+
+mylibrary\csv_syntax.py:81: CsvSyntaxError
+_ test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total[;;;;;;\n] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{234ad73e-20f4-4241-aeef-910d217120f6}/Temp/pytest-of-linar/pytest-0/test_syntax_error_keeps_earlie1')
+prefix = b';;;;;;\n'
+
+    @pytest.mark.parametrize("prefix", [b"", b';;;;;;\n', b'""\n' * 101])
+    def test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total(tmp_path, prefix):
+        content = HEADER + b'\n' + prefix + b'A;B;;;;"first\nsecond\n'
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:66: in check_csv
+    for record in parsed:
+                  ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'title;author;year;genre;status;rating;note\n;;;;;;\nA;B;;;;"first\nsecond\n'
+checkpoint = None
+
+    def records(text, checkpoint=None):
+        offset = record_offset = 0
+        line = start_line = 1
+        fields, value = [], []
+        state = "start"
+        next_checkpoint = 0
+        while offset < len(text):
+            if checkpoint is not None and offset >= next_checkpoint:
+                checkpoint(offset)
+                next_checkpoint = offset + 4096
+            character = text[offset]
+            if state == "quoted":
+                if character == '"':
+                    state = "closed"
+                    offset += 1
+                    continue
+                if character == "\r" and text[offset:offset + 2] == "\r\n":
+                    value.append("\r\n")
+                    offset += 2
+                    line += 1
+                    continue
+                if character in "\r\n":
+                    line += 1
+                value.append(character)
+                offset += 1
+                continue
+            if state == "closed" and character == '"':
+                value.append('"')
+                state = "quoted"
+            elif character == '"':
+                if state != "start":
+                    raise CsvSyntaxError(line, start_line, "Кавычка допустима только в начале поля")
+                state = "quoted"
+            elif character == ";":
+                fields.append("".join(value))
+                value = []
+                state = "start"
+            elif character in "\r\n":
+                if character == "\r" and text[offset:offset + 2] != "\r\n":
+                    raise CsvSyntaxError(line, start_line, "Одиночный CR вне кавычек запрещён")
+                end = offset + (2 if character == "\r" else 1)
+                fields.append("".join(value))
+                yield Record(start_line, fields, not text[record_offset:offset].strip(WHITE_SPACE), end)
+                offset = record_offset = end
+                line += 1
+                start_line = line
+                fields, value = [], []
+                state = "start"
+                continue
+            elif state == "closed":
+                raise CsvSyntaxError(line, start_line, "Лишние символы после закрывающей кавычки")
+            else:
+                value.append(character)
+                state = "plain"
+            offset += 1
+        if checkpoint is not None:
+            checkpoint(len(text))
+        if state == "quoted":
+>           raise CsvSyntaxError(line, start_line, "Незакрытое поле в кавычках")
+E           mylibrary.csv_syntax.CsvSyntaxError: Строка 5, начало записи 3: Незакрытое поле в кавычках
+
+mylibrary\csv_syntax.py:81: CsvSyntaxError
+_ test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total[prefix2] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{234ad73e-20f4-4241-aeef-910d217120f6}/Temp/pytest-of-linar/pytest-0/test_syntax_error_keeps_earlie2')
+prefix = b'""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n...\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n'
+
+    @pytest.mark.parametrize("prefix", [b"", b';;;;;;\n', b'""\n' * 101])
+    def test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total(tmp_path, prefix):
+        content = HEADER + b'\n' + prefix + b'A;B;;;;"first\nsecond\n'
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:66: in check_csv
+    for record in parsed:
+                  ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = 'title;author;year;genre;status;rating;note\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n"..."\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\n""\nA;B;;;;"first\nsecond\n'
+checkpoint = None
+
+    def records(text, checkpoint=None):
+        offset = record_offset = 0
+        line = start_line = 1
+        fields, value = [], []
+        state = "start"
+        next_checkpoint = 0
+        while offset < len(text):
+            if checkpoint is not None and offset >= next_checkpoint:
+                checkpoint(offset)
+                next_checkpoint = offset + 4096
+            character = text[offset]
+            if state == "quoted":
+                if character == '"':
+                    state = "closed"
+                    offset += 1
+                    continue
+                if character == "\r" and text[offset:offset + 2] == "\r\n":
+                    value.append("\r\n")
+                    offset += 2
+                    line += 1
+                    continue
+                if character in "\r\n":
+                    line += 1
+                value.append(character)
+                offset += 1
+                continue
+            if state == "closed" and character == '"':
+                value.append('"')
+                state = "quoted"
+            elif character == '"':
+                if state != "start":
+                    raise CsvSyntaxError(line, start_line, "Кавычка допустима только в начале поля")
+                state = "quoted"
+            elif character == ";":
+                fields.append("".join(value))
+                value = []
+                state = "start"
+            elif character in "\r\n":
+                if character == "\r" and text[offset:offset + 2] != "\r\n":
+                    raise CsvSyntaxError(line, start_line, "Одиночный CR вне кавычек запрещён")
+                end = offset + (2 if character == "\r" else 1)
+                fields.append("".join(value))
+                yield Record(start_line, fields, not text[record_offset:offset].strip(WHITE_SPACE), end)
+                offset = record_offset = end
+                line += 1
+                start_line = line
+                fields, value = [], []
+                state = "start"
+                continue
+            elif state == "closed":
+                raise CsvSyntaxError(line, start_line, "Лишние символы после закрывающей кавычки")
+            else:
+                value.append(character)
+                state = "plain"
+            offset += 1
+        if checkpoint is not None:
+            checkpoint(len(text))
+        if state == "quoted":
+>           raise CsvSyntaxError(line, start_line, "Незакрытое поле в кавычках")
+E           mylibrary.csv_syntax.CsvSyntaxError: Строка 105, начало записи 103: Незакрытое поле в кавычках
+
+mylibrary\csv_syntax.py:81: CsvSyntaxError
+___________ test_syntax_error_in_header_is_a_stopped_format_report ____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{234ad73e-20f4-4241-aeef-910d217120f6}/Temp/pytest-of-linar/pytest-0/test_syntax_error_in_header_is0')
+
+    def test_syntax_error_in_header_is_a_stopped_format_report(tmp_path):
+>       result = check_file(tmp_path, b'"title" ;author;year;genre;status;rating;note\n' + ROW)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:59: in check_csv
+    first = next(parsed, None)
+            ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+text = '"title" ;author;year;genre;status;rating;note\nКнига;Автор;2000;Роман;read;5;Заметка'
+checkpoint = None
+
+    def records(text, checkpoint=None):
+        offset = record_offset = 0
+        line = start_line = 1
+        fields, value = [], []
+        state = "start"
+        next_checkpoint = 0
+        while offset < len(text):
+            if checkpoint is not None and offset >= next_checkpoint:
+                checkpoint(offset)
+                next_checkpoint = offset + 4096
+            character = text[offset]
+            if state == "quoted":
+                if character == '"':
+                    state = "closed"
+                    offset += 1
+                    continue
+                if character == "\r" and text[offset:offset + 2] == "\r\n":
+                    value.append("\r\n")
+                    offset += 2
+                    line += 1
+                    continue
+                if character in "\r\n":
+                    line += 1
+                value.append(character)
+                offset += 1
+                continue
+            if state == "closed" and character == '"':
+                value.append('"')
+                state = "quoted"
+            elif character == '"':
+                if state != "start":
+                    raise CsvSyntaxError(line, start_line, "Кавычка допустима только в начале поля")
+                state = "quoted"
+            elif character == ";":
+                fields.append("".join(value))
+                value = []
+                state = "start"
+            elif character in "\r\n":
+                if character == "\r" and text[offset:offset + 2] != "\r\n":
+                    raise CsvSyntaxError(line, start_line, "Одиночный CR вне кавычек запрещён")
+                end = offset + (2 if character == "\r" else 1)
+                fields.append("".join(value))
+                yield Record(start_line, fields, not text[record_offset:offset].strip(WHITE_SPACE), end)
+                offset = record_offset = end
+                line += 1
+                start_line = line
+                fields, value = [], []
+                state = "start"
+                continue
+            elif state == "closed":
+>               raise CsvSyntaxError(line, start_line, "Лишние символы после закрывающей кавычки")
+E               mylibrary.csv_syntax.CsvSyntaxError: Строка 1, начало записи 1: Лишние символы после закрывающей кавычки
+
+mylibrary\csv_syntax.py:73: CsvSyntaxError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total[]
+FAILED tests/test_csv_import.py::test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total[;;;;;;\n]
+FAILED tests/test_csv_import.py::test_syntax_error_keeps_earlier_issues_and_positions_but_never_claims_complete_total[prefix2]
+FAILED tests/test_csv_import.py::test_syntax_error_in_header_is_a_stopped_format_report
+4 failed, 27 deselected in 0.61s

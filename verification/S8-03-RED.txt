@@ -1,0 +1,419 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k header -q
+Exit code: 1
+
+FFFFFFFFFFF.F                                                            [100%]
+================================== FAILURES ===================================
+_____ test_headers_are_exact_seven_unique_names_on_first_physical_line[] ______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u0')
+header = b''
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u0/книги.csv')
+progress = None, cancelled = None
+
+    def check_csv(path, progress=None, cancelled=None):
+        content = Path(path).read_bytes()
+        try:
+            text = content.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return CsvResult((), len(content), 0, complete=False, total_errors=None,
+                             message="Некорректная кодировка UTF-8")
+        parsed = iter(records(text))
+>       header = next(parsed).fields
+                 ^^^^^^^^^^^^
+E       StopIteration
+
+mylibrary\csv_import.py:37: StopIteration
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[\xef\xbb\xbf] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u1')
+header = b'\xef\xbb\xbf'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u1/книги.csv')
+progress = None, cancelled = None
+
+    def check_csv(path, progress=None, cancelled=None):
+        content = Path(path).read_bytes()
+        try:
+            text = content.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return CsvResult((), len(content), 0, complete=False, total_errors=None,
+                             message="Некорректная кодировка UTF-8")
+        parsed = iter(records(text))
+>       header = next(parsed).fields
+                 ^^^^^^^^^^^^
+E       StopIteration
+
+mylibrary\csv_import.py:37: StopIteration
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[\ntitle;author;year;genre;status;rating;note] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u2')
+header = b'\ntitle;author;year;genre;status;rating;note'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:38: in check_csv
+    books = [validate_book(dict(zip(header, record.fields))) for record in parsed]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw = {'': 'title'}
+today = <built-in method today of type object at 0x00007FFDAD63D5B0>
+
+    def validate_book(raw: Mapping[str, str], today: Callable[[], date] = date.today) -> BookData:
+        """Проверить семь строковых полей формы/CSV и вернуть значения для хранения."""
+        errors = {}
+        values = {}
+        for field in LABELS:
+            try:
+                values[field] = normalize_text(raw.get(field, "unread" if field == "status" else ""), field)
+            except ValidationError as error:
+                errors.update(error.errors)
+        for field, label in [("title", "Название"), ("author", "Автор")]:
+            if field not in errors and not values[field]:
+                errors[field] = f"{label}: обязательное поле"
+        if "author" not in errors and any(not part.strip(WHITE_SPACE) for part in values["author"].split(";")):
+            errors["author"] = "Автор: пустые элементы списка запрещены"
+        for field, maximum in [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)]:
+            if field not in errors and len(values[field]) > maximum:
+                errors[field] = f"{LABELS[field]}: {len(values[field])} кодовых точек при максимуме {maximum}"
+        if "status" not in errors and values["status"] not in ("unread", "reading", "read"):
+            errors["status"] = "Статус: допустимы unread, reading, read"
+        for field, maximum in [("year", today().year), ("rating", 5)]:
+            if field not in errors:
+                try:
+                    values[field] = _parse_integer(values[field], field, maximum)
+                except ValidationError as error:
+                    errors.update(error.errors)
+        if errors:
+>           raise ValidationError(errors)
+E           mylibrary.validation.ValidationError: Название: обязательное поле; Автор: обязательное поле
+
+mylibrary\validation.py:101: ValidationError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[ title;author;year;genre;status;rating;note] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u3')
+header = b' title;author;year;genre;status;rating;note'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:38: in check_csv
+    books = [validate_book(dict(zip(header, record.fields))) for record in parsed]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw = {' title': 'Книга', 'author': 'Автор', 'year': '2000', 'genre': 'Роман', ...}
+today = <built-in method today of type object at 0x00007FFDAD63D5B0>
+
+    def validate_book(raw: Mapping[str, str], today: Callable[[], date] = date.today) -> BookData:
+        """Проверить семь строковых полей формы/CSV и вернуть значения для хранения."""
+        errors = {}
+        values = {}
+        for field in LABELS:
+            try:
+                values[field] = normalize_text(raw.get(field, "unread" if field == "status" else ""), field)
+            except ValidationError as error:
+                errors.update(error.errors)
+        for field, label in [("title", "Название"), ("author", "Автор")]:
+            if field not in errors and not values[field]:
+                errors[field] = f"{label}: обязательное поле"
+        if "author" not in errors and any(not part.strip(WHITE_SPACE) for part in values["author"].split(";")):
+            errors["author"] = "Автор: пустые элементы списка запрещены"
+        for field, maximum in [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)]:
+            if field not in errors and len(values[field]) > maximum:
+                errors[field] = f"{LABELS[field]}: {len(values[field])} кодовых точек при максимуме {maximum}"
+        if "status" not in errors and values["status"] not in ("unread", "reading", "read"):
+            errors["status"] = "Статус: допустимы unread, reading, read"
+        for field, maximum in [("year", today().year), ("rating", 5)]:
+            if field not in errors:
+                try:
+                    values[field] = _parse_integer(values[field], field, maximum)
+                except ValidationError as error:
+                    errors.update(error.errors)
+        if errors:
+>           raise ValidationError(errors)
+E           mylibrary.validation.ValidationError: Название: обязательное поле
+
+mylibrary\validation.py:101: ValidationError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;note ] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u4')
+header = b'title;author;year;genre;status;rating;note '
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+        result = check_file(tmp_path, content)
+>       assert not result.ok and not result.complete and not result.books
+E       AssertionError: assert (not True)
+E        +  where True = CsvResult(books=(BookData(title='Книга', author='Автор', year=2000, genre='Роман', status='read', rating=5, note=None),), bytes_read=103, record_count=1, complete=True, errors=(), total_errors=0, message='').ok
+
+tests\test_csv_import.py:47: AssertionError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[Title;author;year;genre;status;rating;note] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u5')
+header = b'Title;author;year;genre;status;rating;note'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:38: in check_csv
+    books = [validate_book(dict(zip(header, record.fields))) for record in parsed]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw = {'Title': 'Книга', 'author': 'Автор', 'year': '2000', 'genre': 'Роман', ...}
+today = <built-in method today of type object at 0x00007FFDAD63D5B0>
+
+    def validate_book(raw: Mapping[str, str], today: Callable[[], date] = date.today) -> BookData:
+        """Проверить семь строковых полей формы/CSV и вернуть значения для хранения."""
+        errors = {}
+        values = {}
+        for field in LABELS:
+            try:
+                values[field] = normalize_text(raw.get(field, "unread" if field == "status" else ""), field)
+            except ValidationError as error:
+                errors.update(error.errors)
+        for field, label in [("title", "Название"), ("author", "Автор")]:
+            if field not in errors and not values[field]:
+                errors[field] = f"{label}: обязательное поле"
+        if "author" not in errors and any(not part.strip(WHITE_SPACE) for part in values["author"].split(";")):
+            errors["author"] = "Автор: пустые элементы списка запрещены"
+        for field, maximum in [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)]:
+            if field not in errors and len(values[field]) > maximum:
+                errors[field] = f"{LABELS[field]}: {len(values[field])} кодовых точек при максимуме {maximum}"
+        if "status" not in errors and values["status"] not in ("unread", "reading", "read"):
+            errors["status"] = "Статус: допустимы unread, reading, read"
+        for field, maximum in [("year", today().year), ("rating", 5)]:
+            if field not in errors:
+                try:
+                    values[field] = _parse_integer(values[field], field, maximum)
+                except ValidationError as error:
+                    errors.update(error.errors)
+        if errors:
+>           raise ValidationError(errors)
+E           mylibrary.validation.ValidationError: Название: обязательное поле
+
+mylibrary\validation.py:101: ValidationError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;extra] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u6')
+header = b'title;author;year;genre;status;rating;extra'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+        result = check_file(tmp_path, content)
+>       assert not result.ok and not result.complete and not result.books
+E       AssertionError: assert (not True)
+E        +  where True = CsvResult(books=(BookData(title='Книга', author='Автор', year=2000, genre='Роман', status='read', rating=5, note=None),), bytes_read=103, record_count=1, complete=True, errors=(), total_errors=0, message='').ok
+
+tests\test_csv_import.py:47: AssertionError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;title] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u7')
+header = b'title;author;year;genre;status;rating;title'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+        result = check_file(tmp_path, content)
+>       assert not result.ok and not result.complete and not result.books
+E       AssertionError: assert (not True)
+E        +  where True = CsvResult(books=(BookData(title='Заметка', author='Автор', year=2000, genre='Роман', status='read', rating=5, note=None),), bytes_read=103, record_count=1, complete=True, errors=(), total_errors=0, message='').ok
+
+tests\test_csv_import.py:47: AssertionError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;note;id] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u8')
+header = b'title;author;year;genre;status;rating;note;id'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+        result = check_file(tmp_path, content)
+>       assert not result.ok and not result.complete and not result.books
+E       AssertionError: assert (not True)
+E        +  where True = CsvResult(books=(BookData(title='Книга', author='Автор', year=2000, genre='Роман', status='read', rating=5, note='Заметка'),), bytes_read=105, record_count=1, complete=True, errors=(), total_errors=0, message='').ok
+
+tests\test_csv_import.py:47: AssertionError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u9')
+header = b'title;author;year;genre;status;rating'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+        result = check_file(tmp_path, content)
+>       assert not result.ok and not result.complete and not result.books
+E       AssertionError: assert (not True)
+E        +  where True = CsvResult(books=(BookData(title='Книга', author='Автор', year=2000, genre='Роман', status='read', rating=5, note=None),), bytes_read=97, record_count=1, complete=True, errors=(), total_errors=0, message='').ok
+
+tests\test_csv_import.py:47: AssertionError
+_ test_headers_are_exact_seven_unique_names_on_first_physical_line[title,author,year,genre,status,rating,note] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_headers_are_exact_seven_u10')
+header = b'title,author,year,genre,status,rating,note'
+
+    @pytest.mark.parametrize("header", [b"", codecs.BOM_UTF8, b"\n" + HEADER,
+        b" " + HEADER, HEADER + b" ", HEADER.replace(b"title", b"Title"),
+        HEADER.replace(b"note", b"extra"), HEADER.replace(b"note", b"title"),
+        HEADER + b";id", HEADER.replace(b";note", b""), HEADER.replace(b";", b",")])
+    def test_headers_are_exact_seven_unique_names_on_first_physical_line(tmp_path, header):
+        content = header if header in (b"", codecs.BOM_UTF8) else header + b"\n" + ROW
+>       result = check_file(tmp_path, content)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:38: in check_csv
+    books = [validate_book(dict(zip(header, record.fields))) for record in parsed]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw = {'title,author,year,genre,status,rating,note': 'Книга'}
+today = <built-in method today of type object at 0x00007FFDAD63D5B0>
+
+    def validate_book(raw: Mapping[str, str], today: Callable[[], date] = date.today) -> BookData:
+        """Проверить семь строковых полей формы/CSV и вернуть значения для хранения."""
+        errors = {}
+        values = {}
+        for field in LABELS:
+            try:
+                values[field] = normalize_text(raw.get(field, "unread" if field == "status" else ""), field)
+            except ValidationError as error:
+                errors.update(error.errors)
+        for field, label in [("title", "Название"), ("author", "Автор")]:
+            if field not in errors and not values[field]:
+                errors[field] = f"{label}: обязательное поле"
+        if "author" not in errors and any(not part.strip(WHITE_SPACE) for part in values["author"].split(";")):
+            errors["author"] = "Автор: пустые элементы списка запрещены"
+        for field, maximum in [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)]:
+            if field not in errors and len(values[field]) > maximum:
+                errors[field] = f"{LABELS[field]}: {len(values[field])} кодовых точек при максимуме {maximum}"
+        if "status" not in errors and values["status"] not in ("unread", "reading", "read"):
+            errors["status"] = "Статус: допустимы unread, reading, read"
+        for field, maximum in [("year", today().year), ("rating", 5)]:
+            if field not in errors:
+                try:
+                    values[field] = _parse_integer(values[field], field, maximum)
+                except ValidationError as error:
+                    errors.update(error.errors)
+        if errors:
+>           raise ValidationError(errors)
+E           mylibrary.validation.ValidationError: Название: обязательное поле; Автор: обязательное поле
+
+mylibrary\validation.py:101: ValidationError
+_________________ test_header_only_has_exact_no_books_message _________________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{cc6ae0db-8ac2-4217-ae7c-e77c468079b5}/Temp/pytest-of-linar/pytest-0/test_header_only_has_exact_no_0')
+
+    def test_header_only_has_exact_no_books_message(tmp_path):
+        result = check_file(tmp_path, HEADER)
+        assert result.complete and result.total_errors == result.hidden_errors == 0
+>       assert not result.books and not result.ok
+E       AssertionError: assert (not () and not True)
+E        +  where () = CsvResult(books=(), bytes_read=42, record_count=0, complete=True, errors=(), total_errors=0, message='').books
+E        +  and   True = CsvResult(books=(), bytes_read=42, record_count=0, complete=True, errors=(), total_errors=0, message='').ok
+
+tests\test_csv_import.py:63: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[\xef\xbb\xbf]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[\ntitle;author;year;genre;status;rating;note]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[ title;author;year;genre;status;rating;note]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;note ]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[Title;author;year;genre;status;rating;note]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;extra]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;title]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating;note;id]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[title;author;year;genre;status;rating]
+FAILED tests/test_csv_import.py::test_headers_are_exact_seven_unique_names_on_first_physical_line[title,author,year,genre,status,rating,note]
+FAILED tests/test_csv_import.py::test_header_only_has_exact_no_books_message
+12 failed, 1 passed, 7 deselected in 0.84s

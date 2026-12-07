@@ -1,0 +1,17 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_export.py -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______________ test_empty_export_has_bom_exact_header_and_crlf _______________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{071cc775-df7d-44bc-b5b1-453aded6a6f7}/Temp/pytest-of-linar/pytest-0/test_empty_export_has_bom_exac0')
+
+    def test_empty_export_has_bom_exact_header_and_crlf(tmp_path):
+>       from mylibrary.csv_export import export_csv
+E       ModuleNotFoundError: No module named 'mylibrary.csv_export'
+
+tests\test_csv_export.py:19: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_export.py::test_empty_export_has_bom_exact_header_and_crlf
+1 failed in 0.72s

@@ -1,0 +1,42 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_file_dialog.py -q
+Exit code: 1
+
+....F                                                                    [100%]
+================================== FAILURES ===================================
+_____ test_file_picker_cancel_open_and_default_save_extension[True-True] ______
+
+qapp = <PySide6.QtWidgets.QApplication(0x2658ea697d0) at 0x000002658F1FDD00>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{33d2ded5-8646-4885-8c4f-e2def72459a5}/Temp/pytest-of-linar/pytest-0/test_file_picker_cancel_open_a3')
+save = True, accept = True
+
+    @pytest.mark.parametrize('save,accept', [(False, False), (False, True), (True, False), (True, True)])
+    def test_file_picker_cancel_open_and_default_save_extension(qapp, tmp_path, save, accept):
+        from mylibrary.file_dialog import FileDialog
+        path = tmp_path / 'book.plbackup'
+        if not save:
+            path.write_text('{}', encoding='utf-8')
+        seen = []
+        def answer():
+            dialog = qapp.activeModalWidget()
+            seen.append(dialog.acceptMode())
+            if accept:
+                dialog.selectFile(str(tmp_path / 'new') if save else str(path))
+                dialog.accept()
+            else:
+                dialog.reject()
+        QTimer.singleShot(100, answer)
+        picker = FileDialog.getSaveFileName if save else FileDialog.getOpenFileName
+        chosen, selected_filter = picker(None, 'Копия', str(path), 'Резервные копии (*.plbackup)')
+>       assert chosen == (str(tmp_path / 'new.plbackup' if save else path).replace('\\', '/') if accept else '')
+E       AssertionError: assert 'C:/Users/lin...book.plbackup' == 'C:/Users/lin.../new.plbackup'
+E         
+E         Skipping 169 identical leading characters in diff, use -v to show
+E         - l_open_a3/new.plbackup
+E         ?           ^^^
+E         + l_open_a3/book.plbackup
+E         ?           ^^^^
+
+tests\test_file_dialog.py:34: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_file_dialog.py::test_file_picker_cancel_open_and_default_save_extension[True-True]
+1 failed, 4 passed in 1.85s

@@ -1,0 +1,24 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py::test_reset_clears_all_conditions_and_error_preserves_sort -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+__________ test_reset_clears_all_conditions_and_error_preserves_sort __________
+
+fixed_today = <function fixed_today.<locals>.<lambda> at 0x00000203ECDD1080>
+
+    def test_reset_clears_all_conditions_and_error_preserves_sort(fixed_today):
+        state = query.ViewState(today=fixed_today)
+        state.sort_field = "rating"
+        state.descending = True
+        state.set_filters(search="книга", genre="Роман", status="read", year_from="1900", year_to="2000")
+        assert state.set_filters(year_from="2001", year_to="2000") is not None
+>       state.reset()
+        ^^^^^^^^^^^
+E       AttributeError: 'ViewState' object has no attribute 'reset'
+
+tests\test_query.py:222: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_reset_clears_all_conditions_and_error_preserves_sort
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.73s

@@ -1,0 +1,8 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_unicode_boundary.py tests/test_main_window.py tests/test_book_dialog.py tests/test_table.py tests/test_query.py -q
+Exit code: 0
+
+........................................................................ [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+..........................................                               [100%]
+258 passed in 8.24s

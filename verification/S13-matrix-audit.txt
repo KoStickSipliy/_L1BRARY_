@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/audit_stage13_matrix.py
+Exit code: 0
+
+AST selectors verified: 166; missing: 0
+Requirement rows: {'ФТ': 53, 'НФТ': 9, 'ПР': 17, 'Р': 8}

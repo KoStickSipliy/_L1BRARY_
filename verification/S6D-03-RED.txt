@@ -1,0 +1,213 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_book_dialog.py -q
+Exit code: 1
+
+...FFFFFFFFF                                                             [100%]
+================================== FAILURES ===================================
+_ test_live_counters_use_shared_normalization_and_codepoints[title-  \u0415\u0308\u0436\U0001f600  -3 / 200] _
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB642EEA0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db66cc220) at 0x0000025DB7248D80>]
+field = 'title', value = '  Ёж😀  ', expected = '3 / 200'
+
+    @pytest.mark.parametrize("field,value,expected", [
+        ("title", "  Е\u0308ж😀  ", "3 / 200"),
+        ("author", "  Первый ;   Второй  ", "14 / 200"),
+        ("genre", "\u00a0Роман\u00a0", "5 / 100"),
+        ("note", " \r\nЕ\u0308ж😀\r\nвторая\rстрока \r", "17 / 2000"),
+    ])
+    def test_live_counters_use_shared_normalization_and_codepoints(store, dialogs, field, value, expected):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText(value)
+        else:
+            widget.setText(value)
+>       assert dialog.counters[field].text() == expected
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:88: AttributeError
+_ test_live_counters_use_shared_normalization_and_codepoints[author-  \u041f\u0435\u0440\u0432\u044b\u0439 ;   \u0412\u0442\u043e\u0440\u043e\u0439  -14 / 200] _
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB70B7100>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db66ccb30) at 0x0000025DB75FFB40>]
+field = 'author', value = '  Первый ;   Второй  ', expected = '14 / 200'
+
+    @pytest.mark.parametrize("field,value,expected", [
+        ("title", "  Е\u0308ж😀  ", "3 / 200"),
+        ("author", "  Первый ;   Второй  ", "14 / 200"),
+        ("genre", "\u00a0Роман\u00a0", "5 / 100"),
+        ("note", " \r\nЕ\u0308ж😀\r\nвторая\rстрока \r", "17 / 2000"),
+    ])
+    def test_live_counters_use_shared_normalization_and_codepoints(store, dialogs, field, value, expected):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText(value)
+        else:
+            widget.setText(value)
+>       assert dialog.counters[field].text() == expected
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:88: AttributeError
+_ test_live_counters_use_shared_normalization_and_codepoints[genre-\xa0\u0420\u043e\u043c\u0430\u043d\xa0-5 / 100] _
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB7638EF0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db6a4a8d0) at 0x0000025DB75FE900>]
+field = 'genre', value = '\xa0Роман\xa0', expected = '5 / 100'
+
+    @pytest.mark.parametrize("field,value,expected", [
+        ("title", "  Е\u0308ж😀  ", "3 / 200"),
+        ("author", "  Первый ;   Второй  ", "14 / 200"),
+        ("genre", "\u00a0Роман\u00a0", "5 / 100"),
+        ("note", " \r\nЕ\u0308ж😀\r\nвторая\rстрока \r", "17 / 2000"),
+    ])
+    def test_live_counters_use_shared_normalization_and_codepoints(store, dialogs, field, value, expected):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText(value)
+        else:
+            widget.setText(value)
+>       assert dialog.counters[field].text() == expected
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:88: AttributeError
+_ test_live_counters_use_shared_normalization_and_codepoints[note- \r\n\u0415\u0308\u0436\U0001f600\r\n\u0432\u0442\u043e\u0440\u0430\u044f\r\u0441\u0442\u0440\u043e\u043a\u0430 \r-17 / 2000] _
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB6FD7020>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db6a4ac70) at 0x0000025DB72A4780>]
+field = 'note', value = ' \r\nЁж😀\r\nвторая\rстрока \r', expected = '17 / 2000'
+
+    @pytest.mark.parametrize("field,value,expected", [
+        ("title", "  Е\u0308ж😀  ", "3 / 200"),
+        ("author", "  Первый ;   Второй  ", "14 / 200"),
+        ("genre", "\u00a0Роман\u00a0", "5 / 100"),
+        ("note", " \r\nЕ\u0308ж😀\r\nвторая\rстрока \r", "17 / 2000"),
+    ])
+    def test_live_counters_use_shared_normalization_and_codepoints(store, dialogs, field, value, expected):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText(value)
+        else:
+            widget.setText(value)
+>       assert dialog.counters[field].text() == expected
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:88: AttributeError
+____ test_text_widgets_do_not_truncate_over_limit_values[title-40000-200] _____
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB6FD58C0>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db6a4b010) at 0x0000025DB7655200>]
+field = 'title', length = 40000, limit = 200
+
+    @pytest.mark.parametrize("field,length,limit", [("title", 40000, 200), ("author", 201, 200),
+                                                    ("genre", 101, 100), ("note", 2001, 2000)])
+    def test_text_widgets_do_not_truncate_over_limit_values(store, dialogs, field, length, limit):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText("Я" * length)
+        else:
+            widget.setText("Я" * length)
+>       assert dialog.raw_data()[field] == "Я" * length
+E       AssertionError: assert 'ЯЯЯЯЯЯЯЯЯЯЯЯ...ЯЯЯЯЯЯЯЯЯЯЯЯЯ' == 'ЯЯЯЯЯЯЯЯЯЯЯЯ...ЯЯЯЯЯЯЯЯЯЯЯЯЯ'
+E         
+E         Skipping 32756 identical leading characters in diff, use -v to show
+E         - ЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_book_dialog.py:101: AssertionError
+_____ test_text_widgets_do_not_truncate_over_limit_values[author-201-200] _____
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB723DA50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db6a49c20) at 0x0000025DB7656F40>]
+field = 'author', length = 201, limit = 200
+
+    @pytest.mark.parametrize("field,length,limit", [("title", 40000, 200), ("author", 201, 200),
+                                                    ("genre", 101, 100), ("note", 2001, 2000)])
+    def test_text_widgets_do_not_truncate_over_limit_values(store, dialogs, field, length, limit):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText("Я" * length)
+        else:
+            widget.setText("Я" * length)
+        assert dialog.raw_data()[field] == "Я" * length
+>       assert dialog.counters[field].text() == f"{length} / {limit}"
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:102: AttributeError
+_____ test_text_widgets_do_not_truncate_over_limit_values[genre-101-100] ______
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB723DD50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db6c01b80) at 0x0000025DB75FEA00>]
+field = 'genre', length = 101, limit = 100
+
+    @pytest.mark.parametrize("field,length,limit", [("title", 40000, 200), ("author", 201, 200),
+                                                    ("genre", 101, 100), ("note", 2001, 2000)])
+    def test_text_widgets_do_not_truncate_over_limit_values(store, dialogs, field, length, limit):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText("Я" * length)
+        else:
+            widget.setText("Я" * length)
+        assert dialog.raw_data()[field] == "Я" * length
+>       assert dialog.counters[field].text() == f"{length} / {limit}"
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:102: AttributeError
+_____ test_text_widgets_do_not_truncate_over_limit_values[note-2001-2000] _____
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB766A030>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db6c022c0) at 0x0000025DB768A280>]
+field = 'note', length = 2001, limit = 2000
+
+    @pytest.mark.parametrize("field,length,limit", [("title", 40000, 200), ("author", 201, 200),
+                                                    ("genre", 101, 100), ("note", 2001, 2000)])
+    def test_text_widgets_do_not_truncate_over_limit_values(store, dialogs, field, length, limit):
+        dialog = open_dialog(store, dialogs)
+        widget = dialog.fields[field]
+        if field == "note":
+            widget.setPlainText("Я" * length)
+        else:
+            widget.setText("Я" * length)
+        assert dialog.raw_data()[field] == "Я" * length
+>       assert dialog.counters[field].text() == f"{length} / {limit}"
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:102: AttributeError
+____ test_counter_reports_invalid_text_without_crashing_or_modifying_input ____
+
+store = <mylibrary.catalog.Catalog object at 0x0000025DB7669E50>
+dialogs = [<mylibrary.book_dialog.BookDialog(0x25db6c019b0) at 0x0000025DB7675D80>]
+
+    def test_counter_reports_invalid_text_without_crashing_or_modifying_input(store, dialogs):
+        dialog = open_dialog(store, dialogs)
+        dialog.fields["genre"].setText("Ро\x00ман")
+        assert dialog.raw_data()["genre"] == "Ро\x00ман"
+>       assert "U+0000" in dialog.counters["genre"].text()
+                           ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookDialog' object has no attribute 'counters'. Did you mean: 'painters'?
+
+tests\test_book_dialog.py:109: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_book_dialog.py::test_live_counters_use_shared_normalization_and_codepoints[title-  \u0415\u0308\u0436\U0001f600  -3 / 200]
+FAILED tests/test_book_dialog.py::test_live_counters_use_shared_normalization_and_codepoints[author-  \u041f\u0435\u0440\u0432\u044b\u0439 ;   \u0412\u0442\u043e\u0440\u043e\u0439  -14 / 200]
+FAILED tests/test_book_dialog.py::test_live_counters_use_shared_normalization_and_codepoints[genre-\xa0\u0420\u043e\u043c\u0430\u043d\xa0-5 / 100]
+FAILED tests/test_book_dialog.py::test_live_counters_use_shared_normalization_and_codepoints[note- \r\n\u0415\u0308\u0436\U0001f600\r\n\u0432\u0442\u043e\u0440\u0430\u044f\r\u0441\u0442\u0440\u043e\u043a\u0430 \r-17 / 2000]
+FAILED tests/test_book_dialog.py::test_text_widgets_do_not_truncate_over_limit_values[title-40000-200]
+FAILED tests/test_book_dialog.py::test_text_widgets_do_not_truncate_over_limit_values[author-201-200]
+FAILED tests/test_book_dialog.py::test_text_widgets_do_not_truncate_over_limit_values[genre-101-100]
+FAILED tests/test_book_dialog.py::test_text_widgets_do_not_truncate_over_limit_values[note-2001-2000]
+FAILED tests/test_book_dialog.py::test_counter_reports_invalid_text_without_crashing_or_modifying_input
+9 failed, 3 passed in 1.48s

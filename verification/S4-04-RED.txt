@@ -1,0 +1,22 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py::test_invalid_year_keeps_all_last_valid_conditions tests/test_query.py::test_inverted_range_keeps_previous_then_recovers tests/test_query.py::test_year_validation_uses_current_date_each_time tests/test_query.py::test_long_leading_zero_year_is_accepted -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+_______ test_invalid_year_keeps_all_last_valid_conditions[0-year_from] ________
+
+field = 'year_from', invalid = '0'
+fixed_today = <function fixed_today.<locals>.<lambda> at 0x0000023B631A1120>
+
+    @pytest.mark.parametrize("field", ["year_from", "year_to"])
+    @pytest.mark.parametrize("invalid", ["0", "2027", "+1", "-1", "1.5", "1 0", "٢٠٢٠", "１２", "\x1c2000", "9" * 5000])
+    def test_invalid_year_keeps_all_last_valid_conditions(field, invalid, fixed_today):
+>       state = query.ViewState(today=fixed_today)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ViewState.__init__() got an unexpected keyword argument 'today'
+
+tests\test_query.py:85: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_invalid_year_keeps_all_last_valid_conditions[0-year_from]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.56s

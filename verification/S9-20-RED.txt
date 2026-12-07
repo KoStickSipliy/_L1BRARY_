@@ -1,0 +1,22 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_dialog_has_space_for_title_and_messages -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+________________ test_dialog_has_space_for_title_and_messages _________________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1db7b3bc710) at 0x000001DB7BEBC180>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{faeb2520-b614-4309-a5b6-5c21dff51a84}/Temp/pytest-of-linar/pytest-0/test_dialog_has_space_for_titl0')
+
+    def test_dialog_has_space_for_title_and_messages(qapp, tmp_path):
+        dialog = ImportDialog(tmp_path / "db", tmp_path / "file.csv")
+        dialog.show()
+>       assert dialog.width() >= 320
+E       assert 200 >= 320
+E        +  where 200 = <built-in method width of ImportDialog object at 0x000001DB7BEBB400>()
+E        +    where <built-in method width of ImportDialog object at 0x000001DB7BEBB400> = <mylibrary.import_dialog.ImportDialog(0x1db7887e490) at 0x000001DB7BEBB400>.width
+
+tests\test_import_dialog.py:40: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_dialog_has_space_for_title_and_messages
+1 failed in 0.94s

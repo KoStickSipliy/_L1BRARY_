@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k shared_unicode or actual_form or physical_error or literal_bom or result_reuses or never_changes -q
+Exit code: 0
+
+.........                                                                [100%]
+9 passed, 47 deselected in 1.40s

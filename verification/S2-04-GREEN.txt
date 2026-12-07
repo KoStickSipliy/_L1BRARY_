@@ -1,0 +1,4 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -q
+EXIT CODE: 0
+........................................                                 [100%]
+40 passed in 0.75s

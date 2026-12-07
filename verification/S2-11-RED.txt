@@ -1,0 +1,23 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+........................................................................ [ 64%]
+..............................F
+================================== FAILURES ===================================
+_____________ test_codepoint_length_boundary_and_error[title-200] _____________
+
+field = 'title', limit = 200
+
+    @pytest.mark.parametrize("field,limit", [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)])
+    def test_codepoint_length_boundary_and_error(field, limit):
+        raw = {"title": "Книга", "author": "Автор", field: "😀" * limit}
+        assert getattr(validate_book(raw), field) == raw[field]
+        raw[field] += "😀"
+>       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_validation.py:153: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_codepoint_length_boundary_and_error[title-200]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 102 passed in 2.65s

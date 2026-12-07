@@ -1,0 +1,5 @@
+ФТ: 53/53
+НФТ: 9/9
+ПР: 17/17
+Р: 8/8
+Local links checked: 829; missing: 0

@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_closing_progress_requests_cancellation_and_waits_for_worker -q
+Exit code: 0
+
+.                                                                        [100%]
+1 passed in 0.60s

@@ -1,0 +1,17 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py --cov=mylibrary.note_edit --cov-branch --cov-report=term-missing --cov-report=json:verification/S6U-coverage.json --cov-fail-under=100 -q
+Exit code: 1
+
+...........................................
+ERROR: Coverage failure: total of 96 is less than fail-under=100
+                                                                         [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.11-final-0 _______________
+
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------
+mylibrary\note_edit.py      77      2     18      2    96%   21, 36->40, 44
+--------------------------------------------------------------------
+TOTAL                       77      2     18      2    96%
+Coverage JSON written to file verification/S6U-coverage.json
+FAIL Required test coverage of 100% not reached. Total coverage: 95.79%
+43 passed in 1.37s

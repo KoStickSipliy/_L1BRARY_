@@ -1,0 +1,132 @@
+......................................FFFFFFF                            [100%]
+================================== FAILURES ===================================
+____ test_add_many_is_atomic_with_independent_metadata_and_optional_nulls _____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{5b86c9da-a364-4d23-bcd8-1a96b5780231}/Temp/pytest-of-linar/pytest-0/test_add_many_is_atomic_with_i0')
+
+    def test_add_many_is_atomic_with_independent_metadata_and_optional_nulls(tmp_path):
+        store = catalog.Catalog(tmp_path / "db")
+>       originals = store.add_many([RAW, {**RAW, "title": "Вторая"}])
+                    ^^^^^^^^^^^^^^
+E       AttributeError: 'Catalog' object has no attribute 'add_many'
+
+tests\test_catalog_transactions.py:131: AttributeError
+_______ test_mid_batch_write_error_rolls_back_whole_operation[add_many] _______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{5b86c9da-a364-4d23-bcd8-1a96b5780231}/Temp/pytest-of-linar/pytest-0/test_mid_batch_write_error_rol0')
+operation = 'add_many'
+
+    @pytest.mark.parametrize("operation", ["add_many", "replace_all"])
+    def test_mid_batch_write_error_rolls_back_whole_operation(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        store._connection.execute("""CREATE TRIGGER reject_bad BEFORE INSERT ON books
+            WHEN new.title='Ошибка' BEGIN SELECT RAISE(ABORT, 'write denied'); END""")
+        raw = [RAW, {**RAW, "title": "Ошибка"}]
+        books = [replace(original, id="aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+                 replace(original, id="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", title="Ошибка")]
+        with pytest.raises(catalog.CatalogError, match="write denied"):
+>           getattr(store, operation)(raw if operation == "add_many" else books)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Catalog' object has no attribute 'add_many'
+
+tests\test_catalog_transactions.py:151: AttributeError
+_____ test_mid_batch_write_error_rolls_back_whole_operation[replace_all] ______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{5b86c9da-a364-4d23-bcd8-1a96b5780231}/Temp/pytest-of-linar/pytest-0/test_mid_batch_write_error_rol1')
+operation = 'replace_all'
+
+    @pytest.mark.parametrize("operation", ["add_many", "replace_all"])
+    def test_mid_batch_write_error_rolls_back_whole_operation(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        store._connection.execute("""CREATE TRIGGER reject_bad BEFORE INSERT ON books
+            WHEN new.title='Ошибка' BEGIN SELECT RAISE(ABORT, 'write denied'); END""")
+        raw = [RAW, {**RAW, "title": "Ошибка"}]
+        books = [replace(original, id="aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+                 replace(original, id="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", title="Ошибка")]
+        with pytest.raises(catalog.CatalogError, match="write denied"):
+>           getattr(store, operation)(raw if operation == "add_many" else books)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Catalog' object has no attribute 'replace_all'
+
+tests\test_catalog_transactions.py:151: AttributeError
+________ test_replace_all_preserves_ids_dates_and_all_values_or_clears ________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{5b86c9da-a364-4d23-bcd8-1a96b5780231}/Temp/pytest-of-linar/pytest-0/test_replace_all_preserves_ids0')
+
+    def test_replace_all_preserves_ids_dates_and_all_values_or_clears(tmp_path):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        book = replace(original, title="Замена", id="ABCDEFAB-1234-4234-8234-123456789ABC",
+                       added_at=original.added_at - timedelta(seconds=13))
+>       store.replace_all([book])
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Catalog' object has no attribute 'replace_all'
+
+tests\test_catalog_transactions.py:162: AttributeError
+____________ test_batch_commit_failure_keeps_old_catalog[add_many] ____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{5b86c9da-a364-4d23-bcd8-1a96b5780231}/Temp/pytest-of-linar/pytest-0/test_batch_commit_failure_keep0')
+operation = 'add_many'
+
+    @pytest.mark.parametrize("operation", ["add_many", "replace_all"])
+    def test_batch_commit_failure_keeps_old_catalog(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        store._connection.execute("PRAGMA busy_timeout=0")
+        reader = sqlite3.connect(store.path, isolation_level=None)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        with pytest.raises(catalog.CatalogError, match="locked"):
+            if operation == "add_many":
+>               store.add_many([RAW, RAW])
+                ^^^^^^^^^^^^^^
+E               AttributeError: 'Catalog' object has no attribute 'add_many'
+
+tests\test_catalog_transactions.py:182: AttributeError
+__________ test_batch_commit_failure_keeps_old_catalog[replace_all] ___________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{5b86c9da-a364-4d23-bcd8-1a96b5780231}/Temp/pytest-of-linar/pytest-0/test_batch_commit_failure_keep1')
+operation = 'replace_all'
+
+    @pytest.mark.parametrize("operation", ["add_many", "replace_all"])
+    def test_batch_commit_failure_keeps_old_catalog(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        store._connection.execute("PRAGMA busy_timeout=0")
+        reader = sqlite3.connect(store.path, isolation_level=None)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        with pytest.raises(catalog.CatalogError, match="locked"):
+            if operation == "add_many":
+                store.add_many([RAW, RAW])
+            else:
+>               store.replace_all([])
+                ^^^^^^^^^^^^^^^^^
+E               AttributeError: 'Catalog' object has no attribute 'replace_all'
+
+tests\test_catalog_transactions.py:184: AttributeError
+________ test_replace_all_rejects_duplicate_uuid_value_including_case _________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{5b86c9da-a364-4d23-bcd8-1a96b5780231}/Temp/pytest-of-linar/pytest-0/test_replace_all_rejects_dupli0')
+
+    def test_replace_all_rejects_duplicate_uuid_value_including_case(tmp_path):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        book = replace(original, id="ABCDEFAB-1234-4234-8234-123456789ABC")
+        with pytest.raises(ValueError, match="UUID"):
+>           store.replace_all([book, replace(book, id=book.id.lower())])
+            ^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Catalog' object has no attribute 'replace_all'
+
+tests\test_catalog_transactions.py:196: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_catalog_transactions.py::test_add_many_is_atomic_with_independent_metadata_and_optional_nulls
+FAILED tests/test_catalog_transactions.py::test_mid_batch_write_error_rolls_back_whole_operation[add_many]
+FAILED tests/test_catalog_transactions.py::test_mid_batch_write_error_rolls_back_whole_operation[replace_all]
+FAILED tests/test_catalog_transactions.py::test_replace_all_preserves_ids_dates_and_all_values_or_clears
+FAILED tests/test_catalog_transactions.py::test_batch_commit_failure_keeps_old_catalog[add_many]
+FAILED tests/test_catalog_transactions.py::test_batch_commit_failure_keeps_old_catalog[replace_all]
+FAILED tests/test_catalog_transactions.py::test_replace_all_rejects_duplicate_uuid_value_including_case
+7 failed, 38 passed in 1.93s

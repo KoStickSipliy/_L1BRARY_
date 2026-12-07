@@ -1,0 +1,47 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_app.py::test_python_module_entry_preserves_exit_status -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______________ test_python_module_entry_preserves_exit_status ________________
+
+mod_name = 'mylibrary', error = <class 'ImportError'>
+
+>   ???
+
+<frozen runpy>:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+mod_name = 'mylibrary.__main__', error = <class 'ImportError'>
+
+>   ???
+E   ImportError: No module named mylibrary.__main__
+
+<frozen runpy>:142: ImportError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D97C51E8B0>
+
+    def test_python_module_entry_preserves_exit_status(monkeypatch):
+        import runpy
+        from mylibrary import app
+        monkeypatch.setattr(app, 'main', lambda: 7)
+        with pytest.raises(SystemExit) as raised:
+>           runpy.run_module('mylibrary', run_name='__main__')
+
+tests\test_app.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen runpy>:222: in run_module
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+mod_name = 'mylibrary', error = <class 'ImportError'>
+
+>   ???
+E   ImportError: No module named mylibrary.__main__; 'mylibrary' is a package and cannot be directly executed
+
+<frozen runpy>:152: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_app.py::test_python_module_entry_preserves_exit_status - Im...
+1 failed in 0.80s

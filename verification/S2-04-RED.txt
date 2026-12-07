@@ -1,0 +1,22 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_validation.py -xq
+EXIT CODE: 1
+.........F
+================================== FAILURES ===================================
+__________ test_invalid_unicode_is_not_replaced[x\x00-U+0000-title] ___________
+
+field = 'title', value = 'x\x00', reason = 'U+0000'
+
+    @pytest.mark.parametrize("field", FIELDS)
+    @pytest.mark.parametrize("value,reason", [("x\x00", "U+0000"), ("\ud800", "Unicode"),
+                                             ("\udfff", "Unicode"), ("\ud83d\ude00", "Unicode")])
+    def test_invalid_unicode_is_not_replaced(field, value, reason):
+        raw = {"title": "Книга", "author": "Автор", field: value}
+>       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests\test_validation.py:54: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_validation.py::test_invalid_unicode_is_not_replaced[x\x00-U+0000-title]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 9 passed in 0.75s

@@ -1,0 +1,4 @@
+valid_books.csv: ok=True, books=2, bytes=351
+invalid_author_newline.csv: Строка 2, поле author: внутренние переносы строк запрещены
+Всего ошибок: 1
+Скрыто ошибок: 0

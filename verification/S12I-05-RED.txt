@@ -1,0 +1,44 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_real_secondary_exits_after_ack_and_normal_close_allows_restart _____
+
+workers = <function workers.<locals>.start at 0x00000227948E3380>
+
+    def test_real_secondary_exits_after_ack_and_normal_close_allows_restart(workers):
+        first = workers()
+        wait_for(lambda: (first.folder / "ready").exists())
+        second = workers()
+        assert second.process.wait(timeout=10) == 0
+        assert second.output.read_text(encoding="utf-8").strip() == "SECONDARY"
+>       assert (first.folder / "activated").read_text().splitlines() == ["yes"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_single_instance.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.python\cpython-3.13.11-windows-x86_64-none\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.python\cpython-3.13.11-windows-x86_64-none\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-9/test_real_secondary_exits_afte0/worker0/activated')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\linar\\AppData\\Local\\Temp\\pytest-of-linar\\pytest-9\\test_real_secondary_exits_afte0\\worker0\\activated'
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\pathlib\_local.py:537: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_real_secondary_exits_after_ack_and_normal_close_allows_restart
+1 failed in 1.63s

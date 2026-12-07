@@ -1,0 +1,22 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py::test_genres_use_whole_catalog_and_numeric_minimum_uuid -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+___________ test_genres_use_whole_catalog_and_numeric_minimum_uuid ____________
+
+    def test_genres_use_whole_catalog_and_numeric_minimum_uuid():
+        books = [book(1, id="B0000000-0000-0000-0000-000000000000", genre="Роман"),
+                 book(2, id="a0000000-0000-0000-0000-000000000000", genre="РОМАН"),
+                 book(3, genre="Все"), book(4, genre="Всё"), book(5),
+                 book(6, genre="Straße"), book(7, genre="STRASSE")]
+        before = books.copy()
+>       assert query.genres(books) == ["Все", "Всё", "РОМАН", "Straße"]
+               ^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.query' has no attribute 'genres'
+
+tests\test_query.py:131: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_genres_use_whole_catalog_and_numeric_minimum_uuid
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.57s

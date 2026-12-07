@@ -1,0 +1,21 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_commands_double_click_and_enter_emit_selected_uuid_once -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_commands_double_click_and_enter_emit_selected_uuid_once _________
+
+store = <mylibrary.catalog.Catalog object at 0x000002406E8756A0>
+opened = [<mylibrary.main_window.MainWindow(0x2406ba036e0) at 0x000002406ED38740>]
+
+    def test_commands_double_click_and_enter_emit_selected_uuid_once(store, opened):
+        seed_books(store)
+        window = open_window(store, opened)
+>       opening = QSignalSpy(window.book_open_requested)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MainWindow' object has no attribute 'book_open_requested'
+
+tests\test_main_window.py:275: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_commands_double_click_and_enter_emit_selected_uuid_once
+1 failed in 0.82s

@@ -1,0 +1,9 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/stage13_layout_profile.py
+Started: 2026-11-24T15:22:17.9382895+03:00
+
+{"precision": 1000, "repetition": 0, "seconds": 1.8610813999548554, "display_calls": 10364, "display_calls_per_column": {"2": 2052, "3": 2052, "4": 2052, "5": 2052, "6": 2052, "0": 52, "1": 52}, "data_seconds": 0.556138425716199, "rows": 2500}
+{"precision": 1000, "repetition": 1, "seconds": 1.8952547000953928, "display_calls": 10364, "display_calls_per_column": {"2": 2052, "3": 2052, "4": 2052, "5": 2052, "6": 2052, "0": 52, "1": 52}, "data_seconds": 0.5605101943947375, "rows": 2500}
+{"precision": 100, "repetition": 0, "seconds": 0.6152108000824228, "display_calls": 1364, "display_calls_per_column": {"2": 252, "3": 252, "4": 252, "5": 252, "6": 252, "0": 52, "1": 52}, "data_seconds": 0.07434800744522363, "rows": 2500}
+{"precision": 100, "repetition": 1, "seconds": 0.6379979000193998, "display_calls": 1364, "display_calls_per_column": {"2": 252, "3": 252, "4": 252, "5": 252, "6": 252, "0": 52, "1": 52}, "data_seconds": 0.077291285735555, "rows": 2500}
+
+Exit code: 0

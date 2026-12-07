@@ -1,0 +1,2 @@
+1000 display_added_at with systemTimeZone each call: 0.27541040000505745
+1000 display_added_at with one explicit zone: 0.012428299989551306

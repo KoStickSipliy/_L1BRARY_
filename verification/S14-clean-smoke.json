@@ -1,0 +1,111 @@
+{
+  "manifest": {
+    "mylibrary\\app.py": "d0698cbe83c1e468b64a598f79ddaa4d5bef89105ea7a702156e1471bd427dc5",
+    "mylibrary\\backup.py": "4986e6fca6db6454d8fb4443275c07461d7fb36789ca2a85f3f56258c6518723",
+    "mylibrary\\book_dialog.py": "b73f2c7490fd94de3ef7528b59ceb50bf4915d2a80c6386d8cf423f577b92451",
+    "mylibrary\\catalog.py": "1693d43a3c644d440591d19b4df567b9dfb274cc3b5be7d4ebfde4d09b89d0fc",
+    "mylibrary\\csv_export.py": "03043323fb76d5bf4979a5e039e7dd20f7aeaa7e3307e5757489cefacaad713c",
+    "mylibrary\\csv_import.py": "f11a70f3aef91bf64250b6a73c5c89787083019b46751137d94382c61241b373",
+    "mylibrary\\csv_syntax.py": "e1f4e0b480692858ba2ac39d5fffb2e91cfc841109898f54632df77bc83a3cba",
+    "mylibrary\\file_dialog.py": "f9170d19ee5f1a1e9ffd9b06d36c2f3a4569e25771ed053664fea21bbdd56e4a",
+    "mylibrary\\import_control.py": "da57b20d7f4f171d37919b7840e9f47f504690b491b60441353593803f4f3b9b",
+    "mylibrary\\import_dialog.py": "1849566838862edb1b41392c08d3927782e57b0d2a1b81ef19d4ded77106abd6",
+    "mylibrary\\import_worker.py": "2ed2f81838b600f8376a4f0127e458ad7a71b3f9796da7ed8a08f52cd1d8555c",
+    "mylibrary\\main_window.py": "e3a2bfc8d3367cbd7030e9428359f166faae653d27cb7844043f2fe65ce9669b",
+    "mylibrary\\metadata.py": "87ed12661e97883a13f4694dda42634778fa971da6bf90c199841f5906a58246",
+    "mylibrary\\note_edit.py": "d483075f29aff39192db94b1cf5ee9883bc9a1c36656667a72196345d138d9ec",
+    "mylibrary\\qt_text.py": "7c9e9f521dc06f837a06a35008ab0f567088d5d6a7e5a82294fe9807ea373388",
+    "mylibrary\\query.py": "299cdd5886611ffea5a3ddcffa042d19a98f5786cfbb9ca6b6bfa8a19af53fab",
+    "mylibrary\\single_instance.py": "b11da12a104cc0288708ff820369cec441a821464cd2e53d327e2ff91694eeb3",
+    "mylibrary\\table.py": "d71509eb4e4a24f4a5d39f9300e744cea67359367b461d9d29037c9efd43ed5a",
+    "mylibrary\\validation.py": "67d64a1cb0147ed4e53688250a872349282569b9b72caec8c27203bafc37459c",
+    "mylibrary\\windows_identity.py": "ffc343cb4344f33a84c3f65393fad0aecf446d515e8621c364cf8fe51d7e04eb",
+    "mylibrary\\__init__.py": "6e5db59501613daccc5e140bede5bb7cf564badc962f2771ec11bc34c7771c6b",
+    "mylibrary\\__main__.py": "a67c172046323b0efcafe92cb83abc266d5dd4bc931d9312cde1b7bed50643db",
+    "run.bat": "148ebfaa7011e44bd2c04f44b64c8cb02ce32e1dd8666c8fcdb1dd65ff885b4f",
+    "requirements.txt": "28ee87dc7c8e06576bed55e9bdc055f4189ccddaef07331fa834fd1bb5fbd11c"
+  },
+  "clean": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY",
+  "phases": [
+    {
+      "name": "create",
+      "exit_code": 0,
+      "state": {
+        "ready": true,
+        "activated": false,
+        "database": "C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-3u5kj9xt\\local-app-data\\PersonalLibrary\\library.sqlite3",
+        "rows": 1,
+        "platform": "windows",
+        "hwnd": 264152,
+        "mode": "create",
+        "pid": 13724,
+        "module": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY\\mylibrary\\__init__.py"
+      }
+    },
+    {
+      "name": "reopen",
+      "exit_code": 0,
+      "state": {
+        "ready": true,
+        "activated": false,
+        "database": "C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-3u5kj9xt\\local-app-data\\PersonalLibrary\\library.sqlite3",
+        "rows": 1,
+        "platform": "windows",
+        "hwnd": 329634,
+        "mode": "reopen",
+        "pid": 6556,
+        "module": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY\\mylibrary\\__init__.py"
+      }
+    },
+    {
+      "name": "second-instance",
+      "exit_code": 0,
+      "same_owner_pid": 7328,
+      "activation": {
+        "ready": true,
+        "activated": true,
+        "mode": "wait",
+        "pid": 7328,
+        "module": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY\\mylibrary\\__init__.py"
+      }
+    },
+    {
+      "name": "offline",
+      "exit_code": 0,
+      "state": {
+        "ready": true,
+        "activated": false,
+        "database": "C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-3u5kj9xt\\local-app-data\\PersonalLibrary\\library.sqlite3",
+        "rows": 1,
+        "platform": "windows",
+        "hwnd": 460500,
+        "mode": "offline",
+        "pid": 18484,
+        "module": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY\\mylibrary\\__init__.py"
+      }
+    },
+    {
+      "name": "shell-open",
+      "ready": {
+        "ready": true,
+        "activated": false,
+        "database": "C:\\Users\\linar\\AppData\\Local\\Temp\\mylibrary-stage14-3u5kj9xt\\local-app-data\\PersonalLibrary\\library.sqlite3",
+        "rows": 1,
+        "platform": "windows",
+        "hwnd": 2492024,
+        "mode": "ui",
+        "pid": 12396,
+        "module": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY\\mylibrary\\__init__.py"
+      },
+      "closed": {
+        "ready": true,
+        "closed": true,
+        "mode": "ui",
+        "pid": 12396,
+        "module": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY\\mylibrary\\__init__.py"
+      }
+    }
+  ],
+  "temporary_user_data_removed": true,
+  "ok": true
+}

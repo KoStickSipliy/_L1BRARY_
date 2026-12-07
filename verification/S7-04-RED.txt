@@ -1,0 +1,64 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_window_changes.py -k deleting_first -q
+Exit code: 1
+
+FFF.                                                                     [100%]
+================================== FAILURES ===================================
+__ test_deleting_first_middle_last_only_selects_replacement_position[3-0-0] ___
+
+window = <mylibrary.main_window.MainWindow(0x29b35e5b950) at 0x0000029B38C2DC40>
+qapp = <PySide6.QtWidgets.QApplication(0x29b3819d1c0) at 0x0000029B38BEAC00>
+count = 3, removed = 0, next_index = 0
+
+    @pytest.mark.parametrize("count,removed,next_index", [(3, 0, 0), (3, 1, 1), (3, 2, 1), (1, 0, None)])
+    def test_deleting_first_middle_last_only_selects_replacement_position(window, qapp, count, removed, next_index):
+        books = seed(window, count)
+        window.table.setCurrentIndex(window.model.index(removed, 0))
+        answer_delete(qapp, "Удалить", [])
+        window.delete_button.click()
+        remaining = [book for book in books if book.id != books[removed].id]
+>       assert window.selected_id == (None if next_index is None else remaining[next_index].id)
+E       AssertionError: assert None == 'b8202754-0e98-4498-abff-eff2a75a607c'
+E        +  where None = <mylibrary.main_window.MainWindow(0x29b35e5b950) at 0x0000029B38C2DC40>.selected_id
+
+tests\test_window_changes.py:128: AssertionError
+__ test_deleting_first_middle_last_only_selects_replacement_position[3-1-1] ___
+
+window = <mylibrary.main_window.MainWindow(0x29b3836dc60) at 0x0000029B39089700>
+qapp = <PySide6.QtWidgets.QApplication(0x29b3819d1c0) at 0x0000029B38BEAC00>
+count = 3, removed = 1, next_index = 1
+
+    @pytest.mark.parametrize("count,removed,next_index", [(3, 0, 0), (3, 1, 1), (3, 2, 1), (1, 0, None)])
+    def test_deleting_first_middle_last_only_selects_replacement_position(window, qapp, count, removed, next_index):
+        books = seed(window, count)
+        window.table.setCurrentIndex(window.model.index(removed, 0))
+        answer_delete(qapp, "Удалить", [])
+        window.delete_button.click()
+        remaining = [book for book in books if book.id != books[removed].id]
+>       assert window.selected_id == (None if next_index is None else remaining[next_index].id)
+E       AssertionError: assert None == '62a03bae-8918-4c86-b69c-38c357e48826'
+E        +  where None = <mylibrary.main_window.MainWindow(0x29b3836dc60) at 0x0000029B39089700>.selected_id
+
+tests\test_window_changes.py:128: AssertionError
+__ test_deleting_first_middle_last_only_selects_replacement_position[3-2-1] ___
+
+window = <mylibrary.main_window.MainWindow(0x29b384aab40) at 0x0000029B38C22600>
+qapp = <PySide6.QtWidgets.QApplication(0x29b3819d1c0) at 0x0000029B38BEAC00>
+count = 3, removed = 2, next_index = 1
+
+    @pytest.mark.parametrize("count,removed,next_index", [(3, 0, 0), (3, 1, 1), (3, 2, 1), (1, 0, None)])
+    def test_deleting_first_middle_last_only_selects_replacement_position(window, qapp, count, removed, next_index):
+        books = seed(window, count)
+        window.table.setCurrentIndex(window.model.index(removed, 0))
+        answer_delete(qapp, "Удалить", [])
+        window.delete_button.click()
+        remaining = [book for book in books if book.id != books[removed].id]
+>       assert window.selected_id == (None if next_index is None else remaining[next_index].id)
+E       AssertionError: assert None == '04ac60ba-66e7-4628-8ada-5c49b0557fca'
+E        +  where None = <mylibrary.main_window.MainWindow(0x29b384aab40) at 0x0000029B38C22600>.selected_id
+
+tests\test_window_changes.py:128: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_window_changes.py::test_deleting_first_middle_last_only_selects_replacement_position[3-0-0]
+FAILED tests/test_window_changes.py::test_deleting_first_middle_last_only_selects_replacement_position[3-1-1]
+FAILED tests/test_window_changes.py::test_deleting_first_middle_last_only_selects_replacement_position[3-2-1]
+3 failed, 1 passed, 13 deselected in 1.29s

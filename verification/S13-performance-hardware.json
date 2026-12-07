@@ -1,0 +1,27 @@
+{
+  "collected_at": "2026-11-24T15:06:53.2864050+03:00",
+  "processor": [
+    {
+      "Name": "AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx  ",
+      "NumberOfCores": 4,
+      "NumberOfLogicalProcessors": 8
+    }
+  ],
+  "computer": {
+    "TotalPhysicalMemory": 6374240256
+  },
+  "disks": [
+    {
+      "FriendlyName": "HFM256GDJTNI-82A0A",
+      "MediaType": "SSD",
+      "Size": 256060514304
+    }
+  ],
+  "windows": {
+    "Caption": "Майкрософт Windows 11 Pro",
+    "Version": "10.0.26300",
+    "BuildNumber": "26300"
+  },
+  "power_scheme": "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)",
+  "notes": "Existing desktop session; Codex app and normal background services present. No power/affinity/priority changes. Separate load snapshots accompany timed benchmark."
+}

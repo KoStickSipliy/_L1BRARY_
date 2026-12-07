@@ -1,0 +1,171 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k bad_fields or wrong_field or permitted_blank -q
+Exit code: 1
+
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_ test_all_bad_fields_are_reported_once_in_source_column_order_and_no_partial_import _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{7e9e0d92-c62a-48c5-b00a-0fedfa938baf}/Temp/pytest-of-linar/pytest-0/test_all_bad_fields_are_report0')
+
+    def test_all_bad_fields_are_reported_once_in_source_column_order_and_no_partial_import(tmp_path):
+        fields = ["rating", "note", "status", "genre", "year", "author", "title"]
+        raw = {"rating": "6", "note": "N" * 2001, "status": "Прочитана", "genre": "G" * 101,
+               "year": "+2000", "author": "", "title": "\x00" + "T" * 201}
+        bad = ";".join(raw[f] for f in fields)
+        good = dict(zip(HEADER.decode().split(";"), ROW.decode().split(";")))
+        content = ";".join(fields) + "\n" + bad + "\n" + ";".join(good[f] for f in fields)
+>       result = check_file(tmp_path, content.encode())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:42: in check_csv
+    books = [validate_book(dict(zip(header, record.fields))) for record in parsed]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw = {'rating': '6', 'note': 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN... 'genre': 'GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG', ...}
+today = <built-in method today of type object at 0x00007FFDACDAD5B0>
+
+    def validate_book(raw: Mapping[str, str], today: Callable[[], date] = date.today) -> BookData:
+        """Проверить семь строковых полей формы/CSV и вернуть значения для хранения."""
+        errors = {}
+        values = {}
+        for field in LABELS:
+            try:
+                values[field] = normalize_text(raw.get(field, "unread" if field == "status" else ""), field)
+            except ValidationError as error:
+                errors.update(error.errors)
+        for field, label in [("title", "Название"), ("author", "Автор")]:
+            if field not in errors and not values[field]:
+                errors[field] = f"{label}: обязательное поле"
+        if "author" not in errors and any(not part.strip(WHITE_SPACE) for part in values["author"].split(";")):
+            errors["author"] = "Автор: пустые элементы списка запрещены"
+        for field, maximum in [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)]:
+            if field not in errors and len(values[field]) > maximum:
+                errors[field] = f"{LABELS[field]}: {len(values[field])} кодовых точек при максимуме {maximum}"
+        if "status" not in errors and values["status"] not in ("unread", "reading", "read"):
+            errors["status"] = "Статус: допустимы unread, reading, read"
+        for field, maximum in [("year", today().year), ("rating", 5)]:
+            if field not in errors:
+                try:
+                    values[field] = _parse_integer(values[field], field, maximum)
+                except ValidationError as error:
+                    errors.update(error.errors)
+        if errors:
+>           raise ValidationError(errors)
+E           mylibrary.validation.ValidationError: Название: символ U+0000 запрещён; Автор: обязательное поле; Жанр: 101 кодовых точек при максимуме 100; Заметка: 2001 кодовых точек при максимуме 2000; Статус: допустимы unread, reading, read; Год издания: допустимы только ASCII-цифры 0–9; Оценка: допустимо целое число от 1 до 5
+
+mylibrary\validation.py:101: ValidationError
+__ test_wrong_field_count_is_one_structural_error_and_continues_next_records __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{7e9e0d92-c62a-48c5-b00a-0fedfa938baf}/Temp/pytest-of-linar/pytest-0/test_wrong_field_count_is_one_0')
+
+    def test_wrong_field_count_is_one_structural_error_and_continues_next_records(tmp_path):
+>       result = check_file(tmp_path, HEADER + b'\nA;B;;;;\nA;B;;;;;;\n""\n;;;;;;\n' + ROW)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:42: in check_csv
+    books = [validate_book(dict(zip(header, record.fields))) for record in parsed]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw = {'title': ''}
+today = <built-in method today of type object at 0x00007FFDACDAD5B0>
+
+    def validate_book(raw: Mapping[str, str], today: Callable[[], date] = date.today) -> BookData:
+        """Проверить семь строковых полей формы/CSV и вернуть значения для хранения."""
+        errors = {}
+        values = {}
+        for field in LABELS:
+            try:
+                values[field] = normalize_text(raw.get(field, "unread" if field == "status" else ""), field)
+            except ValidationError as error:
+                errors.update(error.errors)
+        for field, label in [("title", "Название"), ("author", "Автор")]:
+            if field not in errors and not values[field]:
+                errors[field] = f"{label}: обязательное поле"
+        if "author" not in errors and any(not part.strip(WHITE_SPACE) for part in values["author"].split(";")):
+            errors["author"] = "Автор: пустые элементы списка запрещены"
+        for field, maximum in [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)]:
+            if field not in errors and len(values[field]) > maximum:
+                errors[field] = f"{LABELS[field]}: {len(values[field])} кодовых точек при максимуме {maximum}"
+        if "status" not in errors and values["status"] not in ("unread", "reading", "read"):
+            errors["status"] = "Статус: допустимы unread, reading, read"
+        for field, maximum in [("year", today().year), ("rating", 5)]:
+            if field not in errors:
+                try:
+                    values[field] = _parse_integer(values[field], field, maximum)
+                except ValidationError as error:
+                    errors.update(error.errors)
+        if errors:
+>           raise ValidationError(errors)
+E           mylibrary.validation.ValidationError: Название: обязательное поле; Автор: обязательное поле
+
+mylibrary\validation.py:101: ValidationError
+______ test_only_permitted_blank_physical_lines_are_skipped_after_header ______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{7e9e0d92-c62a-48c5-b00a-0fedfa938baf}/Temp/pytest-of-linar/pytest-0/test_only_permitted_blank_phys0')
+
+    def test_only_permitted_blank_physical_lines_are_skipped_after_header(tmp_path):
+        from mylibrary.validation import WHITE_SPACE
+        blank = WHITE_SPACE.replace("\r", "").replace("\n", "")
+>       result = check_file(tmp_path, HEADER + b"\r\n\n" + blank.encode() + b"\n" + ROW + b"\n \t")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_csv_import.py:17: in check_file
+    return check_csv(path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+mylibrary\csv_import.py:42: in check_csv
+    books = [validate_book(dict(zip(header, record.fields))) for record in parsed]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw = {'title': ''}
+today = <built-in method today of type object at 0x00007FFDACDAD5B0>
+
+    def validate_book(raw: Mapping[str, str], today: Callable[[], date] = date.today) -> BookData:
+        """Проверить семь строковых полей формы/CSV и вернуть значения для хранения."""
+        errors = {}
+        values = {}
+        for field in LABELS:
+            try:
+                values[field] = normalize_text(raw.get(field, "unread" if field == "status" else ""), field)
+            except ValidationError as error:
+                errors.update(error.errors)
+        for field, label in [("title", "Название"), ("author", "Автор")]:
+            if field not in errors and not values[field]:
+                errors[field] = f"{label}: обязательное поле"
+        if "author" not in errors and any(not part.strip(WHITE_SPACE) for part in values["author"].split(";")):
+            errors["author"] = "Автор: пустые элементы списка запрещены"
+        for field, maximum in [("title", 200), ("author", 200), ("genre", 100), ("note", 2000)]:
+            if field not in errors and len(values[field]) > maximum:
+                errors[field] = f"{LABELS[field]}: {len(values[field])} кодовых точек при максимуме {maximum}"
+        if "status" not in errors and values["status"] not in ("unread", "reading", "read"):
+            errors["status"] = "Статус: допустимы unread, reading, read"
+        for field, maximum in [("year", today().year), ("rating", 5)]:
+            if field not in errors:
+                try:
+                    values[field] = _parse_integer(values[field], field, maximum)
+                except ValidationError as error:
+                    errors.update(error.errors)
+        if errors:
+>           raise ValidationError(errors)
+E           mylibrary.validation.ValidationError: Название: обязательное поле; Автор: обязательное поле
+
+mylibrary\validation.py:101: ValidationError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_all_bad_fields_are_reported_once_in_source_column_order_and_no_partial_import
+FAILED tests/test_csv_import.py::test_wrong_field_count_is_one_structural_error_and_continues_next_records
+FAILED tests/test_csv_import.py::test_only_permitted_blank_physical_lines_are_skipped_after_header
+3 failed, 20 deselected in 0.52s

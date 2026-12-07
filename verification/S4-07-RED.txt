@@ -1,0 +1,44 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py::test_numeric_and_time_sort_by_value -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+____________ test_numeric_and_time_sort_by_value[year-2-10-False] _____________
+
+field = 'year', lower = 2, upper = 10, descending = False
+
+    @pytest.mark.parametrize("descending", [False, True])
+    @pytest.mark.parametrize("field,lower,upper", [
+        ("year", 2, 10), ("rating", 2, 5),
+        ("added_at", datetime(2026, 1, 1, 0, 0, 1, tzinfo=timezone.utc),
+                     datetime(2026, 1, 1, 0, 0, 2, tzinfo=timezone.utc)),
+    ])
+    def test_numeric_and_time_sort_by_value(field, lower, upper, descending):
+        first, second = book(1, **{field: lower}), book(2, **{field: upper})
+        state = query.ViewState()
+        state.sort_field = field
+        state.descending = descending
+>       assert state.select([second, first]) == ([second, first] if descending else [first, second])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_query.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+mylibrary\query.py:78: in select
+    return sorted(selected, key=lambda item: collator.sortKey(getattr(item, self.sort_field)),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+item = Book(title='Книга', author='Автор', year=10, genre=None, status='unread', rating=None, note=None, id='00000000-0000-0000-0000-000000000002', added_at=datetime.datetime(2026, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))
+
+>   return sorted(selected, key=lambda item: collator.sortKey(getattr(item, self.sort_field)),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  reverse=self.descending)
+E   TypeError: 'PySide6.QtCore.QCollator.sortKey' called with wrong argument types:
+E     PySide6.QtCore.QCollator.sortKey(int)
+E   Supported signatures:
+E     PySide6.QtCore.QCollator.sortKey(string: str, /)
+
+mylibrary\query.py:78: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_numeric_and_time_sort_by_value[year-2-10-False]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.73s

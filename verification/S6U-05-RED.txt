@@ -1,0 +1,247 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_enter_and_shift_enter_after_marker_insert_distinct_normal_breaks tests/test_note_edit.py::test_literal_unicode_key_input_does_not_inherit_previous_marker tests/test_note_edit.py::test_input_method_commit_preserves_unicode_and_replacement -q
+Exit code: 1
+
+.FFF.FFFF..FFF                                                           [100%]
+================================== FAILURES ===================================
+_ test_enter_and_shift_enter_after_marker_insert_distinct_normal_breaks[True] _
+
+note = <mylibrary.note_edit.NoteEdit(0x221930bf570) at 0x0000022194073B80>
+shift = True
+
+    @pytest.mark.parametrize("shift", [False, True])
+    def test_enter_and_shift_enter_after_marker_insert_distinct_normal_breaks(note, shift):
+        note.setPlainText("A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        note.setTextCursor(cursor)
+        QTest.keyClick(note, Qt.Key_Return, Qt.ShiftModifier if shift else Qt.NoModifier)
+>       assert note.toPlainText() == "A\u2029" + ("\u2028" if shift else "\n") + "B"
+E       AssertionError: assert 'A\u2029\u2029B' == 'A\u2029\u2028B'
+E         
+E           A
+E         
+E         - 
+E         
+E         + 
+E         
+E           B
+
+tests\test_note_edit.py:113: AssertionError
+___ test_literal_unicode_key_input_does_not_inherit_previous_marker[\u2029] ___
+
+note = <mylibrary.note_edit.NoteEdit(0x221930bf770) at 0x0000022194073B40>
+text = '\u2029'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_literal_unicode_key_input_does_not_inherit_previous_marker(note, text):
+        note.setPlainText("A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        note.setTextCursor(cursor)
+        event = QKeyEvent(QEvent.KeyPress, 0, Qt.NoModifier, text)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "A\u2029" + text + "B"
+E       AssertionError: assert 'A\u2029\nB' == 'A\u2029\u2029B'
+E         
+E           A
+E         
+E         - 
+E         
+E         + 
+E           B
+
+tests\test_note_edit.py:128: AssertionError
+___ test_literal_unicode_key_input_does_not_inherit_previous_marker[\u2028] ___
+
+note = <mylibrary.note_edit.NoteEdit(0x221930bf370) at 0x0000022194147540>
+text = '\u2028'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_literal_unicode_key_input_does_not_inherit_previous_marker(note, text):
+        note.setPlainText("A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        note.setTextCursor(cursor)
+        event = QKeyEvent(QEvent.KeyPress, 0, Qt.NoModifier, text)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "A\u2029" + text + "B"
+E       AssertionError: assert 'A\u2029\u2029B' == 'A\u2029\u2028B'
+E         
+E           A
+E         
+E         - 
+E         
+E         + 
+E         
+E           B
+
+tests\test_note_edit.py:128: AssertionError
+___ test_literal_unicode_key_input_does_not_inherit_previous_marker[\ufeff] ___
+
+note = <mylibrary.note_edit.NoteEdit(0x221930bfd70) at 0x0000022194104140>
+text = '\ufeff'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_literal_unicode_key_input_does_not_inherit_previous_marker(note, text):
+        note.setPlainText("A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        note.setTextCursor(cursor)
+        event = QKeyEvent(QEvent.KeyPress, 0, Qt.NoModifier, text)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "A\u2029" + text + "B"
+E       AssertionError: assert 'A\u2029B' == 'A\u2029\ufeffB'
+E         
+E           A
+E         
+E         - ﻿B
+E         + B
+
+tests\test_note_edit.py:128: AssertionError
+___ test_literal_unicode_key_input_does_not_inherit_previous_marker[\ufdd0] ___
+
+note = <mylibrary.note_edit.NoteEdit(0x221930bed70) at 0x0000022194073A40>
+text = '\ufdd0'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_literal_unicode_key_input_does_not_inherit_previous_marker(note, text):
+        note.setPlainText("A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        note.setTextCursor(cursor)
+        event = QKeyEvent(QEvent.KeyPress, 0, Qt.NoModifier, text)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "A\u2029" + text + "B"
+E       AssertionError: assert 'A\u2029B' == 'A\u2029\ufdd0B'
+E         
+E           A
+E         
+E         - ﷐B
+E         + B
+
+tests\test_note_edit.py:128: AssertionError
+___ test_literal_unicode_key_input_does_not_inherit_previous_marker[\ufffe] ___
+
+note = <mylibrary.note_edit.NoteEdit(0x221930bf170) at 0x000002219410FA80>
+text = '\ufffe'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_literal_unicode_key_input_does_not_inherit_previous_marker(note, text):
+        note.setPlainText("A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        note.setTextCursor(cursor)
+        event = QKeyEvent(QEvent.KeyPress, 0, Qt.NoModifier, text)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "A\u2029" + text + "B"
+E       AssertionError: assert 'A\u2029B' == 'A\u2029\ufffeB'
+E         
+E           A
+E         
+E         - ￾B
+E         + B
+
+tests\test_note_edit.py:128: AssertionError
+_____ test_input_method_commit_preserves_unicode_and_replacement[\u2029] ______
+
+note = <mylibrary.note_edit.NoteEdit(0x22193439f00) at 0x0000022194145FC0>
+text = '\u2029'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_input_method_commit_preserves_unicode_and_replacement(note, text):
+        note.setPlainText("😀A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(5)
+        note.setTextCursor(cursor)
+        event = QInputMethodEvent()
+        event.setCommitString(text, -1, 1)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "😀A\u2029" + text
+E       AssertionError: assert '😀A\u2029\n' == '😀A\u2029\u2029'
+E         
+E           😀A
+E         
+E         - 
+E         
+E         +
+
+tests\test_note_edit.py:140: AssertionError
+_____ test_input_method_commit_preserves_unicode_and_replacement[\ufeff] ______
+
+note = <mylibrary.note_edit.NoteEdit(0x22193439d00) at 0x000002219415BE00>
+text = '\ufeff'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_input_method_commit_preserves_unicode_and_replacement(note, text):
+        note.setPlainText("😀A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(5)
+        note.setTextCursor(cursor)
+        event = QInputMethodEvent()
+        event.setCommitString(text, -1, 1)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "😀A\u2029" + text
+E       AssertionError: assert '😀A\u2029' == '😀A\u2029\ufeff'
+E         
+E           😀A
+E         
+E         - ﻿
+
+tests\test_note_edit.py:140: AssertionError
+_____ test_input_method_commit_preserves_unicode_and_replacement[\ufdd0] ______
+
+note = <mylibrary.note_edit.NoteEdit(0x2219343bf00) at 0x0000022194104AC0>
+text = '\ufdd0'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_input_method_commit_preserves_unicode_and_replacement(note, text):
+        note.setPlainText("😀A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(5)
+        note.setTextCursor(cursor)
+        event = QInputMethodEvent()
+        event.setCommitString(text, -1, 1)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "😀A\u2029" + text
+E       AssertionError: assert '😀A\u2029\n' == '😀A\u2029\ufdd0'
+E         
+E           😀A
+E         
+E         - ﷐
+E         +
+
+tests\test_note_edit.py:140: AssertionError
+_____ test_input_method_commit_preserves_unicode_and_replacement[\ufffe] ______
+
+note = <mylibrary.note_edit.NoteEdit(0x2219343b700) at 0x000002219412BC40>
+text = '\ufffe'
+
+    @pytest.mark.parametrize("text", ["\u2029", "\u2028", "\ufffd", "\ufeff", "\ufdd0", "\ufffe"])
+    def test_input_method_commit_preserves_unicode_and_replacement(note, text):
+        note.setPlainText("😀A\u2029B")
+        cursor = note.textCursor()
+        cursor.setPosition(5)
+        note.setTextCursor(cursor)
+        event = QInputMethodEvent()
+        event.setCommitString(text, -1, 1)
+        QCoreApplication.sendEvent(note, event)
+>       assert note.toPlainText() == "😀A\u2029" + text
+E       AssertionError: assert '😀A\u2029' == '😀A\u2029\ufffe'
+E         
+E           😀A
+E         
+E         - ￾
+
+tests\test_note_edit.py:140: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_enter_and_shift_enter_after_marker_insert_distinct_normal_breaks[True]
+FAILED tests/test_note_edit.py::test_literal_unicode_key_input_does_not_inherit_previous_marker[\u2029]
+FAILED tests/test_note_edit.py::test_literal_unicode_key_input_does_not_inherit_previous_marker[\u2028]
+FAILED tests/test_note_edit.py::test_literal_unicode_key_input_does_not_inherit_previous_marker[\ufeff]
+FAILED tests/test_note_edit.py::test_literal_unicode_key_input_does_not_inherit_previous_marker[\ufdd0]
+FAILED tests/test_note_edit.py::test_literal_unicode_key_input_does_not_inherit_previous_marker[\ufffe]
+FAILED tests/test_note_edit.py::test_input_method_commit_preserves_unicode_and_replacement[\u2029]
+FAILED tests/test_note_edit.py::test_input_method_commit_preserves_unicode_and_replacement[\ufeff]
+FAILED tests/test_note_edit.py::test_input_method_commit_preserves_unicode_and_replacement[\ufdd0]
+FAILED tests/test_note_edit.py::test_input_method_commit_preserves_unicode_and_replacement[\ufffe]
+10 failed, 4 passed in 1.01s

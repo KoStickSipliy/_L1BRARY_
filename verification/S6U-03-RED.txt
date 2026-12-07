@@ -1,0 +1,57 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_note_preserves_literal_bom_anywhere -q
+Exit code: 1
+
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+______________ test_note_preserves_literal_bom_anywhere[\ufeff] _______________
+
+note = <mylibrary.note_edit.NoteEdit(0x1a883d605d0) at 0x000001A8870678C0>
+value = '\ufeff'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "a\ufeffb", "\u200b\ufeff\u2028\u2029"])
+    def test_note_preserves_literal_bom_anywhere(note, value):
+        note.setPlainText(value)
+>       assert note.toPlainText() == value
+E       AssertionError: assert '' == '\ufeff'
+E         
+E         - ﻿
+
+tests\test_note_edit.py:64: AssertionError
+_____________ test_note_preserves_literal_bom_anywhere[a\ufeffb] ______________
+
+note = <mylibrary.note_edit.NoteEdit(0x1a88344f240) at 0x000001A88700F480>
+value = 'a\ufeffb'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "a\ufeffb", "\u200b\ufeff\u2028\u2029"])
+    def test_note_preserves_literal_bom_anywhere(note, value):
+        note.setPlainText(value)
+>       assert note.toPlainText() == value
+E       AssertionError: assert 'ab' == 'a\ufeffb'
+E         
+E         - a﻿b
+E         ?  -
+E         + ab
+
+tests\test_note_edit.py:64: AssertionError
+_____ test_note_preserves_literal_bom_anywhere[\u200b\ufeff\u2028\u2029] ______
+
+note = <mylibrary.note_edit.NoteEdit(0x1a88665c220) at 0x000001A88745C640>
+value = '\u200b\ufeff\u2028\u2029'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "a\ufeffb", "\u200b\ufeff\u2028\u2029"])
+    def test_note_preserves_literal_bom_anywhere(note, value):
+        note.setPlainText(value)
+>       assert note.toPlainText() == value
+E       AssertionError: assert '\u200b\u2028\u2029' == '\u200b\ufeff\u2028\u2029'
+E         
+E         - ​﻿
+E         
+E         ?  -
+E         + ​
+
+tests\test_note_edit.py:64: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_note_preserves_literal_bom_anywhere[\ufeff]
+FAILED tests/test_note_edit.py::test_note_preserves_literal_bom_anywhere[a\ufeffb]
+FAILED tests/test_note_edit.py::test_note_preserves_literal_bom_anywhere[\u200b\ufeff\u2028\u2029]
+3 failed in 0.88s

@@ -1,0 +1,9 @@
+Дата: 24.11.2026
+Команда из MYLIBRARY: .venv\Scripts\python.exe -X utf8 verification/audit_documents.py
+Код возврата: 0
+
+ФТ: 53/53
+НФТ: 9/9
+ПР: 17/17
+Р: 8/8
+Local links checked: 587; missing: 0

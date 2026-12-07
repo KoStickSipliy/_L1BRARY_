@@ -1,0 +1,21 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_windows_identity.py::test_token_read_failure_closes_handle_without_converting_sid -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+________ test_token_read_failure_closes_handle_without_converting_sid _________
+
+native = namespace(failure='information', closed=[4886718345], freed=[1562764213456], opened=[(18446744073709551615, 8)], infor...n object at 0x0000016BDC93B230>, ConvertSidToStringSidW=<test_windows_identity.Function object at 0x0000016BDC955250>))
+
+    def test_token_read_failure_closes_handle_without_converting_sid(native):
+        from mylibrary.windows_identity import IdentityError, current_user_sid
+    
+        native.failure = "information"
+>       with pytest.raises(IdentityError, match="пользователя Windows.*5"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE IdentityError
+
+tests\test_windows_identity.py:104: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_windows_identity.py::test_token_read_failure_closes_handle_without_converting_sid
+1 failed in 0.43s

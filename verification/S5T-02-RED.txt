@@ -1,0 +1,73 @@
+.FFFF                                                                    [100%]
+================================== FAILURES ===================================
+_ test_model_displays_user_values_russian_status_and_local_date[unread-\u041d\u0435 \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u0430] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x24d052d09a0) at 0x0000024D05C163C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024D04EA2EA0>
+status = 'unread', label = 'Не прочитана'
+
+    @pytest.mark.parametrize("status,label", [("unread", "Не прочитана"), ("reading", "Читаю"), ("read", "Прочитана")])
+    def test_model_displays_user_values_russian_status_and_local_date(qapp, monkeypatch, status, label):
+        monkeypatch.setattr(QTimeZone, "systemTimeZone", lambda: QTimeZone(3 * 3600))
+        record = book(title="Мастер и Маргарита", author="А; Б", year=1967, genre="Роман", status=status, rating=5)
+        model = table.BookTableModel([record])
+        assert table.STATUS_LABELS[status] == label
+>       assert [model.data(model.index(0, i)) for i in range(7)] == [
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Мастер и Маргарита", "А; Б", "1967", "Роман", label, "5", "07.10.2026 15:30"]
+E       NotImplementedError: pure virtual method 'QAbstractItemModel.data' not implemented.
+
+tests\test_table.py:43: NotImplementedError
+_ test_model_displays_user_values_russian_status_and_local_date[reading-\u0427\u0438\u0442\u0430\u044e] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x24d052d09a0) at 0x0000024D05C163C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024D05CA9490>
+status = 'reading', label = 'Читаю'
+
+    @pytest.mark.parametrize("status,label", [("unread", "Не прочитана"), ("reading", "Читаю"), ("read", "Прочитана")])
+    def test_model_displays_user_values_russian_status_and_local_date(qapp, monkeypatch, status, label):
+        monkeypatch.setattr(QTimeZone, "systemTimeZone", lambda: QTimeZone(3 * 3600))
+        record = book(title="Мастер и Маргарита", author="А; Б", year=1967, genre="Роман", status=status, rating=5)
+        model = table.BookTableModel([record])
+        assert table.STATUS_LABELS[status] == label
+>       assert [model.data(model.index(0, i)) for i in range(7)] == [
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Мастер и Маргарита", "А; Б", "1967", "Роман", label, "5", "07.10.2026 15:30"]
+E       NotImplementedError: pure virtual method 'QAbstractItemModel.data' not implemented.
+
+tests\test_table.py:43: NotImplementedError
+_ test_model_displays_user_values_russian_status_and_local_date[read-\u041f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u0430] _
+
+qapp = <PySide6.QtWidgets.QApplication(0x24d052d09a0) at 0x0000024D05C163C0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024D059C19D0>
+status = 'read', label = 'Прочитана'
+
+    @pytest.mark.parametrize("status,label", [("unread", "Не прочитана"), ("reading", "Читаю"), ("read", "Прочитана")])
+    def test_model_displays_user_values_russian_status_and_local_date(qapp, monkeypatch, status, label):
+        monkeypatch.setattr(QTimeZone, "systemTimeZone", lambda: QTimeZone(3 * 3600))
+        record = book(title="Мастер и Маргарита", author="А; Б", year=1967, genre="Роман", status=status, rating=5)
+        model = table.BookTableModel([record])
+        assert table.STATUS_LABELS[status] == label
+>       assert [model.data(model.index(0, i)) for i in range(7)] == [
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "Мастер и Маргарита", "А; Б", "1967", "Роман", label, "5", "07.10.2026 15:30"]
+E       NotImplementedError: pure virtual method 'QAbstractItemModel.data' not implemented.
+
+tests\test_table.py:43: NotImplementedError
+______________________ test_model_displays_nulls_as_dash ______________________
+
+qapp = <PySide6.QtWidgets.QApplication(0x24d052d09a0) at 0x0000024D05C163C0>
+
+    def test_model_displays_nulls_as_dash(qapp):
+        model = table.BookTableModel([book()])
+>       assert [model.data(model.index(0, column)) for column in (2, 3, 5)] == ["-", "-", "-"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       NotImplementedError: pure virtual method 'QAbstractItemModel.data' not implemented.
+
+tests\test_table.py:53: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_model_displays_user_values_russian_status_and_local_date[unread-\u041d\u0435 \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u0430]
+FAILED tests/test_table.py::test_model_displays_user_values_russian_status_and_local_date[reading-\u0427\u0438\u0442\u0430\u044e]
+FAILED tests/test_table.py::test_model_displays_user_values_russian_status_and_local_date[read-\u041f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u0430]
+FAILED tests/test_table.py::test_model_displays_nulls_as_dash - NotImplemente...
+4 failed, 1 passed in 0.77s

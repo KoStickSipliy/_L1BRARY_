@@ -1,0 +1,22 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_empty_catalog_and_empty_result_show_distinct_exact_messages -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_empty_catalog_and_empty_result_show_distinct_exact_messages _______
+
+store = <mylibrary.catalog.Catalog object at 0x0000020287CF16A0>
+opened = [<mylibrary.main_window.MainWindow(0x202855ba9d0) at 0x0000020287DC8340>]
+
+    def test_empty_catalog_and_empty_result_show_distinct_exact_messages(store, opened):
+        window = open_window(store, opened)
+        assert window.empty_label.isVisible()
+>       assert window.empty_label.text() == "В библиотеке пока нет книг"
+E       AssertionError: assert '' == 'В библиотеке пока нет книг'
+E         
+E         - В библиотеке пока нет книг
+
+tests\test_main_window.py:173: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_empty_catalog_and_empty_result_show_distinct_exact_messages
+1 failed in 0.72s

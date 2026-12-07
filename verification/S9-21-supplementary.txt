@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_slow_check_keeps_gui_responsive_and_updates_progress -q
+Exit code: 0
+
+.                                                                        [100%]
+1 passed in 2.17s

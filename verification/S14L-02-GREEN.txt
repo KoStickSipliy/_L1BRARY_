@@ -1,0 +1,40 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_launcher.py -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_________ test_bat_launches_own_venv_from_other_cwd_with_broken_path __________
+
+launcher_project = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{300f9532-6cb0-4c71-a22c-f79186e29a53}/Temp/pytest-of-linar/pytest-0/test_bat_launches_own_venv_fro0/Учебная библиотека с пробелами')
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{300f9532-6cb0-4c71-a22c-f79186e29a53}/Temp/pytest-of-linar/pytest-0/test_bat_launches_own_venv_fro0')
+
+    def test_bat_launches_own_venv_from_other_cwd_with_broken_path(launcher_project, tmp_path):
+        result = run_launcher(launcher_project, tmp_path)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: '�ружение' is not recognized as an internal or external command,
+E         operable program or batch file.
+E         'клавишу' is not recognized as an internal or external command,
+E         operable program or batch file.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args='"C:\\WINDOWS\\System32\\cmd.exe" /d /s /c ""C:\\Users\\linar\\AppData\\Local\\Packages\\OpenAI....am or batch file.\n'клавишу' is not recognized as an internal or external command,\noperable program or batch file.\n").returncode
+
+tests\test_launcher.py:60: AssertionError
+__________ test_bat_reports_missing_environment_in_russian_and_fails __________
+
+launcher_project = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{300f9532-6cb0-4c71-a22c-f79186e29a53}/Temp/pytest-of-linar/pytest-0/test_bat_reports_missing_envir0/Учебная библиотека с пробелами')
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{300f9532-6cb0-4c71-a22c-f79186e29a53}/Temp/pytest-of-linar/pytest-0/test_bat_reports_missing_envir0')
+
+    def test_bat_reports_missing_environment_in_russian_and_fails(launcher_project, tmp_path):
+        (launcher_project / ".venv" / "Scripts" / "python.exe").unlink()
+        result = run_launcher(launcher_project, tmp_path)
+        assert result.returncode != 0
+>       assert "Не найдено окружение .venv" in result.stdout
+E       assert 'Не найдено окружение .venv' in ''
+E        +  where '' = CompletedProcess(args='"C:\\WINDOWS\\System32\\cmd.exe" /d /s /c ""C:\\Users\\linar\\AppData\\Local\\Packages\\OpenAI....am or batch file.\n'клавишу' is not recognized as an internal or external command,\noperable program or batch file.\n").stdout
+
+tests\test_launcher.py:71: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_launcher.py::test_bat_launches_own_venv_from_other_cwd_with_broken_path
+FAILED tests/test_launcher.py::test_bat_reports_missing_environment_in_russian_and_fails
+2 failed in 1.71s

@@ -1,0 +1,73 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode tests/test_note_edit.py::test_copy_partial_selection_uses_qt_utf16_offsets tests/test_note_edit.py::test_paste_uses_plain_text_even_when_rich_text_is_available -q
+Exit code: 1
+
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_______ test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode ________
+
+note = <mylibrary.note_edit.NoteEdit(0x21d0206ffb0) at 0x0000021D04C09D00>
+qapp = <PySide6.QtWidgets.QApplication(0x21d041d0970) at 0x0000021D04BDED00>
+
+    def test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode(note, qapp):
+        initial = "😀A\u00a0B\u2028C\u2029D\nE\ufeff\ufdd0\ufdd1\ufffe"
+        qapp.clipboard().setText(initial)
+        note.paste()
+>       assert note.toPlainText() == initial
+E       AssertionError: assert '😀A\xa0B\u202...eff\n\n\ufffe' == '😀A\xa0B\u202...0\ufdd1\ufffe'
+E         
+E           😀A B
+E         
+E         - C
+E         
+E         + C
+E           D...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_note_edit.py:75: AssertionError
+______________ test_copy_partial_selection_uses_qt_utf16_offsets ______________
+
+note = <mylibrary.note_edit.NoteEdit(0x21d015d08e0) at 0x0000021D040120C0>
+qapp = <PySide6.QtWidgets.QApplication(0x21d041d0970) at 0x0000021D04BDED00>
+
+    def test_copy_partial_selection_uses_qt_utf16_offsets(note, qapp):
+        note.setPlainText("😀A\u2029B😀\nC")
+        cursor = note.textCursor()
+        cursor.setPosition(2)
+        cursor.setPosition(7, QTextCursor.KeepAnchor)
+        note.setTextCursor(cursor)
+        note.copy()
+>       assert qapp.clipboard().text() == "A\u2029B😀"
+E       AssertionError: assert 'A\nB😀' == 'A\u2029B😀'
+E         
+E         - A
+E         
+E         + A
+E           B😀
+
+tests\test_note_edit.py:95: AssertionError
+_________ test_paste_uses_plain_text_even_when_rich_text_is_available _________
+
+note = <mylibrary.note_edit.NoteEdit(0x21d04227ee0) at 0x0000021D05031CC0>
+
+    def test_paste_uses_plain_text_even_when_rich_text_is_available(note):
+        source = QMimeData()
+        source.setText("A\u2029B\u2028C")
+        source.setHtml("<b>Совсем другой HTML</b>")
+        note.insertFromMimeData(source)
+>       assert note.toPlainText() == "A\u2029B\u2028C"
+E       AssertionError: assert 'Совсем другой HTML' == 'A\u2029B\u2028C'
+E         
+E         + Совсем другой HTML
+E         - A
+E         
+E         - B
+E         
+E         - C
+
+tests\test_note_edit.py:103: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode
+FAILED tests/test_note_edit.py::test_copy_partial_selection_uses_qt_utf16_offsets
+FAILED tests/test_note_edit.py::test_paste_uses_plain_text_even_when_rich_text_is_available
+3 failed in 0.77s

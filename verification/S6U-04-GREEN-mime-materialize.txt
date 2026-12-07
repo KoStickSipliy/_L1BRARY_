@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py::test_plain_paste_and_cut_copy_roundtrip_exact_selected_unicode tests/test_note_edit.py::test_copy_partial_selection_uses_qt_utf16_offsets tests/test_note_edit.py::test_paste_uses_plain_text_even_when_rich_text_is_available -q
+Exit code: 0
+
+...                                                                      [100%]
+3 passed in 0.48s

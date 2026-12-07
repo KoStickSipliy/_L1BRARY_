@@ -1,0 +1,32 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_reset_clears_all_conditions_and_error_but_keeps_sort -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_reset_clears_all_conditions_and_error_but_keeps_sort __________
+
+store = <mylibrary.catalog.Catalog object at 0x0000019CBD0756A0>
+opened = [<mylibrary.main_window.MainWindow(0x19cbae020b0) at 0x0000019CBDD032C0>]
+
+    def test_reset_clears_all_conditions_and_error_but_keeps_sort(store, opened):
+        books = seed_books(store)
+        window = open_window(store, opened)
+        choose(window.sort_field, "rating")
+        choose(window.sort_direction, True)
+        window.search.setText("мастер")
+        choose(window.genre_filter, "Роман")
+        choose(window.status_filter, "read")
+        window.year_from.setText("2001")
+        window.year_to.setText("1900")
+        assert window.error_label.text()
+        QTest.mouseClick(window.reset_button, Qt.LeftButton)
+>       assert window.search.text() == window.year_from.text() == window.year_to.text() == ""
+E       AssertionError: assert 'мастер' == '2001'
+E         
+E         - 2001
+E         + мастер
+
+tests\test_main_window.py:223: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_reset_clears_all_conditions_and_error_but_keeps_sort
+1 failed in 0.94s

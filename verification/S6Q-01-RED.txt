@@ -1,0 +1,108 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_unicode_boundary.py -q
+Exit code: 1
+
+FFFFF                                                                    [100%]
+================================== FAILURES ===================================
+________ test_form_load_and_noop_save_preserve_leading_unicode[\ufeff] ________
+
+window = <mylibrary.main_window.MainWindow(0x1c86f91e000) at 0x000001C872DCC380>
+prefix = '\ufeff'
+
+    @pytest.mark.parametrize("prefix", ["\ufeff", "\ufffe"])
+    def test_form_load_and_noop_save_preserve_leading_unicode(window, prefix):
+        original = window.catalog.add({"title": prefix + "Название", "author": prefix + "Автор",
+                                       "genre": prefix + "Жанр", "note": "A\u00a0B\u2028C\u2029D"})
+        window._show_book_form(original.id)
+        dialog = window._book_dialog
+>       assert {field: dialog.raw_data()[field] for field in ("title", "author", "genre")} == {
+            field: getattr(original, field) for field in ("title", "author", "genre")}
+E       AssertionError: assert {'title': 'На...enre': 'Жанр'} == {'title': '\u... '\ufeffЖанр'}
+E         
+E         Differing items:
+E         {'genre': 'Жанр'} != {'genre': '\ufeffЖанр'}
+E         {'author': 'Автор'} != {'author': '\ufeffАвтор'}
+E         {'title': 'Название'} != {'title': '\ufeffНазвание'}
+E         Use -v to get more diff
+
+tests\test_unicode_boundary.py:14: AssertionError
+________ test_form_load_and_noop_save_preserve_leading_unicode[\ufffe] ________
+
+window = <mylibrary.main_window.MainWindow(0x1c8700c8cc0) at 0x000001C872DCC3C0>
+prefix = '\ufffe'
+
+    @pytest.mark.parametrize("prefix", ["\ufeff", "\ufffe"])
+    def test_form_load_and_noop_save_preserve_leading_unicode(window, prefix):
+        original = window.catalog.add({"title": prefix + "Название", "author": prefix + "Автор",
+                                       "genre": prefix + "Жанр", "note": "A\u00a0B\u2028C\u2029D"})
+        window._show_book_form(original.id)
+        dialog = window._book_dialog
+>       assert {field: dialog.raw_data()[field] for field in ("title", "author", "genre")} == {
+            field: getattr(original, field) for field in ("title", "author", "genre")}
+E       AssertionError: assert {'title': 'ᴄ〄...enre': 'ᘄ〄㴄䀄'} == {'title': '\u... '\ufffeЖанр'}
+E         
+E         Differing items:
+E         {'genre': 'ᘄ〄㴄䀄'} != {'genre': '\ufffeЖанр'}
+E         {'author': 'င㈄䈄㸄䀄'} != {'author': '\ufffeАвтор'}
+E         {'title': 'ᴄ〄㜄㈄〄㴄㠄㔄'} != {'title': '\ufffeНазвание'}
+E         Use -v to get more diff
+
+tests\test_unicode_boundary.py:14: AssertionError
+_ test_genre_data_filter_and_native_table_roles_preserve_leading_unicode[\ufeff] _
+
+window = <mylibrary.main_window.MainWindow(0x1c87253a630) at 0x000001C872EB3B00>
+prefix = '\ufeff'
+
+    @pytest.mark.parametrize("prefix", ["\ufeff", "\ufffe"])
+    def test_genre_data_filter_and_native_table_roles_preserve_leading_unicode(window, prefix):
+        book = window.catalog.add({"title": prefix + "Название", "author": prefix + "Автор", "genre": prefix + "Жанр"})
+        window.refresh()
+>       assert window.genre_filter.itemText(1) == book.genre
+E       AssertionError: assert 'Жанр' == '\ufeffЖанр'
+E         
+E         - ﻿Жанр
+E         ? -
+E         + Жанр
+
+tests\test_unicode_boundary.py:24: AssertionError
+_ test_genre_data_filter_and_native_table_roles_preserve_leading_unicode[\ufffe] _
+
+window = <mylibrary.main_window.MainWindow(0x1c872429bc0) at 0x000001C872E2A5C0>
+prefix = '\ufffe'
+
+    @pytest.mark.parametrize("prefix", ["\ufeff", "\ufffe"])
+    def test_genre_data_filter_and_native_table_roles_preserve_leading_unicode(window, prefix):
+        book = window.catalog.add({"title": prefix + "Название", "author": prefix + "Автор", "genre": prefix + "Жанр"})
+        window.refresh()
+>       assert window.genre_filter.itemText(1) == book.genre
+E       AssertionError: assert 'ᘄ〄㴄䀄' == '\ufffeЖанр'
+E         
+E         - ￾Жанр
+E         + ᘄ〄㴄䀄
+
+tests\test_unicode_boundary.py:24: AssertionError
+________ test_sort_does_not_turn_ffff_endian_marker_into_another_title ________
+
+window = <mylibrary.main_window.MainWindow(0x1c87262cd70) at 0x000001C873202DC0>
+
+    def test_sort_does_not_turn_ffff_endian_marker_into_another_title(window):
+        first, second = window.catalog.add_many([
+            {"title": "\ufffeX", "author": "Автор", "genre": "\ufffeX"},
+            {"title": "堀", "author": "Автор", "genre": "堀"}])
+        first = replace(first, id="ffffffff-ffff-4fff-8fff-ffffffffffff")
+        second = replace(second, id="00000000-0000-4000-8000-000000000001")
+        window.catalog.replace_all([first, second])
+        window.refresh()
+>       assert [item.id for item in window.model.books] == [first.id, second.id]
+E       AssertionError: assert ['00000000-00...ffffffffffff'] == ['ffffffff-ff...000000000001']
+E         
+E         At index 0 diff: '00000000-0000-4000-8000-000000000001' != 'ffffffff-ffff-4fff-8fff-ffffffffffff'
+E         Use -v to get more diff
+
+tests\test_unicode_boundary.py:40: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_unicode_boundary.py::test_form_load_and_noop_save_preserve_leading_unicode[\ufeff]
+FAILED tests/test_unicode_boundary.py::test_form_load_and_noop_save_preserve_leading_unicode[\ufffe]
+FAILED tests/test_unicode_boundary.py::test_genre_data_filter_and_native_table_roles_preserve_leading_unicode[\ufeff]
+FAILED tests/test_unicode_boundary.py::test_genre_data_filter_and_native_table_roles_preserve_leading_unicode[\ufffe]
+FAILED tests/test_unicode_boundary.py::test_sort_does_not_turn_ffff_endian_marker_into_another_title
+5 failed in 1.00s

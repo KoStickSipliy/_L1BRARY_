@@ -1,0 +1,53 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_utf8_with_optional_initial_bom_returns_normalized_books_and_read_data[] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{6922637a-b237-4bef-89ed-ce32dafc0954}/Temp/pytest-of-linar/pytest-0/test_utf8_with_optional_initia0')
+bom = b''
+
+    @pytest.mark.parametrize("bom", [b"", codecs.BOM_UTF8])
+    def test_utf8_with_optional_initial_bom_returns_normalized_books_and_read_data(tmp_path, bom):
+>       result = check_file(tmp_path, bom + HEADER + b"\n" + ROW)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{6922637a-b237-4bef-89ed-ce32dafc0954}/Temp/pytest-of-linar/pytest-0/test_utf8_with_optional_initia0')
+content = b'title;author;year;genre;status;rating;note\n\xd0\x9a\xd0\xbd\xd0\xb8\xd0\xb3\xd0\xb0;\xd0\x90\xd0\xb2\xd1\x82\xd0\xbe\xd1\x80;2000;\xd0\xa0\xd0\xbe\xd0\xbc\xd0\xb0\xd0\xbd;read;5;\xd0\x97\xd0\xb0\xd0\xbc\xd0\xb5\xd1\x82\xd0\xba\xd0\xb0'
+kwargs = {}
+
+    def check_file(tmp_path, content, **kwargs):
+>       from mylibrary.csv_import import check_csv
+E       ModuleNotFoundError: No module named 'mylibrary.csv_import'
+
+tests\test_csv_import.py:14: ModuleNotFoundError
+_ test_utf8_with_optional_initial_bom_returns_normalized_books_and_read_data[\xef\xbb\xbf] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{6922637a-b237-4bef-89ed-ce32dafc0954}/Temp/pytest-of-linar/pytest-0/test_utf8_with_optional_initia1')
+bom = b'\xef\xbb\xbf'
+
+    @pytest.mark.parametrize("bom", [b"", codecs.BOM_UTF8])
+    def test_utf8_with_optional_initial_bom_returns_normalized_books_and_read_data(tmp_path, bom):
+>       result = check_file(tmp_path, bom + HEADER + b"\n" + ROW)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_csv_import.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{6922637a-b237-4bef-89ed-ce32dafc0954}/Temp/pytest-of-linar/pytest-0/test_utf8_with_optional_initia1')
+content = b'\xef\xbb\xbftitle;author;year;genre;status;rating;note\n\xd0\x9a\xd0\xbd\xd0\xb8\xd0\xb3\xd0\xb0;\xd0\x90\xd0\xb2\xd...\xd1\x80;2000;\xd0\xa0\xd0\xbe\xd0\xbc\xd0\xb0\xd0\xbd;read;5;\xd0\x97\xd0\xb0\xd0\xbc\xd0\xb5\xd1\x82\xd0\xba\xd0\xb0'
+kwargs = {}
+
+    def check_file(tmp_path, content, **kwargs):
+>       from mylibrary.csv_import import check_csv
+E       ModuleNotFoundError: No module named 'mylibrary.csv_import'
+
+tests\test_csv_import.py:14: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_utf8_with_optional_initial_bom_returns_normalized_books_and_read_data[]
+FAILED tests/test_csv_import.py::test_utf8_with_optional_initial_bom_returns_normalized_books_and_read_data[\xef\xbb\xbf]
+2 failed in 0.57s

@@ -1,0 +1,6 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_form_integration.py tests/test_book_dialog.py -q
+Exit code: 0
+
+........................................................................ [ 60%]
+...............................................                          [100%]
+119 passed in 4.35s

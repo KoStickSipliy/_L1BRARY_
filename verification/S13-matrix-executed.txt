@@ -1,0 +1,6 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/audit_stage13_matrix.py verification/S13-gate.xml
+Exit code: 0
+
+AST selectors verified: 163; missing: 0
+Requirement rows: {'ФТ': 53, 'НФТ': 9, 'ПР': 17, 'Р': 8}
+JUnit passed cases: 1037; all 163 selectors actually passed

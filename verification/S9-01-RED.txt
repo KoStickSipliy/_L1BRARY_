@@ -1,0 +1,37 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_transaction.py -q
+Exit code: 1
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________ test_import_progress_and_finalization_before_commit _____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{a643b48b-c19a-4ab3-aeb3-a086d0adcde5}/Temp/pytest-of-linar/pytest-0/test_import_progress_and_final0')
+
+    def test_import_progress_and_finalization_before_commit(tmp_path):
+        store = Catalog(tmp_path / "catalog.sqlite3")
+        events = []
+>       books = store.add_many([RAW, RAW], progress=lambda done, total: events.append((done, total)),
+                               before_commit=lambda: events.append("commit"))
+E       TypeError: Catalog.add_many() got an unexpected keyword argument 'progress'
+
+tests\test_import_transaction.py:14: TypeError
+_____________ test_import_cancellation_rolls_back_all_insertions ______________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{a643b48b-c19a-4ab3-aeb3-a086d0adcde5}/Temp/pytest-of-linar/pytest-0/test_import_cancellation_rolls0')
+
+    def test_import_cancellation_rolls_back_all_insertions(tmp_path):
+        store = Catalog(tmp_path / "catalog.sqlite3")
+        original = store.add(RAW)
+    
+        def cancel_after_first(done, total):
+            raise InterruptedError("отмена")
+    
+        with pytest.raises(InterruptedError):
+>           store.add_many([RAW, RAW], progress=cancel_after_first)
+E           TypeError: Catalog.add_many() got an unexpected keyword argument 'progress'
+
+tests\test_import_transaction.py:29: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_import_transaction.py::test_import_progress_and_finalization_before_commit
+FAILED tests/test_import_transaction.py::test_import_cancellation_rolls_back_all_insertions
+2 failed in 2.92s

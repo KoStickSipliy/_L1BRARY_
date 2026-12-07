@@ -1,0 +1,24 @@
+{
+  "python": "3.13.11 (main, Jan 27 2026, 23:41:32) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\verification\\Чистая установка с пробелами\\MYLIBRARY\\.venv\\Scripts\\python.exe",
+  "unicode": "15.1.0",
+  "packages": {
+    "colorama": "0.4.6",
+    "coverage": "7.17.3",
+    "iniconfig": "2.3.1",
+    "packaging": "26.3",
+    "pluggy": "1.7.0",
+    "Pygments": "2.21.0",
+    "PySide6": "6.10.2",
+    "PySide6_Addons": "6.10.2",
+    "PySide6_Essentials": "6.10.2",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "shiboken6": "6.10.2"
+  },
+  "required_files": 16,
+  "source_hashes_verified": 24,
+  "bat": "UTF-8/no BOM/CRLF",
+  "temporary_data_removed": true,
+  "ok": true
+}

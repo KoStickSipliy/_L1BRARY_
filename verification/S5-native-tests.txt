@@ -1,0 +1,5 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py tests/test_table.py tests/test_environment.py --gui-real -q
+Exit code: 0
+
+........................................................                 [100%]
+56 passed in 10.00s

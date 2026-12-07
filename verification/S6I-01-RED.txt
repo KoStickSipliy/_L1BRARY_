@@ -1,0 +1,66 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_form_integration.py -q
+Exit code: 1
+
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+____________ test_commands_open_one_form_for_new_or_selected_book _____________
+
+window = <mylibrary.main_window.MainWindow(0x2354330de60) at 0x0000023546128140>
+forms = []
+
+    def test_commands_open_one_form_for_new_or_selected_book(window, forms):
+        book = window.catalog.add({"title": "Книга", "author": "Автор"})
+        window.refresh()
+        window.add_requested.emit()
+>       assert len(forms) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests\test_form_integration.py:47: AssertionError
+____ test_cancel_preserves_selection_and_save_refreshes_committed_catalog _____
+
+window = <mylibrary.main_window.MainWindow(0x235435c09c0) at 0x00000235465972C0>
+forms = []
+
+    def test_cancel_preserves_selection_and_save_refreshes_committed_catalog(window, forms):
+        book = window.catalog.add({"title": "Книга", "author": "Автор"})
+        window.refresh()
+        window.table.setCurrentIndex(window.model.index(0, 0))
+        window.book_open_requested.emit(book.id)
+>       forms[0].reject()
+        ^^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_form_integration.py:69: IndexError
+___________ test_main_window_close_obeys_form_close_decision[False] ___________
+
+window = <mylibrary.main_window.MainWindow(0x235458a3d70) at 0x00000235460F3C80>
+forms = [], discard = False
+
+    @pytest.mark.parametrize("discard", [False, True])
+    def test_main_window_close_obeys_form_close_decision(window, forms, discard):
+        window.add_requested.emit()
+>       forms[0].allow_close = discard
+        ^^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_form_integration.py:81: IndexError
+___________ test_main_window_close_obeys_form_close_decision[True] ____________
+
+window = <mylibrary.main_window.MainWindow(0x2354599a890) at 0x00000235465CD280>
+forms = [], discard = True
+
+    @pytest.mark.parametrize("discard", [False, True])
+    def test_main_window_close_obeys_form_close_decision(window, forms, discard):
+        window.add_requested.emit()
+>       forms[0].allow_close = discard
+        ^^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_form_integration.py:81: IndexError
+=========================== short test summary info ===========================
+FAILED tests/test_form_integration.py::test_commands_open_one_form_for_new_or_selected_book
+FAILED tests/test_form_integration.py::test_cancel_preserves_selection_and_save_refreshes_committed_catalog
+FAILED tests/test_form_integration.py::test_main_window_close_obeys_form_close_decision[False]
+FAILED tests/test_form_integration.py::test_main_window_close_obeys_form_close_decision[True]
+4 failed in 0.93s

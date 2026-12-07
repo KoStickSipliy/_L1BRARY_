@@ -1,0 +1,18 @@
+.....F                                                                   [100%]
+================================== FAILURES ===================================
+____________ test_set_books_resets_model_and_keeps_supplied_order _____________
+
+qapp = <PySide6.QtWidgets.QApplication(0x21ef0e07b40) at 0x0000021EF16C7140>
+
+    def test_set_books_resets_model_and_keeps_supplied_order(qapp):
+        model = table.BookTableModel([book()])
+        reset = QSignalSpy(model.modelReset)
+        records = [book(3), book(2)]
+>       model.set_books(records)
+        ^^^^^^^^^^^^^^^
+E       AttributeError: 'BookTableModel' object has no attribute 'set_books'
+
+tests\test_table.py:60: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_set_books_resets_model_and_keeps_supplied_order
+1 failed, 5 passed in 0.79s

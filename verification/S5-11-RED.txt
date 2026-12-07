@@ -1,0 +1,31 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py::test_initial_columns_show_sample_values_without_truncation -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_initial_columns_show_sample_values_without_truncation __________
+
+store = <mylibrary.catalog.Catalog object at 0x000002BA201156A0>
+opened = [<mylibrary.main_window.MainWindow(0x2ba1df50d40) at 0x000002BA20A6E800>]
+qapp = <PySide6.QtWidgets.QApplication(0x2ba202a7960) at 0x000002BA20A6C540>
+
+    def test_initial_columns_show_sample_values_without_truncation(store, opened, qapp):
+        seed_books(store)
+        window = open_window(store, opened)
+        qapp.processEvents()
+        metrics = window.table.fontMetrics()
+        for row in range(window.model.rowCount()):
+            for column in range(7):
+                text = window.model.data(window.model.index(row, column))
+>               assert window.table.columnWidth(column) >= metrics.horizontalAdvance(text) + 8
+E               AssertionError: assert 100 >= (144 + 8)
+E                +  where 100 = <built-in method columnWidth of BookTableView object at 0x000002BA20CCD740>(4)
+E                +    where <built-in method columnWidth of BookTableView object at 0x000002BA20CCD740> = <mylibrary.table.BookTableView(0x2ba202bda70) at 0x000002BA20CCD740>.columnWidth
+E                +      where <mylibrary.table.BookTableView(0x2ba202bda70) at 0x000002BA20CCD740> = <mylibrary.main_window.MainWindow(0x2ba1df50d40) at 0x000002BA20A6E800>.table
+E                +  and   144 = <built-in method horizontalAdvance of PySide6.QtGui.QFontMetrics object at 0x000002BA20B3DC40>('Не прочитана')
+E                +    where <built-in method horizontalAdvance of PySide6.QtGui.QFontMetrics object at 0x000002BA20B3DC40> = <PySide6.QtGui.QFontMetrics object at 0x000002BA20B3DC40>.horizontalAdvance
+
+tests\test_main_window.py:362: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_initial_columns_show_sample_values_without_truncation
+1 failed in 0.85s

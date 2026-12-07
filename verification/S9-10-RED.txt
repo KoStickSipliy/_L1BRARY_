@@ -1,0 +1,89 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_window.py -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_import_action_preserves_filters_sort_and_selection ___________
+
+name = 'mylibrary.main_window.QFileDialog', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                raise TypeError("the 'package' argument is required to perform a "
+                                f"relative import for {name!r}")
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ModuleNotFoundError: No module named 'mylibrary.main_window.QFileDialog'; 'mylibrary.main_window' is not a package
+
+.python\cpython-3.13.11-windows-x86_64-none\Lib\importlib\__init__.py:88: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+qapp = <PySide6.QtWidgets.QApplication(0x182c436b630) at 0x00000182C4FC65C0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bc20520f-1b39-4935-aad3-354691c68df3}/Temp/pytest-of-linar/pytest-0/test_import_action_preserves_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000182C4F2D6E0>
+
+    def test_import_action_preserves_filters_sort_and_selection(qapp, tmp_path, monkeypatch):
+        source = tmp_path / "books.csv"
+        source.write_text("title;author;year;genre;status;rating;note\nАльфа;Автор;;;;;\n", encoding="utf-8")
+        store = Catalog(tmp_path / "db")
+        old = store.add({"title": "Исходная", "author": "Автор"})
+        window = MainWindow(store)
+        window.show()
+        window.search.setText("Автор")
+        window.sort_direction.setCurrentIndex(1)
+        window._select_id(old.id)
+>       monkeypatch.setattr("mylibrary.main_window.QFileDialog.getOpenFileName", lambda *args: (str(source), ""))
+
+tests\test_import_window.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\monkeypatch.py:107: in derive_importpath
+    target = resolve(module)
+             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+name = 'mylibrary.main_window.QFileDialog'
+
+    def resolve(name: str) -> object:
+        # Simplified from zope.dottedname.
+        parts = name.split(".")
+    
+        used = parts.pop(0)
+        found: object = importlib.import_module(used)
+        for part in parts:
+            used += "." + part
+            try:
+                found = getattr(found, part)
+            except AttributeError:
+                pass
+            else:
+                continue
+            # We use explicit un-nesting of the handling block in order
+            # to avoid nested exceptions.
+            try:
+                importlib.import_module(used)
+            except ImportError as ex:
+                expected = str(ex).split()[-1]
+                if expected == used:
+                    raise
+                else:
+>                   raise ImportError(f"import error in {used}: {ex}") from ex
+E                   ImportError: import error in mylibrary.main_window.QFileDialog: No module named 'mylibrary.main_window.QFileDialog'; 'mylibrary.main_window' is not a package
+
+.venv\Lib\site-packages\_pytest\monkeypatch.py:88: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_import_window.py::test_import_action_preserves_filters_sort_and_selection
+1 failed in 0.96s

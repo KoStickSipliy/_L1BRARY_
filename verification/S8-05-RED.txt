@@ -1,0 +1,81 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_import.py -k hundred -q
+Exit code: 1
+
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_only_first_hundred_errors_are_returned_with_exact_complete_totals[99] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{36e9a323-6900-4379-847c-63326c41bc9b}/Temp/pytest-of-linar/pytest-0/test_only_first_hundred_errors0')
+count = 99
+
+    @pytest.mark.parametrize("count", [99, 100, 101, 123])
+    def test_only_first_hundred_errors_are_returned_with_exact_complete_totals(tmp_path, count):
+        result = check_file(tmp_path, HEADER + b'\n' + b'""\n' * count)
+        assert result.complete and not result.ok and not result.books
+        assert result.total_errors == count
+        assert len(result.errors) == min(count, 100)
+        assert result.hidden_errors == max(count - 100, 0)
+        assert [error.record_start for error in result.errors] == list(range(2, 2 + min(count, 100)))
+>       assert result.report.endswith(f"Всего ошибок: {count}\nСкрыто ошибок: {max(count - 100, 0)}")
+               ^^^^^^^^^^^^^
+E       AttributeError: 'CsvResult' object has no attribute 'report'
+
+tests\test_csv_import.py:113: AttributeError
+_ test_only_first_hundred_errors_are_returned_with_exact_complete_totals[100] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{36e9a323-6900-4379-847c-63326c41bc9b}/Temp/pytest-of-linar/pytest-0/test_only_first_hundred_errors1')
+count = 100
+
+    @pytest.mark.parametrize("count", [99, 100, 101, 123])
+    def test_only_first_hundred_errors_are_returned_with_exact_complete_totals(tmp_path, count):
+        result = check_file(tmp_path, HEADER + b'\n' + b'""\n' * count)
+        assert result.complete and not result.ok and not result.books
+        assert result.total_errors == count
+        assert len(result.errors) == min(count, 100)
+        assert result.hidden_errors == max(count - 100, 0)
+        assert [error.record_start for error in result.errors] == list(range(2, 2 + min(count, 100)))
+>       assert result.report.endswith(f"Всего ошибок: {count}\nСкрыто ошибок: {max(count - 100, 0)}")
+               ^^^^^^^^^^^^^
+E       AttributeError: 'CsvResult' object has no attribute 'report'
+
+tests\test_csv_import.py:113: AttributeError
+_ test_only_first_hundred_errors_are_returned_with_exact_complete_totals[101] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{36e9a323-6900-4379-847c-63326c41bc9b}/Temp/pytest-of-linar/pytest-0/test_only_first_hundred_errors2')
+count = 101
+
+    @pytest.mark.parametrize("count", [99, 100, 101, 123])
+    def test_only_first_hundred_errors_are_returned_with_exact_complete_totals(tmp_path, count):
+        result = check_file(tmp_path, HEADER + b'\n' + b'""\n' * count)
+        assert result.complete and not result.ok and not result.books
+        assert result.total_errors == count
+>       assert len(result.errors) == min(count, 100)
+E       AssertionError: assert 101 == 100
+E        +  where 101 = len((CsvIssue(record_start=2, field=None, reason='ожидается 7 полей, получено 1'), CsvIssue(record_start=3, field=None, re...on='ожидается 7 полей, получено 1'), CsvIssue(record_start=7, field=None, reason='ожидается 7 полей, получено 1'), ...))
+E        +    where (CsvIssue(record_start=2, field=None, reason='ожидается 7 полей, получено 1'), CsvIssue(record_start=3, field=None, re...on='ожидается 7 полей, получено 1'), CsvIssue(record_start=7, field=None, reason='ожидается 7 полей, получено 1'), ...) = CsvResult(books=(), bytes_read=346, record_count=101, complete=True, errors=(CsvIssue(record_start=2, field=None, reas...ено 1'), CsvIssue(record_start=102, field=None, reason='ожидается 7 полей, получено 1')), total_errors=101, message='').errors
+E        +  and   100 = min(101, 100)
+
+tests\test_csv_import.py:110: AssertionError
+_ test_only_first_hundred_errors_are_returned_with_exact_complete_totals[123] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{36e9a323-6900-4379-847c-63326c41bc9b}/Temp/pytest-of-linar/pytest-0/test_only_first_hundred_errors3')
+count = 123
+
+    @pytest.mark.parametrize("count", [99, 100, 101, 123])
+    def test_only_first_hundred_errors_are_returned_with_exact_complete_totals(tmp_path, count):
+        result = check_file(tmp_path, HEADER + b'\n' + b'""\n' * count)
+        assert result.complete and not result.ok and not result.books
+        assert result.total_errors == count
+>       assert len(result.errors) == min(count, 100)
+E       AssertionError: assert 123 == 100
+E        +  where 123 = len((CsvIssue(record_start=2, field=None, reason='ожидается 7 полей, получено 1'), CsvIssue(record_start=3, field=None, re...on='ожидается 7 полей, получено 1'), CsvIssue(record_start=7, field=None, reason='ожидается 7 полей, получено 1'), ...))
+E        +    where (CsvIssue(record_start=2, field=None, reason='ожидается 7 полей, получено 1'), CsvIssue(record_start=3, field=None, re...on='ожидается 7 полей, получено 1'), CsvIssue(record_start=7, field=None, reason='ожидается 7 полей, получено 1'), ...) = CsvResult(books=(), bytes_read=412, record_count=123, complete=True, errors=(CsvIssue(record_start=2, field=None, reas...ено 1'), CsvIssue(record_start=124, field=None, reason='ожидается 7 полей, получено 1')), total_errors=123, message='').errors
+E        +  and   100 = min(123, 100)
+
+tests\test_csv_import.py:110: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_import.py::test_only_first_hundred_errors_are_returned_with_exact_complete_totals[99]
+FAILED tests/test_csv_import.py::test_only_first_hundred_errors_are_returned_with_exact_complete_totals[100]
+FAILED tests/test_csv_import.py::test_only_first_hundred_errors_are_returned_with_exact_complete_totals[101]
+FAILED tests/test_csv_import.py::test_only_first_hundred_errors_are_returned_with_exact_complete_totals[123]
+4 failed, 23 deselected in 0.53s

@@ -1,0 +1,82 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_csv_export.py -q
+Exit code: 1
+
+.....FFF                                                                 [100%]
+================================== FAILURES ===================================
+_____ test_scope_current_sorting_and_last_valid_filters[False-expected0] ______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{30c96a29-aed5-4da0-b5ef-70b40e54c6b4}/Temp/pytest-of-linar/pytest-0/test_scope_current_sorting_and0')
+selection = False, expected = ['Я', 'Б', 'А']
+
+    @pytest.mark.parametrize("selection, expected", [(False, ["Я", "Б", "А"]),
+                                                    (True, ["Б", "А"])])
+    def test_scope_current_sorting_and_last_valid_filters(tmp_path, selection, expected):
+        from mylibrary.csv_export import export_csv
+        from mylibrary.csv_import import check_csv
+    
+        books = [book(title="А", year=2000),
+                 book(title="Я", year=1990, id="00000000-0000-4000-8000-000000000002"),
+                 book(title="Б", year=2001, id="00000000-0000-4000-8000-000000000003")]
+        view = ViewState()
+        view.sort_field, view.descending = "title", True
+        assert view.set_filters(year_from="2000", year_to="2001") is None
+        valid_conditions = view.conditions
+        assert view.set_filters(year_from="2001", year_to="2000") is not None
+        path = tmp_path / "scope.csv"
+        assert export_csv(path, iter(books), view, selection=selection) == len(expected)
+        result = check_csv(path)
+        assert result.ok, result.report
+>       assert [item.title for item in result.books] == expected
+E       AssertionError: assert ['А', 'Я', 'Б'] == ['Я', 'Б', 'А']
+E         
+E         At index 0 diff: 'А' != 'Я'
+E         Use -v to get more diff
+
+tests\test_csv_export.py:70: AssertionError
+______ test_scope_current_sorting_and_last_valid_filters[True-expected1] ______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{30c96a29-aed5-4da0-b5ef-70b40e54c6b4}/Temp/pytest-of-linar/pytest-0/test_scope_current_sorting_and1')
+selection = True, expected = ['Б', 'А']
+
+    @pytest.mark.parametrize("selection, expected", [(False, ["Я", "Б", "А"]),
+                                                    (True, ["Б", "А"])])
+    def test_scope_current_sorting_and_last_valid_filters(tmp_path, selection, expected):
+        from mylibrary.csv_export import export_csv
+        from mylibrary.csv_import import check_csv
+    
+        books = [book(title="А", year=2000),
+                 book(title="Я", year=1990, id="00000000-0000-4000-8000-000000000002"),
+                 book(title="Б", year=2001, id="00000000-0000-4000-8000-000000000003")]
+        view = ViewState()
+        view.sort_field, view.descending = "title", True
+        assert view.set_filters(year_from="2000", year_to="2001") is None
+        valid_conditions = view.conditions
+        assert view.set_filters(year_from="2001", year_to="2000") is not None
+        path = tmp_path / "scope.csv"
+>       assert export_csv(path, iter(books), view, selection=selection) == len(expected)
+E       AssertionError: assert 3 == 2
+E        +  where 3 = <function export_csv at 0x000002388F768860>(WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{30c96a29-aed5-4da0-b5ef-70b40e54c6b4}/Temp/pytest-of-linar/pytest-0/test_scope_current_sorting_and1/scope.csv'), <list_iterator object at 0x000002388EC00850>, <mylibrary.query.ViewState object at 0x000002388EAEF460>, selection=True)
+E        +    where <list_iterator object at 0x000002388EC00850> = iter([Book(title='А', author='Автор', year=2000, genre=None, status='unread', rating=None, note=None, id='00000000-0000-400...id='00000000-0000-4000-8000-000000000003', added_at=datetime.datetime(2020, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))])
+E        +  and   2 = len(['Б', 'А'])
+
+tests\test_csv_export.py:67: AssertionError
+__________________ test_empty_selection_exports_header_only ___________________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{30c96a29-aed5-4da0-b5ef-70b40e54c6b4}/Temp/pytest-of-linar/pytest-0/test_empty_selection_exports_h0')
+
+    def test_empty_selection_exports_header_only(tmp_path):
+        from mylibrary.csv_export import export_csv
+    
+        view = ViewState()
+        view.set_filters(search="Нет совпадений")
+        path = tmp_path / "selection.csv"
+>       assert export_csv(path, [book()], view, selection=True) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function export_csv at 0x000002388F768860>(WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{30c96a29-aed5-4da0-b5ef-70b40e54c6b4}/Temp/pytest-of-linar/pytest-0/test_empty_selection_exports_h0/selection.csv'), [Book(title='Книга', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='00000000-0000-4000-8000-000000000001', added_at=datetime.datetime(2020, 1, 1, 0, 0, tzinfo=datetime.timezone.utc))], <mylibrary.query.ViewState object at 0x000002388EAEF240>, selection=True)
+
+tests\test_csv_export.py:82: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_csv_export.py::test_scope_current_sorting_and_last_valid_filters[False-expected0]
+FAILED tests/test_csv_export.py::test_scope_current_sorting_and_last_valid_filters[True-expected1]
+FAILED tests/test_csv_export.py::test_empty_selection_exports_header_only - A...
+3 failed, 5 passed in 0.98s

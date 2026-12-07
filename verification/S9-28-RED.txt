@@ -1,0 +1,48 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_dialog.py::test_close_request_during_commit_is_completed_after_result -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_close_request_during_commit_is_completed_after_result __________
+
+qapp = <PySide6.QtWidgets.QApplication(0x1a7ea33a3c0) at 0x000001A7EAE40600>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{717cbfb4-add1-492a-ae64-bc3c130f4eb8}/Temp/pytest-of-linar/pytest-0/test_close_request_during_comm0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001A7EAE49940>
+
+    def test_close_request_during_commit_is_completed_after_result(qapp, tmp_path, monkeypatch):
+        source = tmp_path / "books.csv"
+        source.write_text("title;author;year;genre;status;rating;note\nA;B;;;;;\n", encoding="utf-8")
+        store = Catalog(tmp_path / "db")
+        entered, release = Event(), Event()
+        original_init = Catalog.__init__
+        def delayed_init(self, *args, **kwargs):
+            original_init(self, *args, **kwargs)
+            def trace(sql):
+                if sql == "COMMIT":
+                    entered.set()
+                    release.wait(5)
+            self._connection.set_trace_callback(trace)
+        monkeypatch.setattr(Catalog, "__init__", delayed_init)
+        messages = []
+        monkeypatch.setattr(QMessageBox, "information", lambda parent, title, message: messages.append(message))
+        dialog = ImportDialog(store.path, source)
+        dialog.show()
+        try:
+            wait_for(lambda: dialog.confirm_button.isVisible())
+            dialog.confirm_button.click()
+            wait_for(entered.is_set)
+            dialog.close()
+            assert dialog.isVisible()
+        finally:
+            release.set()
+        wait_for(lambda: dialog.worker is None)
+>       assert messages == ["Добавлено книг: 1"]
+E       AssertionError: assert [] == ['Добавлено книг: 1']
+E         
+E         Right contains one more item: 'Добавлено книг: 1'
+E         Use -v to get more diff
+
+tests\test_import_dialog.py:371: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_dialog.py::test_close_request_during_commit_is_completed_after_result
+1 failed in 1.73s

@@ -1,0 +1,1 @@
+Проверены все Python-модули mylibrary: внешних сетевых клиентов нет; QtNetwork импортирует только QLocalServer/QLocalSocket.

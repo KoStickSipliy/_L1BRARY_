@@ -1,0 +1,29 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_table.py::test_other_columns_do_not_convert_date_during_layout -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_other_columns_do_not_convert_date_during_layout _____________
+
+qapp = <PySide6.QtWidgets.QApplication(0x20a120b5330) at 0x0000020A12C20780>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020A1287D350>
+
+    def test_other_columns_do_not_convert_date_during_layout(qapp, monkeypatch):
+        """НФТ-03: подгонка других колонок не должна повторять дорогую дату."""
+        calls = []
+        monkeypatch.setattr(table, "display_added_at", lambda moment: calls.append(moment) or "Локальная дата")
+        record = book()
+        model = table.BookTableModel([record])
+        assert [model.data(model.index(0, column)) for column in range(6)] == [
+            record.title, record.author, "-", "-", "Не прочитана", "-"]
+>       assert calls == []
+E       assert [datetime.dat...timezone.utc)] == []
+E         
+E         Left contains 6 more items, first extra item: datetime.datetime(2026, 10, 7, 12, 30, 45, tzinfo=datetime.timezone.utc)
+E         Use -v to get more diff
+
+tests\test_table.py:64: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_other_columns_do_not_convert_date_during_layout
+1 failed in 0.77s
+

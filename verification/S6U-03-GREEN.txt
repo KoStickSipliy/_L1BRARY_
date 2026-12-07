@@ -1,0 +1,55 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_note_edit.py -q
+Exit code: 1
+
+.....................FFF                                                 [100%]
+================================== FAILURES ===================================
+______________ test_note_preserves_literal_bom_anywhere[\ufeff] _______________
+
+note = <mylibrary.note_edit.NoteEdit(0x27c34801de0) at 0x0000027C353FEA00>
+value = '\ufeff'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "a\ufeffb", "\u200b\ufeff\u2028\u2029"])
+    def test_note_preserves_literal_bom_anywhere(note, value):
+        note.setPlainText(value)
+        assert note.toPlainText() == value
+        note.undo()
+>       assert note.toPlainText() == initial
+                                     ^^^^^^^
+E       NameError: name 'initial' is not defined
+
+tests\test_note_edit.py:66: NameError
+_____________ test_note_preserves_literal_bom_anywhere[a\ufeffb] ______________
+
+note = <mylibrary.note_edit.NoteEdit(0x27c348025e0) at 0x0000027C353F1880>
+value = 'a\ufeffb'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "a\ufeffb", "\u200b\ufeff\u2028\u2029"])
+    def test_note_preserves_literal_bom_anywhere(note, value):
+        note.setPlainText(value)
+        assert note.toPlainText() == value
+        note.undo()
+>       assert note.toPlainText() == initial
+                                     ^^^^^^^
+E       NameError: name 'initial' is not defined
+
+tests\test_note_edit.py:66: NameError
+_____ test_note_preserves_literal_bom_anywhere[\u200b\ufeff\u2028\u2029] ______
+
+note = <mylibrary.note_edit.NoteEdit(0x27c348029e0) at 0x0000027C34FA9AC0>
+value = '\u200b\ufeff\u2028\u2029'
+
+    @pytest.mark.parametrize("value", ["\ufeff", "a\ufeffb", "\u200b\ufeff\u2028\u2029"])
+    def test_note_preserves_literal_bom_anywhere(note, value):
+        note.setPlainText(value)
+        assert note.toPlainText() == value
+        note.undo()
+>       assert note.toPlainText() == initial
+                                     ^^^^^^^
+E       NameError: name 'initial' is not defined
+
+tests\test_note_edit.py:66: NameError
+=========================== short test summary info ===========================
+FAILED tests/test_note_edit.py::test_note_preserves_literal_bom_anywhere[\ufeff]
+FAILED tests/test_note_edit.py::test_note_preserves_literal_bom_anywhere[a\ufeffb]
+FAILED tests/test_note_edit.py::test_note_preserves_literal_bom_anywhere[\u200b\ufeff\u2028\u2029]
+3 failed, 21 passed in 1.25s

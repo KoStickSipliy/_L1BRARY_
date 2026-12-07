@@ -1,0 +1,690 @@
+{
+  "seed": 20261124,
+  "books": 10000,
+  "fixture_sha256": "4e4731be3a06d0ef0303fa8872e2646be365566fc3702de9dd6b8a9e9e241929",
+  "runs_per_scenario": 6,
+  "python": "3.13.11 (main, Jan 27 2026, 23:41:32) [MSC v.1944 64 bit (AMD64)]",
+  "qt": "6.10.2",
+  "sqlite": "3.50.4",
+  "os": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 8,
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "qt_platform": "windows",
+  "measurement": "single UI change to updated model and completed native viewport repaint; no coverage",
+  "hardware_acceptance": "OPEN: requires a separately documented 2-core/4GB/SSD control machine",
+  "completed": true,
+  "scenarios": [
+    {
+      "scenario": "search-title-common",
+      "base": {},
+      "changed_control": "search",
+      "value": "книга",
+      "rows": 2222,
+      "seconds": [
+        0.5515661000972614,
+        0.5756340000079945,
+        0.5539376999950036,
+        0.6193621000275016,
+        0.5898647999856621,
+        0.5477551999501884
+      ],
+      "maximum": 0.6193621000275016,
+      "result_id_order_sha256": "fdd0c757a7c0313abc18a3e46b46400a38d311af139d2769d0714261fdf25db6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "search-title-rare",
+      "base": {},
+      "changed_control": "search",
+      "value": "Мастер 100",
+      "rows": 11,
+      "seconds": [
+        0.46857950009871274,
+        0.45609960006549954,
+        0.4447470000013709,
+        0.442481099977158,
+        0.4360874999547377,
+        0.43777469999622554
+      ],
+      "maximum": 0.46857950009871274,
+      "result_id_order_sha256": "d124f8a97950176b03e8e527407798a1e52dff67d48ff9bd4f2e7f90ca61d0c6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "scenario": "search-title-none",
+      "base": {},
+      "changed_control": "search",
+      "value": "несуществующее название",
+      "rows": 0,
+      "seconds": [
+        0.3777053999947384,
+        0.3666602000594139,
+        0.42526839999482036,
+        0.41012510005384684,
+        0.3547667999519035,
+        0.35150570003315806
+      ],
+      "maximum": 0.42526839999482036,
+      "result_id_order_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "viewport_paint_events": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "scenario": "search-author-common",
+      "base": {},
+      "changed_control": "search",
+      "value": "БОРИС",
+      "rows": 2500,
+      "seconds": [
+        0.5771940000122413,
+        0.5690003000199795,
+        0.7450638000154868,
+        0.667919100029394,
+        0.6102782000089064,
+        0.5832146999891847
+      ],
+      "maximum": 0.7450638000154868,
+      "result_id_order_sha256": "a356601ef9fded74840a20dedb44152703ee4876e037ddf30c709a186ab9e104",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "search-author-rare",
+      "base": {},
+      "changed_control": "search",
+      "value": "Редкий автор",
+      "rows": 1,
+      "seconds": [
+        0.4311675999779254,
+        0.38772110000718385,
+        0.36210999998729676,
+        0.36029169999528676,
+        0.4215134000405669,
+        0.3784908999223262
+      ],
+      "maximum": 0.4311675999779254,
+      "result_id_order_sha256": "275016e227aa1a2da491eca03aa685c8e1caedc0c8d77f2406f2b7f2eca07de6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "scenario": "search-author-none",
+      "base": {},
+      "changed_control": "search",
+      "value": "несуществующий автор",
+      "rows": 0,
+      "seconds": [
+        0.35783180000726134,
+        0.35429050005041063,
+        0.3462745000142604,
+        0.3567631000187248,
+        0.3657649999950081,
+        0.36265539994928986
+      ],
+      "maximum": 0.3657649999950081,
+      "result_id_order_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "viewport_paint_events": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "scenario": "genre",
+      "base": {},
+      "changed_control": "genre",
+      "value": "Роман",
+      "rows": 3336,
+      "seconds": [
+        0.5884673999389634,
+        0.5799494000384584,
+        0.5766947999363765,
+        0.5587492000777274,
+        0.5846508999820799,
+        0.5779962999513373
+      ],
+      "maximum": 0.5884673999389634,
+      "result_id_order_sha256": "4bc2119b84b25bfa75f25828d92e43330665077b5c0578aa642660c1be85f0d7",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "status-unread",
+      "base": {},
+      "changed_control": "status",
+      "value": "unread",
+      "rows": 3334,
+      "seconds": [
+        0.5949902000138536,
+        0.5842447000322863,
+        0.5933382000075653,
+        0.617343100020662,
+        0.6789849000051618,
+        0.6150872999569401
+      ],
+      "maximum": 0.6789849000051618,
+      "result_id_order_sha256": "9936c3c89d5df6448995288b6c1ad2f38490372f35121a37faf5d73b6e351069",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "status-reading",
+      "base": {},
+      "changed_control": "status",
+      "value": "reading",
+      "rows": 3333,
+      "seconds": [
+        0.6094814999960363,
+        0.6239020000211895,
+        0.6352581999963149,
+        0.6158428000053391,
+        0.591757999965921,
+        0.5714177000336349
+      ],
+      "maximum": 0.6352581999963149,
+      "result_id_order_sha256": "b0879306fb1d4aee21881772c904d8c2253912161d6cc9457626dcfc0c6b8f55",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "status-read",
+      "base": {},
+      "changed_control": "status",
+      "value": "read",
+      "rows": 3333,
+      "seconds": [
+        0.6016303000506014,
+        0.6588100999360904,
+        0.6008448000065982,
+        0.6118693000171334,
+        0.6174824999179691,
+        0.6028335998998955
+      ],
+      "maximum": 0.6588100999360904,
+      "result_id_order_sha256": "17099e9df21f7b4a32faed932e0d3b2fd1e7c681c8b5823b6da76dbf2a13d5aa",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "year-lower",
+      "base": {},
+      "changed_control": "year_from",
+      "value": "1967",
+      "rows": 4998,
+      "seconds": [
+        0.6267651000525802,
+        0.6259448000928387,
+        0.6201481999596581,
+        0.6161724000703543,
+        0.6152255999622867,
+        0.6199517999775708
+      ],
+      "maximum": 0.6267651000525802,
+      "result_id_order_sha256": "e04c93658319926c9feaa6bb7b60eeb82bd263c8ff9b7f089ca710c8060e6c51",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "year-upper",
+      "base": {},
+      "changed_control": "year_to",
+      "value": "1967",
+      "rows": 4998,
+      "seconds": [
+        0.6177882000338286,
+        0.6106780000263825,
+        0.6073980000801384,
+        0.6090993999969214,
+        0.618573300074786,
+        0.6100654999027029
+      ],
+      "maximum": 0.618573300074786,
+      "result_id_order_sha256": "64a1c145ecbbfc95f797fc9f20cc15cb5e6b32c3da78cdd922651183ff8eb4ec",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "year-range",
+      "base": {
+        "year_from": "1900"
+      },
+      "changed_control": "year_to",
+      "value": "2000",
+      "rows": 4998,
+      "seconds": [
+        0.5535947999451309,
+        0.5406263000331819,
+        0.5547815999016166,
+        0.5428930999478325,
+        0.5437512999633327,
+        0.5397544999141246
+      ],
+      "maximum": 0.5547815999016166,
+      "result_id_order_sha256": "4ecc67d28d16a094abcb68eb6e996c06d2adc3d68b7ef53a5e618771eac9edd4",
+      "viewport_paint_events": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "scenario": "combined",
+      "base": {
+        "search": "книга",
+        "genre": "Роман",
+        "year_from": "1900",
+        "year_to": "2026"
+      },
+      "changed_control": "status",
+      "value": "reading",
+      "rows": 397,
+      "seconds": [
+        0.46124149998649955,
+        0.44330849999096245,
+        0.520354300038889,
+        0.47177399997599423,
+        0.47317860007751733,
+        0.47434930002782494
+      ],
+      "maximum": 0.520354300038889,
+      "result_id_order_sha256": "e6d33577922f79b659be8978358c3215fca3f0e10750a563dbe3753d2ec70a66",
+      "viewport_paint_events": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-title-asc",
+      "base": {
+        "sort_field": "year",
+        "descending": false
+      },
+      "changed_control": "sort_field",
+      "value": "title",
+      "rows": 10000,
+      "seconds": [
+        0.6579736000858247,
+        0.6674730000086129,
+        0.6804487999761477,
+        0.6734093999257311,
+        0.6761998999863863,
+        0.6842443000059575
+      ],
+      "maximum": 0.6842443000059575,
+      "result_id_order_sha256": "00524ad3e28e8caad802c204dc2525aa7dd505ac277d805ad920b0f1f0dc52e3",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-title-desc",
+      "base": {
+        "sort_field": "year",
+        "descending": true
+      },
+      "changed_control": "sort_field",
+      "value": "title",
+      "rows": 10000,
+      "seconds": [
+        0.6780293999472633,
+        0.7644083999330178,
+        0.6969890999607742,
+        0.6774790999479592,
+        0.7605260000564158,
+        0.7212659999495372
+      ],
+      "maximum": 0.7644083999330178,
+      "result_id_order_sha256": "36ed2af9cfc73ec5b19fede582fc08f1057102e05709047735c5cb1588e6a41f",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-author-asc",
+      "base": {
+        "sort_field": "title",
+        "descending": false
+      },
+      "changed_control": "sort_field",
+      "value": "author",
+      "rows": 10000,
+      "seconds": [
+        0.5701442999998108,
+        0.5613075000001118,
+        0.5697037000209093,
+        0.5722461000550538,
+        0.574107899912633,
+        0.5753514999523759
+      ],
+      "maximum": 0.5753514999523759,
+      "result_id_order_sha256": "6fe195dff0bf62ba0d073d3ed44c7c1d3c8aed75a5a0dc5e02bf54254178834f",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-author-desc",
+      "base": {
+        "sort_field": "title",
+        "descending": true
+      },
+      "changed_control": "sort_field",
+      "value": "author",
+      "rows": 10000,
+      "seconds": [
+        0.5586294999811798,
+        0.5538435000926256,
+        0.569772099959664,
+        0.5706223000306636,
+        0.568913699942641,
+        0.5589085000101477
+      ],
+      "maximum": 0.5706223000306636,
+      "result_id_order_sha256": "bd14fe50b647ba4f46ef6f9637cadc6f599985c267dde1fa558344ba7ab23269",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-year-asc",
+      "base": {
+        "sort_field": "title",
+        "descending": false
+      },
+      "changed_control": "sort_field",
+      "value": "year",
+      "rows": 10000,
+      "seconds": [
+        0.5527614000020549,
+        0.5411830000812188,
+        0.47829610004555434,
+        0.47532709990628064,
+        0.45622000005096197,
+        0.47511149989441037
+      ],
+      "maximum": 0.5527614000020549,
+      "result_id_order_sha256": "c6ae9583b2e45e376e8a0625c0c8d5a0328567df1e3def8bfbe00b162ea25fd0",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-year-desc",
+      "base": {
+        "sort_field": "title",
+        "descending": true
+      },
+      "changed_control": "sort_field",
+      "value": "year",
+      "rows": 10000,
+      "seconds": [
+        0.4809182999888435,
+        0.4832841999595985,
+        0.4665303999790922,
+        0.49763250001706183,
+        0.5035912999883294,
+        0.4996080999262631
+      ],
+      "maximum": 0.5035912999883294,
+      "result_id_order_sha256": "f2ca8418c7b64c1743187902bf45a6a9a185d91bd1184d4fbc0254374a7c457f",
+      "viewport_paint_events": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-rating-asc",
+      "base": {
+        "sort_field": "title",
+        "descending": false
+      },
+      "changed_control": "sort_field",
+      "value": "rating",
+      "rows": 10000,
+      "seconds": [
+        0.4810295000206679,
+        0.47855449991766363,
+        0.46518890000879765,
+        0.4660151000134647,
+        0.48221709998324513,
+        0.4802747000940144
+      ],
+      "maximum": 0.48221709998324513,
+      "result_id_order_sha256": "813f5ce77c39ed2b60fad5dfd7f38723d4fa73ad54561bc5075e385bfd24edba",
+      "viewport_paint_events": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-rating-desc",
+      "base": {
+        "sort_field": "title",
+        "descending": true
+      },
+      "changed_control": "sort_field",
+      "value": "rating",
+      "rows": 10000,
+      "seconds": [
+        0.48350610001944005,
+        0.48161720007192343,
+        0.45704360003583133,
+        0.48494999995455146,
+        0.46703449997585267,
+        0.4703541999915615
+      ],
+      "maximum": 0.48494999995455146,
+      "result_id_order_sha256": "ed4762358b81cb0b64ed6af7f24f3acdf84dde528ccbc1afc7507089e87f271b",
+      "viewport_paint_events": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "sort-added_at-asc",
+      "base": {
+        "sort_field": "title",
+        "descending": false
+      },
+      "changed_control": "sort_field",
+      "value": "added_at",
+      "rows": 10000,
+      "seconds": [
+        0.4843482000287622,
+        0.47447939997073263,
+        0.48925510002300143,
+        0.48246880003716797,
+        0.47687180002685636,
+        0.4791776000056416
+      ],
+      "maximum": 0.48925510002300143,
+      "result_id_order_sha256": "ab74071bb1ae5c4c236ee14efdbb061e0c6af3b22d878c09e7bfbf6bea2df73f",
+      "viewport_paint_events": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "scenario": "sort-added_at-desc",
+      "base": {
+        "sort_field": "title",
+        "descending": true
+      },
+      "changed_control": "sort_field",
+      "value": "added_at",
+      "rows": 10000,
+      "seconds": [
+        0.47537910006940365,
+        0.47122479998506606,
+        0.46497200010344386,
+        0.48822659999132156,
+        0.48679370002355427,
+        0.4725927000399679
+      ],
+      "maximum": 0.48822659999132156,
+      "result_id_order_sha256": "70cf27c579c03c48b73a5984a0515ae67aab5afa317a606efb2cf5de1ad040df",
+      "viewport_paint_events": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "reset-preserving-sort",
+      "base": {
+        "search": "нет совпадений",
+        "genre": "Роман",
+        "status": "read",
+        "year_from": "1900",
+        "year_to": "2000",
+        "sort_field": "rating",
+        "descending": true
+      },
+      "changed_control": "reset",
+      "value": null,
+      "rows": 10000,
+      "seconds": [
+        0.6191070999484509,
+        0.6163557000691071,
+        0.7354524000547826,
+        0.6126061000395566,
+        0.6123915000353009,
+        0.6124410999473184
+      ],
+      "maximum": 0.7354524000547826,
+      "result_id_order_sha256": "ed4762358b81cb0b64ed6af7f24f3acdf84dde528ccbc1afc7507089e87f271b",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "maximum_seconds": 0.7644083999330178,
+  "all_measured_under_2_seconds": true
+}

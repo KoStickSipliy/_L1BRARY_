@@ -1,0 +1,95 @@
+{
+  "seed": 20261124,
+  "books": 10000,
+  "fixture_sha256": "4e4731be3a06d0ef0303fa8872e2646be365566fc3702de9dd6b8a9e9e241929",
+  "runs_per_scenario": 6,
+  "python": "3.13.11 (main, Jan 27 2026, 23:41:32) [MSC v.1944 64 bit (AMD64)]",
+  "qt": "6.10.2",
+  "sqlite": "3.50.4",
+  "os": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 8,
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "qt_platform": "windows",
+  "measurement": "single UI change to updated model and completed native viewport repaint; no coverage",
+  "hardware_acceptance": "OPEN: requires a separately documented 2-core/4GB/SSD control machine",
+  "completed": false,
+  "scenarios": [
+    {
+      "scenario": "search-title-common",
+      "base": {},
+      "changed_control": "search",
+      "value": "книга",
+      "rows": 2222,
+      "seconds": [
+        1.9619863000698388,
+        1.9184672000119463,
+        1.8966343000065535,
+        2.0149198999861255,
+        1.9956348000559956,
+        2.2869397999020293
+      ],
+      "maximum": 2.2869397999020293,
+      "result_id_order_sha256": "fdd0c757a7c0313abc18a3e46b46400a38d311af139d2769d0714261fdf25db6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "scenario": "search-title-rare",
+      "base": {},
+      "changed_control": "search",
+      "value": "Мастер 100",
+      "rows": 11,
+      "seconds": [
+        0.5039827000582591,
+        0.4848016999894753,
+        0.4640233999816701,
+        0.5090607999591157,
+        0.45614860008936375,
+        0.44607529998756945
+      ],
+      "maximum": 0.5090607999591157,
+      "result_id_order_sha256": "d124f8a97950176b03e8e527407798a1e52dff67d48ff9bd4f2e7f90ca61d0c6",
+      "viewport_paint_events": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "scenario": "search-title-none",
+      "base": {},
+      "changed_control": "search",
+      "value": "несуществующее название",
+      "rows": 0,
+      "seconds": [
+        0.36211770004592836,
+        0.350679500028491,
+        0.3584994999691844,
+        0.354190899990499,
+        0.37021700001787394,
+        0.3537108999444172
+      ],
+      "maximum": 0.37021700001787394,
+      "result_id_order_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "viewport_paint_events": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "maximum_seconds": 2.2869397999020293,
+  "all_measured_under_2_seconds": false
+}

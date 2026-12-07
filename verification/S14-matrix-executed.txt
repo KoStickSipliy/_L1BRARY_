@@ -1,0 +1,3 @@
+AST selectors verified: 169; missing: 0
+Requirement rows: {'ФТ': 53, 'НФТ': 9, 'ПР': 17, 'Р': 8}
+JUnit passed cases: 1045; all 169 selectors actually passed

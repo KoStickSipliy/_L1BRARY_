@@ -1,0 +1,28 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_query.py::test_inclusive_year_limits_and_unknown_year -q -x
+Exit code: 1
+
+F
+================================== FAILURES ===================================
+__________ test_inclusive_year_limits_and_unknown_year[--expected0] ___________
+
+lower = '', upper = '', expected = {1, 2, 3, 4}
+
+    @pytest.mark.parametrize("lower,upper,expected", [
+        ("", "", {1, 2, 3, 4}), ("1900", "2000", {1, 2}),
+        ("1900", "1900", {1}), ("", "1900", {1}),
+        ("2000", "", {2, 3}), ("\u00a00001900 ", " 02000\u3000", {1, 2}),
+        ("2001", "2002", set()),
+    ])
+    def test_inclusive_year_limits_and_unknown_year(lower, upper, expected):
+        books = [book(1, year=1900), book(2, year=2000),
+                 book(3, year=2026), book(4)]
+        state = query.ViewState()
+>       assert state.set_filters(year_from=lower, year_to=upper) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: ViewState.set_filters() got an unexpected keyword argument 'year_from'
+
+tests\test_query.py:45: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_query.py::test_inclusive_year_limits_and_unknown_year[--expected0]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.71s

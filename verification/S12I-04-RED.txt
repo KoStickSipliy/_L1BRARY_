@@ -1,0 +1,64 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+___________ test_listen_failure_releases_lock_and_has_russian_error ___________
+
+qapp = <PySide6.QtWidgets.QApplication(0x176c12ae450) at 0x00000176C19BE640>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-6/test_listen_failure_releases_l0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000176C1A88050>
+
+    def test_listen_failure_releases_lock_and_has_russian_error(qapp, tmp_path, monkeypatch):
+        from mylibrary.single_instance import SingleInstance, InstanceError
+    
+        guard = SingleInstance(directory=tmp_path, sid=str(uuid4()))
+        monkeypatch.setattr(guard._server, "listen", lambda name: False)
+        monkeypatch.setattr(guard._server, "errorString", lambda: "Отказ канала")
+>       with pytest.raises(InstanceError, match="Отказ канала"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InstanceError
+
+tests\test_single_instance.py:101: Failed
+_____ test_lock_io_failure_is_reported_without_listening[PermissionError] _____
+
+qapp = <PySide6.QtWidgets.QApplication(0x176c12ae450) at 0x00000176C19BE640>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-6/test_lock_io_failure_is_report0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000176C0FBF230>
+code = 'PermissionError'
+
+    @pytest.mark.parametrize("code", ["PermissionError", "UnknownError"])
+    def test_lock_io_failure_is_reported_without_listening(qapp, tmp_path, monkeypatch, code):
+        from mylibrary.single_instance import SingleInstance, InstanceError
+        from PySide6.QtCore import QLockFile
+    
+        guard = SingleInstance(directory=tmp_path, sid=str(uuid4()))
+        monkeypatch.setattr(guard._lock, "tryLock", lambda timeout: False)
+        monkeypatch.setattr(guard._lock, "error", lambda: getattr(QLockFile, code))
+>       with pytest.raises(InstanceError, match="блокировк"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InstanceError
+
+tests\test_single_instance.py:115: Failed
+______ test_lock_io_failure_is_reported_without_listening[UnknownError] _______
+
+qapp = <PySide6.QtWidgets.QApplication(0x176c12ae450) at 0x00000176C19BE640>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-6/test_lock_io_failure_is_report1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000176C1A92330>
+code = 'UnknownError'
+
+    @pytest.mark.parametrize("code", ["PermissionError", "UnknownError"])
+    def test_lock_io_failure_is_reported_without_listening(qapp, tmp_path, monkeypatch, code):
+        from mylibrary.single_instance import SingleInstance, InstanceError
+        from PySide6.QtCore import QLockFile
+    
+        guard = SingleInstance(directory=tmp_path, sid=str(uuid4()))
+        monkeypatch.setattr(guard._lock, "tryLock", lambda timeout: False)
+        monkeypatch.setattr(guard._lock, "error", lambda: getattr(QLockFile, code))
+>       with pytest.raises(InstanceError, match="блокировк"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InstanceError
+
+tests\test_single_instance.py:115: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_listen_failure_releases_lock_and_has_russian_error
+FAILED tests/test_single_instance.py::test_lock_io_failure_is_reported_without_listening[PermissionError]
+FAILED tests/test_single_instance.py::test_lock_io_failure_is_reported_without_listening[UnknownError]
+3 failed, 4 deselected in 0.47s

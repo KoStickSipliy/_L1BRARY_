@@ -1,0 +1,19 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_metadata.py -xq
+EXIT CODE: 1
+......................F
+================================== FAILURES ===================================
+_____ test_parse_utc_preserves_exact_representation[2026-10-07T12:30:45Z] _____
+
+value = '2026-10-07T12:30:45Z'
+
+    @pytest.mark.parametrize("value", ["2026-10-07T12:30:45Z", "0001-01-01T00:00:00Z", "2024-02-29T23:59:59Z"])
+    def test_parse_utc_preserves_exact_representation(value):
+>       moment = metadata.parse_utc(value)
+                 ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'mylibrary.metadata' has no attribute 'parse_utc'. Did you mean: 'parse_uuid'?
+
+tests\test_metadata.py:78: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_metadata.py::test_parse_utc_preserves_exact_representation[2026-10-07T12:30:45Z]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 22 passed in 0.80s

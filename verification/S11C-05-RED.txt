@@ -1,0 +1,1084 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_backup.py -q
+Exit code: 1
+
+.................................................................FFFFFFF [ 72%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFF                                              [100%]
+================================== FAILURES ===================================
+__ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized0')
+field = 'title', value = ''
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized1')
+field = 'author', value = ''
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-value2] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized2')
+field = 'title'
+value = 'ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-value3] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized3')
+field = 'author'
+value = 'ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre-value4] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized4')
+field = 'genre'
+value = 'ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-value5] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized5')
+field = 'note'
+value = 'ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа...аааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+__ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[year-0] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized6')
+field = 'year', value = 0
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[year-9999] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized7')
+field = 'year', value = 9999
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[rating-0] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized8')
+field = 'rating', value = 0
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[rating-6] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized9')
+field = 'rating', value = 6
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status-unknown] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized10')
+field = 'status', value = 'unknown'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432;;\u041f\u0435\u0442\u0440\u043e\u0432] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized11')
+field = 'author', value = 'Иванов;;Петров'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-;\u0418\u0432\u0430\u043d\u043e\u0432] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized12')
+field = 'author', value = ';Иванов'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432;] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized13')
+field = 'author', value = 'Иванов;'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-\u0430\n\u0431] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized14')
+field = 'title', value = 'а\nб'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0430\r\u0431] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized15')
+field = 'author', value = 'а\rб'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre-\u0430\n\u0431] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized16')
+field = 'genre', value = 'а\nб'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-\u0430\x00\u0431] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized17')
+field = 'title', value = 'а\x00б'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-\ud800] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized18')
+field = 'note', value = '\ud800'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title- \u041a\u043d\u0438\u0433\u0430] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized19')
+field = 'title', value = ' Книга'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0410\u0432\u0442\u043e\u0440\xa0] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized20')
+field = 'author', value = 'Автор\xa0'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre- \u0420\u043e\u043c\u0430\u043d ] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized21')
+field = 'genre', value = ' Роман '
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-\u0438\u0306] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized22')
+field = 'title', value = 'й'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-\u041e\u0434\u043d\u0430\r\n\u0414\u0440\u0443\u0433\u0430\u044f] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized23')
+field = 'note', value = 'Одна\r\nДругая'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-\u041e\u0434\u043d\u0430\r\u0414\u0440\u0443\u0433\u0430\u044f] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized24')
+field = 'note', value = 'Одна\rДругая'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432 ;\u041f\u0435\u0442\u0440\u043e\u0432] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized25')
+field = 'author', value = 'Иванов ;Петров'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432;\u041f\u0435\u0442\u0440\u043e\u0432] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized26')
+field = 'author', value = 'Иванов;Петров'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status-READ] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized27')
+field = 'status', value = 'READ'
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status-] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized28')
+field = 'status', value = ''
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status- unread ] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized29')
+field = 'status', value = ' unread '
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+__ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre-] __
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized30')
+field = 'genre', value = ''
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+__ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-] ___
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized31')
+field = 'note', value = ''
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_ test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note- \u041e\u0434\u043d\u0430\n\u0414\u0440\u0443\u0433\u0430\u044f ] _
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_invalid_or_not_normalized32')
+field = 'note', value = ' Одна\nДругая '
+
+    @pytest.mark.parametrize("field, value", [
+        ("title", ""), ("author", ""), ("title", "а" * 201), ("author", "а" * 201),
+        ("genre", "а" * 101), ("note", "а" * 2001), ("year", 0), ("year", 9999),
+        ("rating", 0), ("rating", 6), ("status", "unknown"),
+        ("author", "Иванов;;Петров"), ("author", ";Иванов"), ("author", "Иванов;"),
+        ("title", "а\nб"), ("author", "а\rб"), ("genre", "а\nб"),
+        ("title", "а\x00б"), ("note", "\ud800"),
+        ("title", " Книга"), ("author", "Автор\u00a0"), ("genre", " Роман "),
+        ("title", "и\u0306"), ("note", "Одна\r\nДругая"), ("note", "Одна\rДругая"),
+        ("author", "Иванов ;Петров"), ("author", "Иванов;Петров"),
+        ("status", "READ"), ("status", ""), ("status", " unread "),
+        ("genre", ""), ("note", ""), ("note", " Одна\nДругая "),
+    ])
+    def test_invalid_or_not_normalized_fields_are_rejected_without_fixing(tmp_path, field, value):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document(**{field: value})
+        # ensure_ascii=True позволяет записать проверяемый отдельный суррогат как JSON escape.
+        path = tmp_path / "invalid.plbackup"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        before = path.read_bytes()
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:158: Failed
+_______________ test_last_invalid_book_prevents_complete_result _______________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{742e44cf-565a-422f-911a-a9e2acbf3942}/Temp/pytest-of-linar/pytest-0/test_last_invalid_book_prevent0')
+
+    def test_last_invalid_book_prevents_complete_result(tmp_path):
+        from mylibrary.backup import BackupError, read_backup
+    
+        data = document()
+        data["books"].append({**data["books"][0],
+                              "id": "00000000-0000-4000-8000-000000000002", "title": ""})
+>       with pytest.raises(BackupError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BackupError
+
+tests\test_backup.py:169: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-value2]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-value3]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre-value4]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-value5]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[year-0]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[year-9999]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[rating-0]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[rating-6]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status-unknown]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432;;\u041f\u0435\u0442\u0440\u043e\u0432]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-;\u0418\u0432\u0430\u043d\u043e\u0432]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432;]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-\u0430\n\u0431]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0430\r\u0431]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre-\u0430\n\u0431]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-\u0430\x00\u0431]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-\ud800]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title- \u041a\u043d\u0438\u0433\u0430]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0410\u0432\u0442\u043e\u0440\xa0]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre- \u0420\u043e\u043c\u0430\u043d ]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[title-\u0438\u0306]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-\u041e\u0434\u043d\u0430\r\n\u0414\u0440\u0443\u0433\u0430\u044f]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-\u041e\u0434\u043d\u0430\r\u0414\u0440\u0443\u0433\u0430\u044f]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432 ;\u041f\u0435\u0442\u0440\u043e\u0432]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[author-\u0418\u0432\u0430\u043d\u043e\u0432;\u041f\u0435\u0442\u0440\u043e\u0432]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status-READ]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status-]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[status- unread ]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[genre-]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note-]
+FAILED tests/test_backup.py::test_invalid_or_not_normalized_fields_are_rejected_without_fixing[note- \u041e\u0434\u043d\u0430\n\u0414\u0440\u0443\u0433\u0430\u044f ]
+FAILED tests/test_backup.py::test_last_invalid_book_prevents_complete_result
+34 failed, 65 passed in 2.68s

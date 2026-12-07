@@ -1,0 +1,33 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_import_control.py::test_cancel_stops_metadata_creation_without_preparing_remaining_books -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+____ test_cancel_stops_metadata_creation_without_preparing_remaining_books ____
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{f8755514-fe71-477c-aca4-7c34f6d69a3f}/Temp/pytest-of-linar/pytest-0/test_cancel_stops_metadata_cre0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000204153ADA70>
+
+    def test_cancel_stops_metadata_creation_without_preparing_remaining_books(tmp_path, monkeypatch):
+        from mylibrary import catalog
+        source = tmp_path / "books.csv"
+        source.write_text("title;author;year;genre;status;rating;note\nA;B;;;;;\nC;D;;;;;\n", encoding="utf-8")
+        store = Catalog(tmp_path / "db")
+        control = ImportControl()
+        original_metadata = catalog.new_metadata
+        calls = []
+        def cancel_after_metadata():
+            calls.append(1)
+            control.cancel()
+            return original_metadata()
+        monkeypatch.setattr(catalog, "new_metadata", cancel_after_metadata)
+        with pytest.raises(ImportCancelled):
+            add_checked_books(store, check_csv(source).books, control)
+>       assert len(calls) == 1
+E       assert 2 == 1
+E        +  where 2 = len([1, 1])
+
+tests\test_import_control.py:71: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_import_control.py::test_cancel_stops_metadata_creation_without_preparing_remaining_books
+1 failed in 1.53s

@@ -1,0 +1,37 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_main_window.py tests/test_table.py -q
+Exit code: 1
+
+...................F...................                                  [100%]
+================================== FAILURES ===================================
+________ test_commands_double_click_and_enter_emit_selected_uuid_once _________
+
+store = <mylibrary.catalog.Catalog object at 0x000001B58A9E44B0>
+opened = [<mylibrary.main_window.MainWindow(0x1b589b7ed20) at 0x000001B58A9EC240>]
+
+    def test_commands_double_click_and_enter_emit_selected_uuid_once(store, opened):
+        seed_books(store)
+        window = open_window(store, opened)
+        opening = QSignalSpy(window.book_open_requested)
+        adding = QSignalSpy(window.add_requested)
+        deleting = QSignalSpy(window.delete_requested)
+        window.table.setFocus()
+        QTest.keyClick(window.table, Qt.Key_Return)
+        assert opening.count() == 0
+        QTest.keyClick(window.table, Qt.Key_Down)
+        selected = window.model.books[0].id
+        assert window.selected_id == selected
+        QTest.keyClick(window.table, Qt.Key_Return)
+        assert opening.count() == 1 and opening.at(0) == [selected]
+        QTest.keyClick(window.table, Qt.Key_Enter)
+        assert opening.count() == 2 and opening.at(1) == [selected]
+        position = window.table.visualRect(window.model.index(0, 0)).center()
+        QTest.mouseDClick(window.table.viewport(), Qt.LeftButton, Qt.NoModifier, position)
+>       assert opening.count() == 3 and opening.at(2) == [selected]
+E       assert (2 == 3)
+E        +  where 2 = <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000001B58A9ED6C0>()
+E        +    where <built-in method count of PySide6.QtTest.QSignalSpy object at 0x000001B58A9ED6C0> = <PySide6.QtTest.QSignalSpy object at 0x000001B58A9ED6C0>.count
+
+tests\test_main_window.py:290: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_main_window.py::test_commands_double_click_and_enter_emit_selected_uuid_once
+1 failed, 38 passed in 1.74s

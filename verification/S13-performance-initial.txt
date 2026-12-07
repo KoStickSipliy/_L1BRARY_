@@ -1,0 +1,7 @@
+Command: .venv\Scripts\python.exe -X utf8 verification/stage13_performance.py
+Started: 2026-11-24T15:09:25.1702373+03:00
+
+search-title-common: rows=2222 seconds=4.501967, 4.561887, 4.966183, 4.491351, 5.092304, 5.693300
+
+Finished: 2026-11-24T15:11:19.7640364+03:00
+Exit code: -1

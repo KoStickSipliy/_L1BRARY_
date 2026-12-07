@@ -1,0 +1,114 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_app.py -q
+Exit code: 1
+
+EFFFFFFF                                                                 [100%]
+=================================== ERRORS ====================================
+___________ ERROR at setup of test_standard_qt_dialogs_are_russian ____________
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+
+    @pytest.fixture
+    def russian(qapp):
+>       from mylibrary.app import configure_language
+E       ModuleNotFoundError: No module named 'mylibrary.app'
+
+tests\test_app.py:9: ModuleNotFoundError
+================================== FAILURES ===================================
+________________ test_missing_qt_translation_has_russian_error ________________
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000019499CE2EA0>
+
+    def test_missing_qt_translation_has_russian_error(qapp, monkeypatch):
+>       from mylibrary import app
+E       ImportError: cannot import name 'app' from 'mylibrary' (C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\mylibrary\__init__.py)
+
+tests\test_app.py:34: ImportError
+__ test_activation_restores_main_and_targets_active_modal[False-False-False] __
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bbd1a609-00cf-46a2-9508-360e07176696}/Temp/pytest-of-linar/pytest-0/test_activation_restores_main_0')
+modal = False, minimized = False, maximized = False
+
+    @pytest.mark.parametrize('modal,minimized,maximized', [(False, False, False), (False, True, False),
+        (False, True, True), (True, False, False), (True, True, False), (True, True, True)])
+    def test_activation_restores_main_and_targets_active_modal(qapp, tmp_path, modal, minimized, maximized):
+>       from mylibrary.app import activate_window
+E       ModuleNotFoundError: No module named 'mylibrary.app'
+
+tests\test_app.py:48: ModuleNotFoundError
+__ test_activation_restores_main_and_targets_active_modal[False-True-False] ___
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bbd1a609-00cf-46a2-9508-360e07176696}/Temp/pytest-of-linar/pytest-0/test_activation_restores_main_1')
+modal = False, minimized = True, maximized = False
+
+    @pytest.mark.parametrize('modal,minimized,maximized', [(False, False, False), (False, True, False),
+        (False, True, True), (True, False, False), (True, True, False), (True, True, True)])
+    def test_activation_restores_main_and_targets_active_modal(qapp, tmp_path, modal, minimized, maximized):
+>       from mylibrary.app import activate_window
+E       ModuleNotFoundError: No module named 'mylibrary.app'
+
+tests\test_app.py:48: ModuleNotFoundError
+___ test_activation_restores_main_and_targets_active_modal[False-True-True] ___
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bbd1a609-00cf-46a2-9508-360e07176696}/Temp/pytest-of-linar/pytest-0/test_activation_restores_main_2')
+modal = False, minimized = True, maximized = True
+
+    @pytest.mark.parametrize('modal,minimized,maximized', [(False, False, False), (False, True, False),
+        (False, True, True), (True, False, False), (True, True, False), (True, True, True)])
+    def test_activation_restores_main_and_targets_active_modal(qapp, tmp_path, modal, minimized, maximized):
+>       from mylibrary.app import activate_window
+E       ModuleNotFoundError: No module named 'mylibrary.app'
+
+tests\test_app.py:48: ModuleNotFoundError
+__ test_activation_restores_main_and_targets_active_modal[True-False-False] ___
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bbd1a609-00cf-46a2-9508-360e07176696}/Temp/pytest-of-linar/pytest-0/test_activation_restores_main_3')
+modal = True, minimized = False, maximized = False
+
+    @pytest.mark.parametrize('modal,minimized,maximized', [(False, False, False), (False, True, False),
+        (False, True, True), (True, False, False), (True, True, False), (True, True, True)])
+    def test_activation_restores_main_and_targets_active_modal(qapp, tmp_path, modal, minimized, maximized):
+>       from mylibrary.app import activate_window
+E       ModuleNotFoundError: No module named 'mylibrary.app'
+
+tests\test_app.py:48: ModuleNotFoundError
+___ test_activation_restores_main_and_targets_active_modal[True-True-False] ___
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bbd1a609-00cf-46a2-9508-360e07176696}/Temp/pytest-of-linar/pytest-0/test_activation_restores_main_4')
+modal = True, minimized = True, maximized = False
+
+    @pytest.mark.parametrize('modal,minimized,maximized', [(False, False, False), (False, True, False),
+        (False, True, True), (True, False, False), (True, True, False), (True, True, True)])
+    def test_activation_restores_main_and_targets_active_modal(qapp, tmp_path, modal, minimized, maximized):
+>       from mylibrary.app import activate_window
+E       ModuleNotFoundError: No module named 'mylibrary.app'
+
+tests\test_app.py:48: ModuleNotFoundError
+___ test_activation_restores_main_and_targets_active_modal[True-True-True] ____
+
+qapp = <PySide6.QtWidgets.QApplication(0x19499dcd500) at 0x000001949A8D0740>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bbd1a609-00cf-46a2-9508-360e07176696}/Temp/pytest-of-linar/pytest-0/test_activation_restores_main_5')
+modal = True, minimized = True, maximized = True
+
+    @pytest.mark.parametrize('modal,minimized,maximized', [(False, False, False), (False, True, False),
+        (False, True, True), (True, False, False), (True, True, False), (True, True, True)])
+    def test_activation_restores_main_and_targets_active_modal(qapp, tmp_path, modal, minimized, maximized):
+>       from mylibrary.app import activate_window
+E       ModuleNotFoundError: No module named 'mylibrary.app'
+
+tests\test_app.py:48: ModuleNotFoundError
+=========================== short test summary info ===========================
+ERROR tests/test_app.py::test_standard_qt_dialogs_are_russian - ModuleNotFoun...
+FAILED tests/test_app.py::test_missing_qt_translation_has_russian_error - Imp...
+FAILED tests/test_app.py::test_activation_restores_main_and_targets_active_modal[False-False-False]
+FAILED tests/test_app.py::test_activation_restores_main_and_targets_active_modal[False-True-False]
+FAILED tests/test_app.py::test_activation_restores_main_and_targets_active_modal[False-True-True]
+FAILED tests/test_app.py::test_activation_restores_main_and_targets_active_modal[True-False-False]
+FAILED tests/test_app.py::test_activation_restores_main_and_targets_active_modal[True-True-False]
+FAILED tests/test_app.py::test_activation_restores_main_and_targets_active_modal[True-True-True]
+7 failed, 1 error in 0.87s

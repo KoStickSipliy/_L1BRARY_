@@ -1,0 +1,29 @@
+.FF                                                                      [100%]
+================================== FAILURES ===================================
+__________________ test_add_normalizes_preserves_and_reopens __________________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{26b57265-f6b8-42a3-8d46-04a2c5dcbf10}/Temp/pytest-of-linar/pytest-0/test_add_normalizes_preserves_0')
+fixed_now = <function fixed_now.<locals>.<lambda> at 0x000002D216DD27A0>
+fixed_uuid = <function fixed_uuid.<locals>.<lambda> at 0x000002D216DD2840>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002D216D02EA0>
+
+    def test_add_normalizes_preserves_and_reopens(tmp_path, fixed_now, fixed_uuid, monkeypatch):
+>       monkeypatch.setattr(catalog, "new_metadata", lambda: (str(fixed_uuid()), fixed_now().replace(microsecond=0)))
+E       AttributeError: <module 'mylibrary.catalog' from 'C:\\Users\\linar\\Desktop\\_KoStick_folder\\__STUDY\\_4_SEM\\Тестирование ПО\\Задание 3\\MYLIBRARY\\mylibrary\\catalog.py'> has no attribute 'new_metadata'
+
+tests\test_catalog.py:30: AttributeError
+______________ test_optional_null_duplicate_books_and_validation ______________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{26b57265-f6b8-42a3-8d46-04a2c5dcbf10}/Temp/pytest-of-linar/pytest-0/test_optional_null_duplicate_b0')
+
+    def test_optional_null_duplicate_books_and_validation(tmp_path):
+        store = catalog.Catalog(tmp_path / "db")
+>       first = store.add({"title": "Книга", "author": "Автор"})
+                ^^^^^^^^^
+E       AttributeError: 'Catalog' object has no attribute 'add'
+
+tests\test_catalog.py:50: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_catalog.py::test_add_normalizes_preserves_and_reopens - Att...
+FAILED tests/test_catalog.py::test_optional_null_duplicate_books_and_validation
+2 failed, 1 passed in 0.78s

@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_______ test_primary_uses_sid_identity_user_only_pipe_and_releases_lock _______
+
+qapp = <PySide6.QtWidgets.QApplication(0x238a7e12030) at 0x00000238A86D8DC0>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1ae75b2c-ca24-4c9c-983a-2c6bacbc9573}/Temp/pytest-of-linar/pytest-0/test_primary_uses_sid_identity0')
+
+    def test_primary_uses_sid_identity_user_only_pipe_and_releases_lock(qapp, tmp_path):
+>       from mylibrary.single_instance import SingleInstance
+E       ModuleNotFoundError: No module named 'mylibrary.single_instance'
+
+tests\test_single_instance.py:8: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_single_instance.py::test_primary_uses_sid_identity_user_only_pipe_and_releases_lock
+1 failed in 0.63s

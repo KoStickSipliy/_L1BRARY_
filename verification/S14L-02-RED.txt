@@ -1,0 +1,22 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_launcher.py::test_bat_reports_missing_environment_in_russian_and_fails -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_bat_reports_missing_environment_in_russian_and_fails __________
+
+launcher_project = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dbb72012-ef5d-4d91-b558-b62633118aea}/Temp/pytest-of-linar/pytest-0/test_bat_reports_missing_envir0/Учебная библиотека с пробелами')
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{dbb72012-ef5d-4d91-b558-b62633118aea}/Temp/pytest-of-linar/pytest-0/test_bat_reports_missing_envir0')
+
+    def test_bat_reports_missing_environment_in_russian_and_fails(launcher_project, tmp_path):
+        (launcher_project / ".venv" / "Scripts" / "python.exe").unlink()
+        result = run_launcher(launcher_project, tmp_path)
+        assert result.returncode != 0
+>       assert "Не найдено окружение .venv" in result.stdout
+E       assert 'Не найдено окружение .venv' in ''
+E        +  where '' = CompletedProcess(args='"C:\\WINDOWS\\System32\\cmd.exe" /d /s /c ""C:\\Users\\linar\\AppData\\Local\\Packages\\OpenAI.... stderr='"".venv\\Scripts\\python.exe"" �� \uf8ab���� ����७��� ��� ���譥�\n��������, �ᯮ��塞�� �ணࠬ��� ��� ������ 䠩���.\n').stdout
+
+tests\test_launcher.py:71: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_launcher.py::test_bat_reports_missing_environment_in_russian_and_fails
+1 failed in 1.05s

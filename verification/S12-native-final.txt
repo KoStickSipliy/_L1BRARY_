@@ -1,0 +1,25 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_app.py tests/test_file_dialog.py tests/test_export_window.py tests/test_backup_window.py tests/test_import_window.py tests/test_main_window.py::test_standard_tab_order_shift_tab_and_russian_control_labels --gui-real -p no:faulthandler -q
+Exit code: 1
+
+..................F............................                          [100%]
+================================== FAILURES ===================================
+______________ test_standard_file_picker_uses_russian_file_types ______________
+
+qapp = <PySide6.QtWidgets.QApplication(0x2c6d88d5040) at 0x000002C6D85F0080>
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Temp/pytest-of-linar/pytest-19/test_standard_file_picker_uses0')
+
+    def test_standard_file_picker_uses_russian_file_types(qapp, tmp_path):
+        from mylibrary.file_dialog import FileDialog
+        source = tmp_path / 'book.csv'
+        source.write_text('test', encoding='utf-8')
+        dialog = FileDialog()
+>       assert dialog.iconProvider().type(QFileInfo(str(tmp_path))) == 'Папка'
+E       AssertionError: assert 'File Folder' == 'Папка'
+E         
+E         - Папка
+E         + File Folder
+
+tests\test_file_dialog.py:11: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_file_dialog.py::test_standard_file_picker_uses_russian_file_types
+1 failed, 46 passed in 13.72s

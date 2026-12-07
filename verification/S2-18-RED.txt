@@ -1,0 +1,19 @@
+COMMAND: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_metadata.py -xq
+EXIT CODE: 1
+
+=================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_metadata.py ___________________
+ImportError while importing test module 'C:\Users\linar\Desktop\_KoStick_folder\__STUDY\_4_SEM\Тестирование ПО\Задание 3\MYLIBRARY\tests\test_metadata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+.python\cpython-3.13.11-windows-x86_64-none\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_metadata.py:5: in <module>
+    import mylibrary.metadata as metadata
+E   ModuleNotFoundError: No module named 'mylibrary.metadata'
+=========================== short test summary info ===========================
+ERROR tests/test_metadata.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.71s

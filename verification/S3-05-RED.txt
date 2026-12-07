@@ -1,0 +1,289 @@
+........FFFFFFFFF                                                        [100%]
+================================== FAILURES ===================================
+____________ test_changes_use_explicit_transaction_and_commit[add] ____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_changes_use_explicit_tran0')
+operation = 'add'
+
+    @pytest.mark.parametrize("operation", ["add", "update", "delete"])
+    def test_changes_use_explicit_transaction_and_commit(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        statements = []
+        store._connection.set_trace_callback(statements.append)
+        if operation == "add":
+            store.add(RAW)
+        elif operation == "update":
+            store.update(original, {**RAW, "title": "Новое"})
+        else:
+            store.delete(original.id)
+>       assert statements[0] == "BEGIN IMMEDIATE"
+E       assert "INSERT INTO ...8T09:23:00Z')" == 'BEGIN IMMEDIATE'
+E         
+E         - BEGIN IMMEDIATE
+E         + INSERT INTO books
+E         +             (title,author,year,genre,status,rating,note,id,added_at)
+E         +             VALUES ('Книга','Автор',NULL,NULL,'unread',NULL,NULL,'2fa7fef3-18e2-47d7-94eb-9adfebf9e3c9','2026-11-18T09:23:00Z')
+
+tests\test_catalog_transactions.py:27: AssertionError
+__________ test_changes_use_explicit_transaction_and_commit[update] ___________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_changes_use_explicit_tran1')
+operation = 'update'
+
+    @pytest.mark.parametrize("operation", ["add", "update", "delete"])
+    def test_changes_use_explicit_transaction_and_commit(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        statements = []
+        store._connection.set_trace_callback(statements.append)
+        if operation == "add":
+            store.add(RAW)
+        elif operation == "update":
+            store.update(original, {**RAW, "title": "Новое"})
+        else:
+            store.delete(original.id)
+>       assert statements[0] == "BEGIN IMMEDIATE"
+E       assert "UPDATE books...f50587f96a00'" == 'BEGIN IMMEDIATE'
+E         
+E         - BEGIN IMMEDIATE
+E         + UPDATE books SET title='Новое',author='Автор',
+E         +             year=NULL,genre=NULL,status='unread',rating=NULL,note=NULL
+E         +             WHERE id='cec15589-d04c-40eb-89a2-f50587f96a00'
+
+tests\test_catalog_transactions.py:27: AssertionError
+__________ test_changes_use_explicit_transaction_and_commit[delete] ___________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_changes_use_explicit_tran2')
+operation = 'delete'
+
+    @pytest.mark.parametrize("operation", ["add", "update", "delete"])
+    def test_changes_use_explicit_transaction_and_commit(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        statements = []
+        store._connection.set_trace_callback(statements.append)
+        if operation == "add":
+            store.add(RAW)
+        elif operation == "update":
+            store.update(original, {**RAW, "title": "Новое"})
+        else:
+            store.delete(original.id)
+>       assert statements[0] == "BEGIN IMMEDIATE"
+E       assert "DELETE FROM ...3fc9891076b0'" == 'BEGIN IMMEDIATE'
+E         
+E         - BEGIN IMMEDIATE
+E         + DELETE FROM books WHERE id='6a7f0713-5971-4bbe-8c14-3fc9891076b0'
+
+tests\test_catalog_transactions.py:27: AssertionError
+___________ test_real_commit_lock_rolls_back_and_allows_retry[add] ____________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_real_commit_lock_rolls_ba0')
+operation = 'add'
+
+    @pytest.mark.parametrize("operation", ["add", "update", "delete"])
+    def test_real_commit_lock_rolls_back_and_allows_retry(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        store._connection.execute("PRAGMA busy_timeout=0")
+        reader = sqlite3.connect(store.path, isolation_level=None)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        def change():
+            if operation == "add":
+                return store.add(RAW)
+            if operation == "update":
+                return store.update(original, {**RAW, "title": "Новое"})
+            return store.delete(original.id)
+        with pytest.raises(catalog.CatalogError, match="locked") as raised:
+>           change()
+
+tests\test_catalog_transactions.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_catalog_transactions.py:45: in change
+    return store.add(RAW)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x000001C79E9DE430>
+raw = {'title': 'Книга', 'author': 'Автор'}
+
+    def add(self, raw):
+        data = validate_book(raw)
+        book_id, added_at = new_metadata()
+        book = Book(**asdict(data), id=book_id, added_at=added_at)
+        values = asdict(book)
+        values["added_at"] = format_utc(book.added_at)
+>       self._connection.execute("""INSERT INTO books
+            (title,author,year,genre,status,rating,note,id,added_at)
+            VALUES (:title,:author,:year,:genre,:status,:rating,:note,:id,:added_at)""", values)
+E       sqlite3.OperationalError: database is locked
+
+mylibrary\catalog.py:64: OperationalError
+__________ test_real_commit_lock_rolls_back_and_allows_retry[update] __________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_real_commit_lock_rolls_ba1')
+operation = 'update'
+
+    @pytest.mark.parametrize("operation", ["add", "update", "delete"])
+    def test_real_commit_lock_rolls_back_and_allows_retry(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        store._connection.execute("PRAGMA busy_timeout=0")
+        reader = sqlite3.connect(store.path, isolation_level=None)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        def change():
+            if operation == "add":
+                return store.add(RAW)
+            if operation == "update":
+                return store.update(original, {**RAW, "title": "Новое"})
+            return store.delete(original.id)
+        with pytest.raises(catalog.CatalogError, match="locked") as raised:
+>           change()
+
+tests\test_catalog_transactions.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_catalog_transactions.py:47: in change
+    return store.update(original, {**RAW, "title": "Новое"})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x000001C79E9DF4D0>
+original = Book(title='Книга', author='Автор', year=None, genre=None, status='unread', rating=None, note=None, id='6b75b8cb-bc0e-4f7a-9854-f2815484ee70', added_at=datetime.datetime(2026, 11, 18, 9, 23, 1, tzinfo=datetime.timezone.utc))
+raw = {'title': 'Новое', 'author': 'Автор'}
+
+    def update(self, original, raw):
+        data = validate_book(raw)
+        updated = replace(original, **asdict(data))
+>       self._connection.execute("""UPDATE books SET title=:title,author=:author,
+            year=:year,genre=:genre,status=:status,rating=:rating,note=:note
+            WHERE id=:id""", asdict(updated))
+E       sqlite3.OperationalError: database is locked
+
+mylibrary\catalog.py:72: OperationalError
+__________ test_real_commit_lock_rolls_back_and_allows_retry[delete] __________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_real_commit_lock_rolls_ba2')
+operation = 'delete'
+
+    @pytest.mark.parametrize("operation", ["add", "update", "delete"])
+    def test_real_commit_lock_rolls_back_and_allows_retry(tmp_path, operation):
+        store = catalog.Catalog(tmp_path / "db")
+        original = store.add(RAW)
+        store._connection.execute("PRAGMA busy_timeout=0")
+        reader = sqlite3.connect(store.path, isolation_level=None)
+        reader.execute("BEGIN")
+        reader.execute("SELECT * FROM books").fetchall()
+        def change():
+            if operation == "add":
+                return store.add(RAW)
+            if operation == "update":
+                return store.update(original, {**RAW, "title": "Новое"})
+            return store.delete(original.id)
+        with pytest.raises(catalog.CatalogError, match="locked") as raised:
+>           change()
+
+tests\test_catalog_transactions.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_catalog_transactions.py:48: in change
+    return store.delete(original.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x000001C79E8C7D40>
+book_id = '9c0a247d-536d-4e78-ba7d-c808784cd117'
+
+    def delete(self, book_id):
+>       self._connection.execute("DELETE FROM books WHERE id=?", (book_id,))
+E       sqlite3.OperationalError: database is locked
+
+mylibrary\catalog.py:78: OperationalError
+______ test_begin_lock_is_reported_without_rollback_of_other_connection _______
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_begin_lock_is_reported_wi0')
+
+    def test_begin_lock_is_reported_without_rollback_of_other_connection(tmp_path):
+        store = catalog.Catalog(tmp_path / "db")
+        store._connection.execute("PRAGMA busy_timeout=0")
+        writer = sqlite3.connect(store.path, isolation_level=None)
+        writer.execute("BEGIN IMMEDIATE")
+        with pytest.raises(catalog.CatalogError, match="locked"):
+>           store.add(RAW)
+
+tests\test_catalog_transactions.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x000001C79F281CD0>
+raw = {'title': 'Книга', 'author': 'Автор'}
+
+    def add(self, raw):
+        data = validate_book(raw)
+        book_id, added_at = new_metadata()
+        book = Book(**asdict(data), id=book_id, added_at=added_at)
+        values = asdict(book)
+        values["added_at"] = format_utc(book.added_at)
+>       self._connection.execute("""INSERT INTO books
+            (title,author,year,genre,status,rating,note,id,added_at)
+            VALUES (:title,:author,:year,:genre,:status,:rating,:note,:id,:added_at)""", values)
+E       sqlite3.OperationalError: database is locked
+
+mylibrary\catalog.py:64: OperationalError
+______________ test_read_failure_includes_path[all_books-args0] _______________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_read_failure_includes_pat0')
+method = 'all_books', args = ()
+
+    @pytest.mark.parametrize("method,args", [("all_books", ()), ("get", ("missing",))])
+    def test_read_failure_includes_path(tmp_path, method, args):
+        store = catalog.Catalog(tmp_path / "db")
+        store.close()
+        with pytest.raises(catalog.CatalogError) as raised:
+>           getattr(store, method)(*args)
+
+tests\test_catalog_transactions.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x000001C79F281490>
+
+    def all_books(self):
+>       return [self._book(row) for row in self._connection.execute("SELECT * FROM books ORDER BY id")]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.ProgrammingError: Cannot operate on a closed database.
+
+mylibrary\catalog.py:46: ProgrammingError
+_________________ test_read_failure_includes_path[get-args1] __________________
+
+tmp_path = WindowsPath('C:/Users/linar/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{1a8d3e13-3b85-4c1e-8699-fa000fc76bcd}/Temp/pytest-of-linar/pytest-0/test_read_failure_includes_pat1')
+method = 'get', args = ('missing',)
+
+    @pytest.mark.parametrize("method,args", [("all_books", ()), ("get", ("missing",))])
+    def test_read_failure_includes_path(tmp_path, method, args):
+        store = catalog.Catalog(tmp_path / "db")
+        store.close()
+        with pytest.raises(catalog.CatalogError) as raised:
+>           getattr(store, method)(*args)
+
+tests\test_catalog_transactions.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <mylibrary.catalog.Catalog object at 0x000001C79E9D3490>
+book_id = 'missing'
+
+    def get(self, book_id):
+>       row = self._connection.execute("SELECT * FROM books WHERE id=?", (book_id,)).fetchone()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.ProgrammingError: Cannot operate on a closed database.
+
+mylibrary\catalog.py:55: ProgrammingError
+=========================== short test summary info ===========================
+FAILED tests/test_catalog_transactions.py::test_changes_use_explicit_transaction_and_commit[add]
+FAILED tests/test_catalog_transactions.py::test_changes_use_explicit_transaction_and_commit[update]
+FAILED tests/test_catalog_transactions.py::test_changes_use_explicit_transaction_and_commit[delete]
+FAILED tests/test_catalog_transactions.py::test_real_commit_lock_rolls_back_and_allows_retry[add]
+FAILED tests/test_catalog_transactions.py::test_real_commit_lock_rolls_back_and_allows_retry[update]
+FAILED tests/test_catalog_transactions.py::test_real_commit_lock_rolls_back_and_allows_retry[delete]
+FAILED tests/test_catalog_transactions.py::test_begin_lock_is_reported_without_rollback_of_other_connection
+FAILED tests/test_catalog_transactions.py::test_read_failure_includes_path[all_books-args0]
+FAILED tests/test_catalog_transactions.py::test_read_failure_includes_path[get-args1]
+9 failed, 8 passed in 1.18s

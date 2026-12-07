@@ -1,0 +1,37 @@
+Command: .venv\Scripts\python.exe -X utf8 -m pytest tests/test_table.py::test_model_reads_timezone_once_per_refresh_and_preserves_historical_dst -q
+Exit code: 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_model_reads_timezone_once_per_refresh_and_preserves_historical_dst ___
+
+qapp = <PySide6.QtWidgets.QApplication(0x198dbf547d0) at 0x00000198DEC61200>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000198DE891350>
+
+    def test_model_reads_timezone_once_per_refresh_and_preserves_historical_dst(qapp, monkeypatch):
+        current = [QTimeZone(b"Europe/Berlin")]
+        calls = []
+    
+        def system_zone():
+            calls.append(True)
+            return current[0]
+    
+        monkeypatch.setattr(QTimeZone, "systemTimeZone", system_zone)
+        records = [
+            book(1, added_at=datetime(2010, 7, 1, 12, tzinfo=timezone.utc)),
+            book(2, added_at=datetime(2026, 1, 1, 12, tzinfo=timezone.utc)),
+            book(3, added_at=datetime(2026, 3, 29, 1, 30, tzinfo=timezone.utc)),
+        ]
+        model = table.BookTableModel(records)
+        for _ in range(2):
+            assert [model.data(model.index(row, 6)) for row in range(3)] == [
+                "01.07.2010 14:00", "01.01.2026 13:00", "29.03.2026 03:30"]
+>       assert len(calls) == 1
+E       assert 6 == 1
+E        +  where 6 = len([True, True, True, True, True, True])
+
+tests\test_table.py:87: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_table.py::test_model_reads_timezone_once_per_refresh_and_preserves_historical_dst
+1 failed in 0.85s
+

@@ -1,0 +1,12 @@
+.python/
+.venv/
+.venv-check/
+.uv-cache/
+.pip-cache/
+__pycache__/
+.pytest_cache/
+.coverage*
+htmlcov/
+coverage.json
+verification/Чистая установка с пробелами/
+
